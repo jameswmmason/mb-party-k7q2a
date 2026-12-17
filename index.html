@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 64</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 65</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -274,6 +274,7 @@ const THEMES={
  circus:{id:'circus',water:['#3a1020','#1a0610'],gb:['#e8c890','#b88a50'],cap:'#e2283a',wall:['#c81e30','#8a1020'],slide:['#e2283a','#ffd34d'],pole:'#ffd34d',post:'candy',beam:'#c81e30',snow:0,rescue:{net:['balloon'],abyss:['balloon']}},
  nye:{id:'nye',water:['#2a4a9a','#0a1a45'],gb:['#5a5f80','#2a2f4a'],cap:'#cfd3e0',wall:['#3a3f6a','#1f2448'],slide:['#c040ff','#ffd34d'],pole:'lamp',post:'gold',beam:'#2a1f5a',snow:0,rescue:{water:['swan','seal']}},
  days12:{id:'days12',water:['#6fb8e6','#2a6aa8'],gb:['#f4fbff','#b8d8ee'],cap:'#fff',wall:['#f2e2c4','#c8a070'],slide:['#e2283a','#ffd34d'],pole:'#8a5a2b',post:'wood',beam:'#8a5a2b',snow:1,rescue:{water:['swan','otter']}},
+ farm:{id:'farm',water:['#3aa0d4','#145a8c'],gb:['#f4fbff','#c8d8e4'],cap:'#fff',wall:['#c8925a','#8a5a2b'],slide:['#e2283a','#ffd34d'],pole:'#8a5a2b',post:'wood',beam:'#8a5a2b',snow:1,rescue:{hay:['moose','reindeer']}},
  pengp:{id:'pengp',water:['#3aa0d4','#145a8c'],gb:['#e8f6ff','#9fc8e8'],cap:'#fff',wall:['#c6eefd','#86cbee'],slide:['#2f8fc4','#8fe2ff'],pole:'#a8e2fb',post:'candy',beam:'#1f9a4f',snow:1,slip:0,rescue:{water:['seal','orca']}},
  cloudf:{id:'cloudf',water:['#cfe8ff','#9fd0ff'],gb:['#ffffff','#dfeefa'],cap:'#fff',wall:['#ffffff','#cfe2f2'],slide:['#2f7fd6','#bfe6ff'],pole:'#bcd0e8',post:'metal',beam:'#8fb8d8',snow:1,rescue:{sky:['reindeer']}},
  lostdeer:{id:'lostdeer',water:['#2a5a7a','#0d2236'],gb:['#cfe3ef','#5b7a96'],cap:'#eef6ff',wall:['#c6eefd','#86cbee'],slide:['#2f8fc4','#8fe2ff'],pole:'#8a5a2b',post:'wood',beam:'#5a3a20',snow:1,rescue:{water:['moose','otter']}},
@@ -1011,7 +1012,7 @@ function xWin3(){if(WPK){toneCh='e';[784,988,1175,1568].forEach((f,i)=>tone(f,.3
  if(PLN){toneCh='e';[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,.3,'triangle',.07,0,i*.16));burst(E.x,E.y-60,['#ffd34d','#ff8a1f','#e2283a','#5ad1ff','#fff'],50,220,200,1.6);say(E,"We're here! Holiday time! Hooray!",3.5)}}
 
 const NEW={
- nye:buildNye(),days12:buildDays12(),teeth:buildTeeth(),circus:buildCircus(),plane:buildPlane(),wpark:buildWpark(),toyshop:buildToyshop(),robot:buildRobot(),space:buildSpace(),pirate:buildPirate(),bath:buildBath(),lostdeer:buildLost(),cloudf:buildCloudf(),pengp:buildPeng(),
+ nye:buildNye(),days12:buildDays12(),teeth:buildTeeth(),circus:buildCircus(),plane:buildPlane(),wpark:buildWpark(),toyshop:buildToyshop(),robot:buildRobot(),space:buildSpace(),pirate:buildPirate(),bath:buildBath(),lostdeer:buildLost(),cloudf:buildCloudf(),pengp:buildPeng(),farm:buildFarm(),
  skate:build({name:'Ice Skating Lake',theme:'skate',gap:'water',k:[0,1],seq:['start','stairs','gapSmall','wall','gapFloes','groundSwing','gapSmall','slideWall','gapBars','blocks'],
   friends:[['penguin',"Wheee! I love skating!"],['seal',"Arf! Mind the holes in the ice!"],['bear',"Hello! The ice is so slippery!"],['hare',"Hop! Whoops, slippy!"],['snowman',"Hello! Want some hot chocolate?"],['elfb',"Hi Elwyn! Skate with me!"],['fox',"Hello! Slide along!"]]}),
  nlights:build({name:'Northern Lights Bridge',theme:'nlights',gap:'abyss',k:[0,1],seq:['start','stairs','gapAurora','wall','gapAurora','tower','gapSmall','springLedge','gapAurora','blocks'],
@@ -1463,7 +1464,7 @@ function bdFinale(){const gx=GIANT-cam;if(gx<-300||gx>W+300)return;
 function bdDrawAll(){if(!BD)return;bdCabin();const order=['alfie','dj','pat1','pat2','greg','hannah','gareth','daddy','phoebe','elwyn','jovie','jacob'];for(const k of order){const a=BD.by(k);if(a)bdDrawA(a)}bdSpotIcons()}
 function bdStars(){CANES.forEach((c,i)=>{const s=LV[LVI].canes[i];if(s&&s[3])c.star=1})}
 
-{const byN=n=>LV.find(l=>l.name===n);const ord=['Snowy Hills','Snowball Park',NEW.snowman,NEW.skate,NEW.sledge,'Christmas Village','Mountain',NEW.fair,'Gingerbread Land',NEW.jelly,NEW.cocoa,NEW.kitchen,NEW.dinner,'Ice Cave','Frozen Forest',NEW.berg,NEW.falls,NEW.nlights,NEW.icicle,NEW.decor,'Under the Christmas Tree','Climb the Christmas Tree',NEW.globe,NEW.ballet,NEW.carol,NEW.panto,NEW.post,'Toy Factory Train',NEW.wrap,'Reindeer Stables','Reindeer Sky Training',NEW.sky,NEW.roofs,NEW.party,NEW.bedroom,"Father Christmas's Workshop",NEW.world,NEW.nye,NEW.days12,NEW.teeth,NEW.circus,NEW.plane,NEW.wpark,NEW.toyshop,NEW.robot,NEW.space,NEW.pirate,NEW.bath,NEW.lostdeer,NEW.cloudf,NEW.pengp].map(n=>typeof n==='string'?byN(n):n);LV.splice(0,LV.length,...ord)}
+{const byN=n=>LV.find(l=>l.name===n);const ord=['Snowy Hills','Snowball Park',NEW.snowman,NEW.skate,NEW.sledge,'Christmas Village','Mountain',NEW.fair,'Gingerbread Land',NEW.jelly,NEW.cocoa,NEW.kitchen,NEW.dinner,'Ice Cave','Frozen Forest',NEW.berg,NEW.falls,NEW.nlights,NEW.icicle,NEW.decor,'Under the Christmas Tree','Climb the Christmas Tree',NEW.globe,NEW.ballet,NEW.carol,NEW.panto,NEW.post,'Toy Factory Train',NEW.wrap,'Reindeer Stables','Reindeer Sky Training',NEW.sky,NEW.roofs,NEW.party,NEW.bedroom,"Father Christmas's Workshop",NEW.world,NEW.nye,NEW.days12,NEW.teeth,NEW.circus,NEW.plane,NEW.wpark,NEW.toyshop,NEW.robot,NEW.space,NEW.pirate,NEW.bath,NEW.lostdeer,NEW.cloudf,NEW.pengp,NEW.farm].map(n=>typeof n==='string'?byN(n):n);LV.splice(0,LV.length,...ord)}
 
 /* ---------- v48: Greg, the cottage, the camera, the album and the birthday music ---------- */
 const BDSPOTS=[[760,'The beach photo',110],[1700,'Christmas tree'],[1960,'Giant blue cheese!',0],[3080,'Bubbles!'],[5110,'Night night!'],[5985,"Jacob's glamping!"],[6310,'Greetings from the cottage'],[6880,'Margate houseboat'],[8000,"Henry's"],[10245,'DJ time!'],[12050,'Happy birthday, Maria!']];
@@ -2173,7 +2174,7 @@ function drawSanta(o){if(!o)return;const x=o.x-cam;if(x<-90||x>W+90)return;cx.sa
 
 /* ---------- scenery ---------- */
 const lg=(y0,y1,c)=>{const g=cx.createLinearGradient(0,y0,0,y1);c.forEach((k,i)=>g.addColorStop(i/(c.length-1),k));return g};
-function drawBg(){({plane:bgPlane,wpark:bgWpark,teeth:teethBg,circus:circusBg,nye:bgNye,days12:bgDays12,cocoa:bgCocoa,falls:bgFalls,fair:bgFair,decor:bgDecor,panto:bgPanto,skate:bgSkate,nlights:bgNlights,sledge:bgSledge,kitchen:bgKitchen,dinner:bgDinner,carol:bgCarol,jelly:bgJelly,berg:bgBerg,snowman:bgSnow,sparkle:bgSparkle,world:bgWorld,party:bgParty,bday:bgBday,post:bgPost,roofs:bgRoofs,globe:bgGlobe,wrap:bgWrap,ballet:bgBallet,bedroom:bgBedroom,climb:bgClimb,stable:bgStable,park:bgPark,forest:bgForest,ginger:bgGinger,tree:bgTree,train:bgTrain,sky:bgSky,village:bgVillage,snow:bgSnow,cave:bgCave,mountain:bgMountain,workshop:bgWorkshop,toyshop:bgToyshop,robot:bgRobot,space:bgSpace,pirate:bgPirate,bath:bgBath,lostdeer:bgLost,cloudf:bgCloudf,pengp:bgPeng})[TH.id]()}
+function drawBg(){({plane:bgPlane,wpark:bgWpark,teeth:teethBg,circus:circusBg,nye:bgNye,days12:bgDays12,cocoa:bgCocoa,falls:bgFalls,fair:bgFair,decor:bgDecor,panto:bgPanto,skate:bgSkate,nlights:bgNlights,sledge:bgSledge,kitchen:bgKitchen,dinner:bgDinner,carol:bgCarol,jelly:bgJelly,berg:bgBerg,snowman:bgSnow,sparkle:bgSparkle,world:bgWorld,party:bgParty,bday:bgBday,post:bgPost,roofs:bgRoofs,globe:bgGlobe,wrap:bgWrap,ballet:bgBallet,bedroom:bgBedroom,climb:bgClimb,stable:bgStable,park:bgPark,forest:bgForest,ginger:bgGinger,tree:bgTree,train:bgTrain,sky:bgSky,village:bgVillage,snow:bgSnow,cave:bgCave,mountain:bgMountain,workshop:bgWorkshop,toyshop:bgToyshop,robot:bgRobot,space:bgSpace,pirate:bgPirate,bath:bgBath,lostdeer:bgLost,cloudf:bgCloudf,pengp:bgPeng,farm:bgFarm})[TH.id]()}
 function bgSnow(){
  cx.fillStyle=lg(0,H,['#8fd3ff','#d6f0ff','#ffe6ef']);cx.fillRect(0,0,W,H);
  const sx=W*.78-cam*.02,sg=cx.createRadialGradient(sx,70,8,sx,70,90);sg.addColorStop(0,'rgba(255,246,200,1)');sg.addColorStop(.25,'rgba(255,236,170,.8)');sg.addColorStop(1,'rgba(255,236,170,0)');
@@ -4221,7 +4222,7 @@ $('setBtn').addEventListener('click',renderDiff);
    slip = chance of falling at each gap or climbing jump. */
 const RSET={little:{f:.6,slip:.22,cane:.45},elf:{f:.74,slip:.16,cane:.6},big:{f:.87,slip:.1,cane:.75},grown:{f:.98,slip:.05,cane:.9}};
 /* levels with no race: they scroll by themselves or have no finish line */
-const RNOT=['snowman','sparkle','world','plane','wpark','bday','toyshop','robot','space','pirate','bath','lostdeer','cloudf','pengp'];
+const RNOT=['snowman','sparkle','world','plane','wpark','bday','toyshop','robot','space','pirate','bath','lostdeer','cloudf','pengp','farm'];
 const RNM={e:()=>PNAME0(),j:()=>'Jovie',a:()=>'Alfie Cat',s:()=>'Father Christmas',g:()=>'Giggles',t:()=>'Trouble',r:()=>'Sparkle'},REM={e:'🧝',j:'🐶',a:'🐱',s:'🎅',g:'🐿️',t:'🐿️',r:'🦌'};
 let RACE=null,RSEL=null,RIMG={};
 function rsLoad(){try{return Object.assign({op:{},lv:{},vs:null},JSON.parse(localStorage.getItem(PK('elwynRace'))||'{}'))}catch(e){return {op:{},lv:{},vs:null}}}
@@ -4730,6 +4731,25 @@ function bgPeng(){cx.fillStyle=lg(0,H,['#5a8ad8','#cfe6ff']);cx.fillRect(0,0,W,H
  const gx=GIANT-cam-160;if(gx>-120&&gx<W+40){rr(gx-60,GY-150,4,150,1,'#8a96a8');rr(gx+116,GY-150,4,150,1,'#8a96a8');rr(gx-60,GY-152,180,30,6,'#e2283a');cx.fillStyle='#fff';cx.font='900 15px "Baloo 2",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('PENGUIN PARADE!',gx+30,GY-137);cx.textAlign='left';for(let k=0;k<8;k++){const t=k/7;cx.fillStyle=BC[k%6];cx.beginPath();cx.moveTo(gx-56+t*172,GY-122);cx.lineTo(gx-48+t*172,GY-122);cx.lineTo(gx-52+t*172,GY-110);cx.fill()}}}
 Object.assign(A,{pengdrum(a){pengV(a,'drum')},pengchick(a){pengV(a,'chick')},pengscarf(a){pengV(a,'scarf')},pengemperor(a){pengV(a,'emperor')},penghat(a){pengV(a,'hat')}});
 Object.assign(HT,{pengdrum:70,pengchick:40,pengscarf:56,pengemperor:66,penghat:70});
+
+/* ---------- v65: Christmas on the Farm ---------- */
+function buildFarm(){const L=build({name:'Christmas on the Farm',theme:'farm',gap:'hay',k:[5,11],fixed:1,
+ seq:['start','stairs','gapSmall','wall','groundSwing','gapSmall','blocks','springLedge','gapSmall','stairs','gapBars','wall','gapSmall','blocks','gapSmall','springLedge','stairs'],
+ friends:[['cow',"Moo! Merry Christmas, Elwyn! Welcome to the farm!"],['hen',"Cluck cluck! I laid a Christmas egg!"],['pigblanket',"Oink! I'm cosy in my blanket!"],['cloudsheep',"Baa! My wool keeps me warm in the snow!"],['goat',"Meh-eh-eh! Bounce on the hay bales!"],['turkey',"Gobble gobble! Nearly at the barn!"],['llama',"Hello! The giant candy cane is by the big red barn!"]]});
+ L.need=Math.round(L.canes.length*.6);return L}
+function bgFarm(){cx.fillStyle=lg(0,H,['#9fd8ff','#eaf6ff']);cx.fillRect(0,0,W,H);circ(W*.15,70,26,'#fff3a0');
+ const m0=cam*.1;for(let i=Math.floor(m0/300)-1;i<(m0+W)/300+2;i++)cloud(i*300-m0+90,60+hash(i)*40,22,'#fff');
+ const m1=cam*.2;for(let i=Math.floor(m1/500)-1;i<(m1+W)/500+2;i++){const x=i*500-m1;ell(x+250,GY-30,300,70,'#f4fbff');ell(x+250,GY-40,200,40,'#ffffff')}
+ const m=cam*.45;for(let i=Math.floor(m/900)-1;i<(m+W)/900+2;i++){const x=i*900-m;
+  rr(x+100,GY-180,180,150,4,'#c8282e');cx.fillStyle='#8a1a1e';cx.beginPath();cx.moveTo(x+90,GY-178);cx.lineTo(x+190,GY-250);cx.lineTo(x+290,GY-178);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.moveTo(x+86,GY-176);cx.lineTo(x+190,GY-254);cx.lineTo(x+294,GY-176);cx.lineTo(x+284,GY-174);cx.lineTo(x+190,GY-240);cx.lineTo(x+96,GY-174);cx.fill();
+  rr(x+160,GY-110,60,80,2,'#fff');rr(x+166,GY-104,48,74,1,'#c8282e');cx.strokeStyle='#fff';cx.lineWidth=3;line(x+166,GY-104,x+214,GY-30);line(x+214,GY-104,x+166,GY-30);circ(x+190,GY-200,14,'#fff');circ(x+190,GY-200,11,'#ffd34d');
+  for(let k=0;k<5;k++)circ(x+110+k*40,GY-182,4,BC[(k+Math.floor(T*2))%6]);
+  rr(x+400,GY-200,16,170,2,'#c8ccd4');cx.save();cx.translate(x+408,GY-200);cx.rotate(T*.8);for(let k=0;k<4;k++){cx.rotate(Math.PI/2);rr(-4,0,8,60,2,'#fff')}cx.restore();
+  cx.fillStyle='#2f7d4d';rr(x+560,GY-80,90,40,8,'#1f9a4f');rr(x+620,GY-112,40,36,4,'#1f9a4f');rr(x+626,GY-106,28,20,3,'#bfe6ff');circ(x+580,GY-36,18,'#1d1d1f');circ(x+580,GY-36,8,'#ffd34d');circ(x+640,GY-34,12,'#1d1d1f');circ(x+640,GY-34,5,'#ffd34d');rr(x+600,GY-120,6,14,1,'#5a6a7a');rr(x+570,GY-90,60,6,3,'#e2283a');
+  for(let k=0;k<9;k++){rr(x+700+k*22,GY-62,5,42,1,'#a0652e')}rr(x+700,GY-54,190,4,1,'#a0652e');rr(x+700,GY-38,190,4,1,'#a0652e')}}
+Object.assign(A,{cow(a){const b=a.hop>0?Math.sin(T*14)*.2:0;for(const lx of[-16,-8,6,14])rr(lx,-18,5,18,2,'#fff');for(const lx of[-16,-8,6,14])rr(lx,-4,5,4,1,'#3a3a40');ell(0,-28,24,14,'#fff');ell(-8,-30,7,6,'#1d1d1f');ell(10,-24,6,5,'#1d1d1f');ell(16,-34,5,4,'#1d1d1f');
+  cx.save();cx.translate(-24,-36);cx.rotate(b);ell(0,0,11,10,'#fff');ell(-4,6,8,6,'#ffb6c8');circ(-6,6,1.4,'#8a3a4a');circ(-2,6,1.4,'#8a3a4a');circ(-3,-3,1.8,'#1d1d1f');circ(4,-3,1.8,'#1d1d1f');ell(8,-8,5,3,'#fff');tri(-6,-10,-8,-17,-3,-11,'#e8d0a2');tri(4,-10,6,-17,1,-11,'#e8d0a2');circ(0,12,4,'#ffd34d');rr(-6,8,12,3,1,'#e2283a');cx.restore();cx.strokeStyle='#fff';cx.lineWidth=2;line(23,-30,30,-16);circ(30,-14,3,'#1d1d1f')}});
+Object.assign(HT,{cow:56});
 
 STAGE2();loadLevel(0);reset();resize();requestAnimationFrame(loop);if(BDSOLO)bdSoloInit();
 }
