@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 96</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 97</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -1192,8 +1192,8 @@ function bdCHfix(i){const b=LV[i]&&LV[i].theme==='bday';if(!b)bdButton(false);if
 function buildBday(){const L={name:BDNAME,theme:'bday',hid:1,ground:[],gapT:[],pl:[],sol:[],spr:[],fl:[],canes:[],an:[],trees:[],slides:[],bars:[],poles:[],swings:[],pits:[],tubes:[]};
  const st={},P=(x,y,w,s)=>{L.pl.push([x,y,w,0]);st[x]=s},C=(x,y)=>L.canes.push([x,y]);
  // A: the living room - get the streamers up
- P(480,262,200,'sofa');P(930,262,64,'chair');P(1010,205,170,'mantel');P(1290,236,220,'sideboard');P(1800,262,44,'chair');P(1860,238,180,'table');P(2060,262,44,'chair');
- [[330,262],[560,224],[650,224],[960,226],[1060,168],[1130,168],[1240,262],[1350,200],[1405,172],[1470,200],[1600,262],[1910,200],[1990,200],[2240,262]].forEach(([x,y])=>C(x,y));
+ P(480,262,200,'sofa');P(930,262,64,'chair');P(1010,205,170,'mantel');P(1290,236,220,'sideboard');P(1528,214,92,'records');P(1800,262,44,'chair');P(1860,238,180,'table');P(2060,262,44,'chair');P(2226,240,120,'bookcase');
+ [[330,262],[560,224],[650,224],[960,226],[1060,168],[1130,168],[1240,262],[1350,200],[1405,172],[1470,200],[1574,150],[2262,204],[2318,204],[1600,262],[1910,200],[1990,200],[2240,262]].forEach(([x,y])=>C(x,y));
  // B: the home disco
  P(2820,240,74,'speaker');P(2905,190,74,'speaker');P(3960,232,100,'glow');P(4110,186,100,'glow');P(4260,140,100,'glow');
  [[3160,3330,0],[3380,3560,1]].forEach(([a,b,i])=>L.fl.push([a,b,90,.7,{k:'bubble',hy:238,amp:24,hs:1.3,ph:i*2}]));
@@ -1337,6 +1337,38 @@ function bdItem(x,y,c){if(c.x<BDZ.C){cx.save();cx.translate(x,y);cx.rotate(Math.
  for(let i=0;i<3;i++)circ(-3+i*3,4-((T*14+i*5)%12),1,'rgba(255,255,255,.8)');cx.restore()}
 function bdIcon(x,y){bdItem(x,y,{x:E.x<BDZ.C?0:BDZ.C,ph:0})}
 /* v54: on the mantelpiece – baby Elwyn in a silver frame, a long clear snow globe, a rainbow nutcracker; Father Christmas nutcracker by the fire */
+/* v97: the real room's wall art - bluebell wood (by the tree), the round wave window (over the table), two stag paintings (above the bookcase) */
+function bdWallArt(){
+ if(bdVis(1574,70)){const x=1574-cam,fw=76,fh=60,fy=80;cx.strokeStyle='#8a7a5a';cx.lineWidth=1;line(x-24,62,x-10,fy);line(x+24,62,x+10,fy);
+  rr(x-fw/2,fy,fw,fh,2,'#efe6d0');cx.strokeStyle='#9a6a3a';cx.lineWidth=1;for(let i=0;i<13;i++){const t=i/12;cx.beginPath();cx.arc(x-fw/2+3+t*(fw-6),fy+3,1.6,0,Math.PI);cx.stroke();cx.beginPath();cx.arc(x-fw/2+3+t*(fw-6),fy+fh-3,1.6,Math.PI,7);cx.stroke()}for(let i=0;i<9;i++){const t=i/8;cx.beginPath();cx.arc(x-fw/2+3,fy+5+t*(fh-10),1.6,-1.6,1.6);cx.stroke();cx.beginPath();cx.arc(x+fw/2-3,fy+5+t*(fh-10),1.6,1.6,4.7);cx.stroke()}
+  rr(x-fw/2+7,fy+7,fw-14,fh-14,0,'#fbfaf6');const px=x-23,py=fy+16,pw=46,ph=28;cx.fillStyle=lg(py,py+ph,['#e8d9a8','#7a8a4a']);cx.fillRect(px,py,pw,ph);rr(px,py+9,pw,10,0,'rgba(60,90,50,.55)');for(const[tx,tw]of[[6,3],[17,2.5],[27,3],[38,2.2]])rr(px+tx,py,tw,ph-4,1,'#6a4a2a');rr(px,py+ph-8,pw,8,0,'#5a6ac8');for(let i=0;i<14;i++)circ(px+2+i*3.2,py+ph-7+hash(i+3)*3,1.3,i%3?'#7a6ad8':'#3a4aa8');rr(px,py+ph-2,pw,2,0,'#4a7a3a')}
+ if(bdVis(1950,60)){const x=1950-cam,y=122,R=40;cx.save();ell(x,y,R+7,R+7,'#e6dece');ell(x+2,y+2,R+1,R+1,'#c9bfa8');ell(x,y,R,R,'#f4efe4');cx.beginPath();cx.arc(x,y,R,0,7);cx.clip();
+  cx.fillStyle='#173f74';cx.beginPath();cx.moveTo(x-R,y+R*.25);cx.quadraticCurveTo(x,y+R*.5,x+R,y+R*.1);cx.lineTo(x+R,y+R);cx.lineTo(x-R,y+R);cx.fill();
+  const cw=[['#0f3260',15],['#1f5a9a',11],['#2f80c0',7.5],['#3ab8c4',4],['#bfe8ee',1.6]];cx.lineCap='round';for(const[c,lw]of cw){cx.strokeStyle=c;cx.lineWidth=lw;cx.beginPath();for(let t=0;t<=1.001;t+=.03){const an=Math.PI*.8+t*Math.PI*2.15,r=R*(.86-t*.62);cx.lineTo(x+4+Math.cos(an)*r,y+6+Math.sin(an)*r)}cx.stroke()}
+  for(let i=0;i<7;i++)circ(x-18+i*7,y-R*.78+hash(i+9)*6,1.5,'rgba(255,255,255,.85)');cx.restore()}
+ for(const[sx,k]of[[2252,0],[2318,1]]){if(!bdVis(sx,40))continue;const x=sx-cam,fw=42,fh=66,fy=76;cx.strokeStyle='#8a7a5a';cx.lineWidth=1;line(x,56,x-14,fy+2);line(x,56,x+14,fy+2);rr(x-3,53,6,5,1,'#b09a5a');
+  rr(x-fw/2,fy,fw,fh,1,'#e4ddcf');rr(x-fw/2+1,fy+fh-3,fw-2,2,0,'#b8ad98');rr(x-fw/2+2,fy+4,1.5,fh-8,0,'#c8bfae');const ix=x-13,iy=fy+10,iw=26,ih=46;cx.fillStyle=lg(iy,iy+ih,k?['#8a9a7a','#3a4a3a']:['#9ab0b0','#2a3a3a']);cx.fillRect(ix,iy,iw,ih);
+  if(k){for(const tx of[3,9,19,23])rr(ix+tx,iy,2,ih-10,0,'rgba(40,40,30,.6)')}else{cx.strokeStyle='#2a2a22';cx.lineWidth=3;cx.beginPath();cx.moveTo(ix+6,iy+ih);cx.quadraticCurveTo(ix+2,iy+20,ix+12,iy+8);cx.stroke();cx.lineWidth=1.4;line(ix+9,iy+14,ix+2,iy+6);line(ix+11,iy+10,ix+20,iy+4)}
+  const dx=ix+(k?13:17),dy=iy+ih-10;cx.fillStyle='#3a2a1e';rr(dx-5,dy-4,10,5,2,'#3a2a1e');rr(dx-4,dy,1.4,7,0,'#3a2a1e');rr(dx+3,dy,1.4,7,0,'#3a2a1e');rr(dx+4,dy-10,2.4,8,1,'#3a2a1e');circ(dx+6,dy-11,2,'#3a2a1e');cx.strokeStyle='#3a2a1e';cx.lineWidth=.8;line(dx+5,dy-13,dx+3,dy-18);line(dx+7,dy-13,dx+9,dy-18);line(dx+4,dy-16,dx+2,dy-17);line(dx+8,dy-16,dx+10,dy-17);
+  rr(ix,iy+ih-4,iw,4,0,'rgba(200,220,220,.35)')}}
+function bdRecords(x,y,w,h){const pine='#9a6234',dk='#5e3a1c',spin=Math.abs(E.x-(x+cam+w/2))<220;
+ const crate=(cy,ch,fill)=>{rr(x,cy,w,ch,1,pine);rr(x+4,cy+3,w-8,ch-6,0,'#2a1a10');fill(cy+3,ch-6);rr(x,cy,w,3,0,'#b07440');rr(x+w/2-1.5,cy+3,3,ch-6,0,pine)};
+ const recs=(cy,ch)=>{for(let i=0;x+5+i*3<x+w-6;i++){const rx=x+5+i*3;if(Math.abs(rx-(x+w/2))<3)continue;rr(rx,cy+2+hash(i*7+cy)*3,2.6,ch-3,0,['#1d1d22','#e8e2d4','#a83a2a','#2a2a34','#c8a070','#3a4a6a','#151518','#7a2a2a'][(hash(i*13+cy)*8)|0])}};
+ crate(y+32,26,recs);crate(y+58,h-58-6,recs);for(const lx of[x+4,x+w-10])rr(lx,GY-6,6,6,0,dk);
+ rr(x,y+6,w,26,1,pine);rr(x+4,y+9,w-8,20,0,'#2a1a10');rr(x+6,y+11,w/2-8,16,1,'#1c1c20');circ(x+16,y+19,4,'#2e2e34');circ(x+w/2-10,y+16,1.2,'#5ab0ff');rr(x+w/2+2,y+12,w/2-8,7,1,'#1c1c20');rr(x+w/2+2,y+20,w/2-8,7,1,'#1c1c20');circ(x+w-10,y+23,1.2,'#5ab0ff');rr(x,y+6,w,3,0,'#b07440');
+ rr(x+2,y-30,14,36,1,'#141416');rr(x+w-16,y-30,14,36,1,'#141416');
+ const tx=x+w/2,ty=y;rr(tx-26,ty-8,52,8,2,'#202024');rr(tx-25,ty-9,50,2,1,'#3a3a40');const a=spin?T*6:0;ell(tx-4,ty-11,17,3.4,'#0c0c0e');ell(tx-4,ty-11,5,1.2,'#c8323a');cx.save();cx.globalAlpha=.6;ell(tx-4+Math.cos(a)*11,ty-11+Math.sin(a)*2.2,3.5,.8,'#6a6a74');cx.restore();
+ cx.strokeStyle='#c0c4cc';cx.lineWidth=1.4;line(tx+19,ty-11,tx+8,ty-12);circ(tx+19,ty-11,2,'#9aa0aa');cx.fillStyle='rgba(220,230,240,.22)';cx.fillRect(tx-26,ty-24,52,15);cx.strokeStyle='rgba(220,230,240,.5)';cx.lineWidth=1;cx.strokeRect(tx-26,ty-24,52,15)}
+function bdBookcase(x,y,w,h){const tk='#b8682e',dk='#6a3a1c',body=h-14;
+ for(const lx of[x+14,x+w-14]){cx.strokeStyle='#1d1d1f';cx.lineWidth=1.6;line(lx-4,y+body,lx-8,GY);line(lx+4,y+body,lx,GY)}
+ rr(x,y,w,body,3,tk);rr(x-2,y-1,w+4,5,2,'#c47436');
+ for(const[sy,sh]of[[y+7,(body-14)/2],[y+9+(body-14)/2,(body-14)/2]]){rr(x+8,sy,w-16,sh,2,'#3a2414');for(let i=0;x+10+i*4.4<x+w-12;i++){const bx=x+10+i*4.4,bh=sh-3-hash(i*5+sy)*5;rr(bx,sy+sh-bh,3.8,bh,.8,['#1f5a8a','#2f8aa8','#3a6a3a','#8a2a2a','#e8e0cc','#1d1d22','#c8a050','#4a3a6a','#2fa0c0'][(hash(i*11+sy)*9)|0])}
+  cx.strokeStyle=dk;cx.lineWidth=2;cx.beginPath();cx.moveTo(x+8,sy+sh);cx.quadraticCurveTo(x+w/2,sy+sh+6,x+w-8,sy+sh);cx.stroke()}
+ rr(x+w-10,y+3,6,body-6,2,'rgba(0,0,0,.12)');
+ const fr=(fx,fw,fh,c1,c2,pic)=>{rr(fx,y-fh,fw,fh,1,c1);pic(fx+3,y-fh+3,fw-6,fh-6);rr(fx+fw/2-1,y-2,2,2,0,'#555')};
+ fr(x+10,30,23,'#1f9a6a',null,(a,b,c,d)=>{cx.fillStyle=lg(b,b+d,['#b8d8f0','#ffffff']);cx.fillRect(a,b,c,d);tri(a,b+d,a+c*.4,b+4,a+c*.8,b+d,'#e8eef4');rr(a+9,b+8,3,8,1,'#d02a3a');rr(a+13,b+8,3,8,1,'#d8b8c8')});
+ fr(x+w/2-13,26,34,'#e8e0d0',null,(a,b,c,d)=>{cx.fillStyle=lg(b,b+d,['#2a4a2a','#5a7a3a']);cx.fillRect(a,b,c,d);tri(a+c*.3,b+d,a+c/2,b+8,a+c*.7,b+d,'#8a7a5a');rr(a+c/2-1,b+12,2,5,1,'#222')});
+ fr(x+w-40,30,23,'#c8784a',null,(a,b,c,d)=>{cx.fillStyle=lg(b,b+d,['#f0a050','#2a2a5a']);cx.fillRect(a,b,c,d);for(let i=0;i<5;i++)rr(a+2+i*5,b+d-6-hash(i)*6,3,8,0,'#1a1a30');cx.strokeStyle='#ffd880';cx.lineWidth=1;line(a,b+d-1,a+c,b+d-4)})}
 function bdSideboard(x,y,w,h){const tk='#b8682e',dk='#5e3218',ed='#7a4220',body=h-12;
  for(const lx of[x+16,x+w-16]){cx.strokeStyle='#1d1d1f';cx.lineWidth=1.6;line(lx-4,y+body,lx-8,GY);line(lx+4,y+body,lx,GY)}
  rr(x,y,w,body,2,ed);rr(x+3,y+5,w-6,body-8,1,tk);rr(x-2,y-1,w+4,6,2,'#c47436');rr(x-2,y+4,w+4,1.5,0,dk);
@@ -1397,6 +1429,8 @@ function bdPlat(p,x){const s=BDST[p.x]||'glow',w=p.w,y=p.y,h=GY-y;
   rr(x,y-2,w,14,3,'#f4ecdf');rr(x,y+10,w,3,0,'#c8bca8');for(let i=0;i<3;i++){const sx=x+24+i*48;rr(sx,y+14,14,26,3,'#e2283a');rr(sx-2,y+12,18,6,3,'#fff');rr(sx+8,y+34,10,8,4,'#e2283a')}
   bdMantelTop(x,y,w);bdNut(x+w+20,GY,1.25,'santa');return}
  if(s==='sideboard'){bdSideboard(x,y,w,h);return}
+ if(s==='records'){bdRecords(x,y,w,h);return}
+ if(s==='bookcase'){bdBookcase(x,y,w,h);return}
  if(s==='shelf'){rr(x,y-2,w,10,2,'#8a5a2b');rr(x,y+6,w,2,0,'#5a3418');for(let i=0;i<w-12;i+=12){const hh=18+hash(i+p.x)*12;rr(x+6+i,y-2-hh,9,hh,1,['#c81e30','#2f7fd6','#1f9a4f','#ffd34d','#8a4fd0'][(i/12+p.y)%5|0])}return}
  if(s==='table'){rr(x,y-2,w,12,3,'#9a6a3a');rr(x+8,y+10,8,h-10,2,'#7a4a22');rr(x+w-16,y+10,8,h-10,2,'#7a4a22');rr(x+6,y-1,w-12,3,1,'#fff');bdCheese(x+w-70,y-2);return}
  if(s==='speaker'){rr(x,y-2,w,h+2,4,'#1a1a1e');for(let yy=y+6;yy<GY-20;yy+=40){const pr=12+Math.max(0,Math.sin(T*12+p.x))*1.6;circ(x+w/2,yy+18,pr,'#333');circ(x+w/2,yy+18,pr*.45,'#555')}rr(x,y-2,w,4,2,BC[(T*3|0)%6]);return}
@@ -1468,7 +1502,7 @@ function bdBgHome(a,b){cx.fillStyle='#f2ecde';cx.fillRect(0,-400,W,H+400);
  for(const[ry,rh]of[[54,8],[187,10]]){rr(0,ry-1,W,rh+2,0,'#ddd5c3');rr(0,ry,W,rh,0,'#faf7ef');rr(0,ry+1,W,2,0,'#fffdf8');rr(0,ry+rh-2,W,1.5,0,'#e4dccb')}
  for(const wx of[300,1220,2100]){if(bdVis(wx,140))bdWinFrame(wx-cam,70,100,120,1)}
  if(bdVis(1095,90)){const x=1095-cam,mw=116,mh=84,my=74;cx.strokeStyle='#8a7a5a';cx.lineWidth=1;line(x-40,62,x-20,my);line(x+40,62,x+20,my);rr(x-mw/2-7,my-7,mw+14,mh+14,3,'#3a2416');rr(x-mw/2-3,my-3,mw+6,mh+6,2,'#5a3a24');cx.fillStyle=lg(my,my+mh,['#e8eff3','#b9c8d3']);cx.fillRect(x-mw/2,my,mw,mh);cx.save();cx.beginPath();cx.rect(x-mw/2,my,mw,mh);cx.clip();cx.fillStyle='rgba(255,255,255,.55)';cx.beginPath();cx.moveTo(x-30,my);cx.lineTo(x-14,my);cx.lineTo(x-58,my+mh);cx.lineTo(x-74,my+mh);cx.fill();cx.fillStyle='rgba(255,255,255,.35)';cx.beginPath();cx.moveTo(x-4,my);cx.lineTo(x+2,my);cx.lineTo(x-42,my+mh);cx.lineTo(x-48,my+mh);cx.fill();cx.restore()}
- if(bdVis(790,120)){const x=790-cam;cx.strokeStyle='#8a7a5a';cx.lineWidth=1;line(x-50,62,x-14,72);line(x+50,62,x+14,72);bdBeachPic(x,74)}for(const[px,c]of[[1600,'#e2283a'],[2280,'#1f9a4f']]){if(!bdVis(px,80))continue;const x=px-cam;cx.strokeStyle='#8a7a5a';cx.lineWidth=1;line(x-14,62,x,90);line(x+14,62,x,90);rr(x-26,90,52,40,2,'#8a5a2b');rr(x-22,94,44,32,1,c);circ(x-6,108,6,'#ffd34d');tri(x-20,124,x+4,104,x+20,124,'#fff')}
+ if(bdVis(790,120)){const x=790-cam;cx.strokeStyle='#8a7a5a';cx.lineWidth=1;line(x-50,62,x-14,72);line(x+50,62,x+14,72);bdBeachPic(x,74)}bdWallArt();
  if(bdVis(1700,120)){const x=1700-cam;tri(x-70,GY-10,x,40,x+70,GY-10,'#1f7a3a');tri(x-58,GY-80,x,30,x+58,GY-80,'#2a8a46');rr(x-10,GY-12,20,14,2,'#7a4a22');starP(x,34,12,'#ffd34d');for(let i=0;i<16;i++){const t=i/16,yy=60+t*170,xx=x+(hash(i)-.5)*t*120;circ(xx,yy,4,BC[(i+(T*2|0))%6])}
   for(const[gx,gw,c]of[[-60,34,'#e2283a'],[-20,40,'#2f7fd6'],[26,30,'#ffd34d']]){rr(x+gx,GY-30,gw,28,3,c);rr(x+gx+gw/2-2,GY-30,4,28,0,'#fff');rr(x+gx,GY-18,gw,4,0,'#fff')}}
  cx.fillStyle='#17406b';cx.font='800 18px "Baloo 2",sans-serif';cx.textAlign='center';if(bdVis(560,200)){const x=560-cam;for(let i=0;i<13;i++){const t=i/12,px=x-150+t*300,py=150+Math.sin(t*Math.PI)*16;tri(px-10,py,px+10,py,px,py+18,BC[i%6])}cx.fillText('Happy Birthday Maria!',x,140)}cx.textAlign='left';
