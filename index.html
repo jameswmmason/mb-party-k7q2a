@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 102</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 103</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -1261,7 +1261,7 @@ function bdStep(dt){if(!BD||!bdOn())return;const ex=E.x;
  if(ex>2350)bdLine('disco',d.st==='follow'?d:E,"Disco time! Lights, lasers, bubbles!",2.8);
  if(ex>3150)bdLine('bub',ph.st==='follow'?ph:null,'Bubbles! Bounce on the bubbles!',2.6);
  if(ex>3300)bdLine('para',gr.st==='follow'?gr:null,"With 23 people in a room, there's a 50% chance two share a birthday. Tonight it's just you, sis!",3.8);
- if(ex>3520)bdLine('lzh',d.st==='follow'?d:null,'Jump over the lasers!',2.4);
+ if(ex>3520)bdLine('lzh',d.st==='follow'?d:null,'Look! A rainbow piñata! Jump and hit it!',2.6);
  if(ex>4000)bdLine('book',ga.st==='follow'?ga:null,"This is going in my next book!",3);
  if(ex>4600)bdLine('taxi',ha.st==='follow'?ha:null,"Time to go out! Henry's, here we come!",3);
  // leaving the house: Elwyn, Phoebe and the pets stay home
@@ -1291,7 +1291,7 @@ function bdStep(dt){if(!BD||!bdOn())return;const ex=E.x;
   if(T-c.t>.5&&!c.s1){c.s1=1;if(c.rev){say(al,'HISSSS!',1.4);setTimeout(()=>{if(BD&&bdOn())say(ja,'Yelp! Sorry, Alfie Cat!',1.8)},500)}else{say(ja,'Woof woof!',1.3);tone(220,.12,'square',.035);tone(196,.14,'square',.035,0,.18)}}
   const out=c.rev?(Math.min(ja.x,al.x)>cam+W+80):(Math.max(ja.x,al.x)<cam-80);if(out||T-c.t>7){BD.chase=null;al.st=BD.home?'window':'away';ja.st='follow';ja.x=c.rev?cam-70:cam-70;BD.fol.push(ja);if(c.rev)setTimeout(()=>{if(BD&&bdOn())say(d,'Ha! Alfie Cat showed him!',2.4)},300)}}
  // lasers in the home disco
- if(state==='play'&&E.dz<=0&&E.on&&E.y>GY-14&&ex>3620&&ex<3880&&bdLaserOn()&&T>BD.lz+1.2){BD.lz=T;E.dz=.55;say(E,'Whoa! Lasers!',1.4);burst(E.x,E.y-40,['#ff3b3b','#ffd34d','#fff'],14,140,0,.5);tone(880,.08,'square',.03)}
+ /* v103: the floor laser is gone */
  // followers walk behind Maria
  /* v54: whoever is talking (or about to) walks first, the queue is tighter, and they catch up faster */
  {const spk=new Set(B.filter(q=>BD.fol.includes(q.o)).map(q=>q.o));if(BD.lq.length&&BD.fol.includes(BD.lq[0][0]))spk.add(BD.lq[0][0]);BD.ford=[...BD.fol.filter(a=>spk.has(a)),...BD.fol.filter(a=>!spk.has(a))]}
@@ -1541,7 +1541,7 @@ function bdBgDisco(a,b){cx.fillStyle=lg(0,H,['#160a2a','#2a1250']);cx.fillRect(0
  for(let i=Math.floor(cam/140);i*140<cam+W;i++){const x=i*140-cam;cx.strokeStyle='#333';cx.lineWidth=1;cx.beginPath();cx.moveTo(x,50);cx.quadraticCurveTo(x+70,66,x+140,50);cx.stroke();for(let k=1;k<6;k++){const t=k/6;circ(x+t*140,50+Math.sin(t*Math.PI)*12+3,3.2,BC[(k+i+(T*3|0))%6])}}
  if(bdVis(3080,80)){const x=3080-cam;rr(x-22,GY-34,44,34,6,'#e8e8f0');rr(x-22,GY-34,44,6,3,'#2f7fd6');circ(x+14,GY-20,7,'#1a1a2a');for(let i=0;i<5;i++)rr(x-16+i*5,GY-24,3,14,1,'#9aa0b8')}
  for(const q of BD?BD.bub:[]){if(q.x<a||q.x>b)continue;const x=q.x-cam;cx.strokeStyle='rgba(220,240,255,.7)';cx.lineWidth=1.2;cx.beginPath();cx.arc(x,q.y,q.r,0,7);cx.stroke();circ(x-q.r*.35,q.y-q.r*.35,q.r*.25,'rgba(255,255,255,.6)')}
- if(bdVis(3750,200)){const on=bdLaserOn(),x1=3620-cam,x2=3880-cam;rr(x1-14,GY-36,14,36,3,'#2a2a3a');rr(x2,GY-36,14,36,3,'#2a2a3a');circ(x1-7,GY-22,3,on?'#ff3b3b':'#552');circ(x2+7,GY-22,3,on?'#ff3b3b':'#552');if(on){cx.save();cx.shadowColor='#ff3b3b';cx.shadowBlur=10;for(const dy of[22,30])rr(x1,GY-dy-1,x2-x1,2.4,1,'#ff5a5a');cx.restore()}}
+ 
  bdCeil(a,b)}
 function bdBgOut(a,b){cx.fillStyle=lg(0,H,['#0d1838','#2a3a6a']);cx.fillRect(0,-400,W,H+400);for(let i=0;i<50;i++){const x=((hash(i)*3000-cam*.2)%(W+40)+W+40)%(W+40)-20;circ(x,hash(i+7)*180,hash(i+3)*1.4+.4,'rgba(255,255,255,.8)')}circ(W*.8-cam*.02,60,18,'#fff6d8');circ(W*.8-cam*.02-6,56,16,'#2a3a6a00');
  if(bdVis(5100,320)){const x=BDZ.C-cam;rr(x,40,400,GY-40,0,'#efe6d6');for(let yy=60;yy<GY;yy+=22)rr(x,yy,400,1,0,'rgba(0,0,0,.05)');cx.fillStyle='#3a3a4a';cx.beginPath();cx.moveTo(x-10,44);cx.lineTo(x+200,-20);cx.lineTo(x+410,44);cx.closePath();cx.fill();
