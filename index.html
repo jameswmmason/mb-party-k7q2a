@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 100</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 101</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -1737,7 +1737,7 @@ function swimTorso(){const sb='#7cc8f2',rg='#ff8a1f';cx.strokeStyle=rg;cx.lineWi
 const SNL=['Father Christmas','Santa Claus','Santa','Saint Nicholas','St Nick','Père Noël','Babbo Natale','Sinterklaas','Weihnachtsmann','Joulupukki','Siôn Corn','Daidí na Nollag','Old Saint Nick','Old Father Christmas'];
 function isS(){try{return CH==='s'}catch(e){return false}}
 function SNAME(){try{if(state==='menu')return SNL[0];const i=typeof LVI==='number'?LVI:0;return SNL[((i%SNL.length)+SNL.length)%SNL.length]}catch(e){return SNL[0]}}
-const SCOL={red:'#c8202b',green:'#2e7d3a',blue:'#2f62c8'};
+const SCOL={red:'#c8202b',burgundy:'#7e2035',green:'#2e7d3a',blue:'#2f62c8',navy:'#33478c',plum:'#6e3080',gold:'#d4a017',gingerbread:'#9a5a2a'}; /* v101: 8 suit colours */
 const SOF={workshop:'workshop',train:'workshop',wrap:'workshop',kitchen:'workshop',ginger:'workshop',cocoa:'workshop',
  sky:'sack',roofs:'sack',world:'sack',stable:'sack',sparkle:'sack',post:'sack',
  snow:'robe',forest:'robe',mountain:'robe',village:'robe',nlights:'robe',globe:'robe',carol:'robe',snowman:'robe',
@@ -1749,7 +1749,7 @@ const SLV={'Snowy Hills':1,'Ice Skating Lake':1,'Christmas Village':1,'Hot Choco
 const PJS=c=>{try{return !!(c&&c.me&&TH&&TH.id==='bedroom'&&state!=='menu')}catch(e){return false}};
 function santaOutfit(){if(PJS({me:1}))return 'pjs';if(SAN.of&&SOFN[SAN.of])return SAN.of;try{const L=LV[LVI];if(L&&SLV[L.name])return 'classic'}catch(e){}const id=TH&&TH.id;return SOF[id]||'classic'}
 function pjStripes(col,gap){cx.save();cx.clip();cx.rotate(.45);for(let k=-14;k<14;k++)rr(-60,k*gap,120,gap*.42,0,col);cx.restore()}
-function SANC(of){of=of||santaOutfit();const col=SCOL[SAN.c]||SCOL.red,dk=shade(col,-.18),tr=SAN.c==='green'?'#c8202b':'#2e7d3a';
+function SANC(of){of=of||santaOutfit();const col=SCOL[SAN.c]||SCOL.red,dk=shade(col,-.18),tr=SAN.c==='green'?'#c8202b':SAN.c==='gold'?'#c8202b':'#2e7d3a';
  const o={me:1,santa:of,col,dk,tr,sk:SAN.sk||'#fde3d3',ey:SAN.ey||'#6b3a1a',sh:'#2a2a2a',t:col,s:dk,hat:col,h:'#f4f4f4',ears:'human'};
  if(of==='workshop'){o.t='#f3ead6';o.s=col}
  if(of==='jumper')o.s=shade(tr,-.15);
@@ -1779,7 +1779,7 @@ function santaHead(c,front,q){const o=front?0:3.5,SK=c.sk,W='#ffffff',HR='#f4f4f
 let SAN0=null,SAPV=0;
 function saRows(){const box=$('saRows');box.innerHTML='';const row=l=>{const r=document.createElement('div');r.className='mer';r.innerHTML='<b>'+l+'</b>';box.appendChild(r);return r};
  const set=(r,b,f)=>{f();r.querySelectorAll('.sw').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');tone(784,.06,'triangle',.06)};
- const cr=row('Clothes');for(const[k,col]of Object.entries(SCOL)){const b=document.createElement('button');b.className='sw'+(SAN.c===k?' sel':'');b.style.background=col;b.setAttribute('aria-label',k);b.onclick=()=>set(cr,b,()=>{SAN.c=k});cr.appendChild(b)}
+ const cr=row('Clothes');for(const[k,col]of Object.entries(SCOL)){const b=document.createElement('button');b.className='sw'+(SAN.c===k?' sel':'');b.style.background=col;b.setAttribute('aria-label',k);b.title=k[0].toUpperCase()+k.slice(1);b.onclick=()=>set(cr,b,()=>{SAN.c=k});cr.appendChild(b)}
  for(const[k,l]of[['sk','Skin'],['ey','Eyes']]){const r=row(l);for(const col of MEO[k]){const b=document.createElement('button');b.className='sw'+(SAN[k]===col?' sel':'');b.style.background=col;b.setAttribute('aria-label',l);b.onclick=()=>set(r,b,()=>{SAN[k]=col});r.appendChild(b)}}
  const orow=row('Outfit');for(const[k,l]of[['level','By level'],...Object.entries(SOFN)]){const b=document.createElement('button');b.className='tb'+((SAN.of||'level')===k?' sel':'');b.textContent=l;b.onclick=()=>{SAN.of=k;SAPV=performance.now();orow.querySelectorAll('.tb').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');tone(784,.06,'triangle',.06);saNote()};orow.appendChild(b)}
  const p=document.createElement('p');p.id='saOf';p.style.cssText='font-size:13px;color:#6b7f95;margin:4px 0 0';box.appendChild(p);saNote()}
