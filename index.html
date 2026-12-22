@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 108</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 109</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -5591,7 +5591,7 @@ let JJB=null;
 function jjbandInit(){JJB=TH&&TH.id==='jjband'?{n:0,got:0,all:0,said:0}:null}
 function bandHi(a){if(!BANDK.includes(a.k))return;bandSnd(a.k);a.play=1;setTimeout(()=>{if(!a.fol||!JJB)a.play=0},2600);
  if(!JJB)return;JJB.got++;
- if(a.k!=='pikes'){a.fol=1;a.fi=JJB.n++}
+ if(a.k!=='pikes'){a.fol=1;a.fi=JJB.n++;a.join=1}
  setTimeout(()=>{if(state!=='play')return;E.toot=T;jjToot('hi');say(E,a.k==='pikes'?'See you at the big stage!':'Yes please! Welcome to the band!',2.2);a.play=0},2700);
  if(JJB.got===BANDK.length&&!JJB.all){JJB.all=1;setTimeout(()=>{if(state==='play'){E.toot=T;jjToot('saints');say(E,"That's the whole band! Let's go to the big stage!",3)}},5200)}}
 function jjbandStep(dt){if(!JJB||!TH||TH.id!=='jjband')return;
@@ -5600,9 +5600,10 @@ function jjbandStep(dt){if(!JJB||!TH||TH.id!=='jjband')return;
  for(const a of FO){if(a.fd==null){a.fd=110+a.fi*48+Math.random()*30;a.mvg=0;a.wt=0}
   const dx=E.x-a.x,ad=Math.abs(dx),sg=Math.sign(dx)||1;
   if(ad>W*1.2){a.x=E.x-sg*W*.7}
+  if(a.join){const tx=E.x-(E.dir||1)*(96+Math.min(a.fi,3)*30),jd=tx-a.x;if(Math.abs(jd)<12||T-(a.jt||(a.jt=T))>4){a.join=0;a.mvg=0}else{a.x+=Math.sign(jd)*Math.min(230,60+Math.abs(jd)*3)*dt;a.flip=jd>0?1:0;if(a.hop<=0&&Math.random()<dt*2.4)a.hop=.3;a.y+=(GY-a.y)*Math.min(1,dt*3);continue}}
   if(!a.mvg&&ad>a.fd+50)a.mvg=1;
   if(a.mvg){const v=Math.min(270,70+(ad-a.fd)*2.2);a.x+=sg*v*dt;a.flip=sg>0?1:0;if(a.hop<=0&&Math.random()<dt*2.4)a.hop=.3;if(ad<=a.fd)a.mvg=0}
-  else{a.flip=dx>0?1:0;if(ad<72)a.x-=sg*90*dt;
+  else{if(ad<72){a.x-=sg*90*dt;a.flip=sg>0?0:1}else a.flip=dx>0?1:0;
    if(state==='play'&&!a.play&&Math.random()<dt*.05){a.play=1;if(Math.random()<.3)bandSnd(a.k,.2);setTimeout(()=>{if(state==='play')a.play=0},1400)}}
   a.y+=(GY-a.y)*Math.min(1,dt*3);if(state==='win')a.play=1}
  const BW={trexdj:100,kangaroo:110,flamingo:56,baboon:66,gorillas:84,arcticfox:56,eelglock:76,hornet:70,cockatoo:84};for(const air of[0,1]){const G=FO.filter(a=>(a.k==='hornet'||a.k==='cockatoo')==!!air).sort((p,q)=>p.x-q.x);for(let i=0;i+1<G.length;i++){const p=G[i],q=G[i+1],need=((BW[p.k]||60)+(BW[q.k]||60))/2,gap=q.x-p.x;if(gap<need){const push=(need-gap)*Math.min(1,dt*4)/2;p.x-=push;q.x+=push}}}}
