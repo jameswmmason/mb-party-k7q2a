@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 110</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 111</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -3698,7 +3698,7 @@ function step(dt){T+=dt;if(BD&&bdOn())bdStep(dt);petsStep(dt);raceStep(dt);s2Ste
   B.cars.forEach(c=>{if(c.fr){c.fr.x=c.x;c.fr.y=GY-8-((c.fr.h||60)<50?18:0)}});if(!E.att||E.att.k!=='bump')B.px=Math.max(B.a+30,Math.min(B.b-40,B.px))}
  for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.t-=dt;if(p.t<=0)P.splice(i,1)}
  for(let i=B.length-1;i>=0;i--){B[i].t-=dt;if(B[i].t<=0)B.splice(i,1)}
- const tgt=Math.max(0,Math.min(LEVEL-W,E.x-W*(TH.auto||TH.fly?.28:.4)));cam+=(tgt-cam)*Math.min(1,dt*6);
+ const tgt=(JJB&&JJB.fin)?JJB.fin.cam:Math.max(0,Math.min(LEVEL-W,E.x-W*(TH.auto||TH.fly?.28:.4)));cam+=(tgt-cam)*Math.min(1,dt*6);
  if(WPK)wpCam(dt);else if(CLIMB){let ty=camY;if(E.on||!E.ctrl)ty=E.y-H*.62;else if(E.y-H*.35<camY)ty=E.y-H*.35;ty=Math.max(STAR.y-90,Math.min(0,ty));camY+=(ty-camY)*Math.min(1,dt*(E.ctrl?5:3))}else camY=0;
  for(const f of flakes){f.y+=f.s*dt*22*(1+gsh*5);f.x+=Math.sin(T+f.r*3)*.2-(cam-pc)*.5*f.s;if(f.x<0)f.x+=W+20;if(f.y>H){f.y=-4;f.x=Math.random()*(W+20)}}}
 function draw(){cx.setTransform(S*dpr,0,0,S*dpr,0,0);
@@ -5570,6 +5570,7 @@ function buildJJ(){const L=build({name:"Jumbo Jim's Band",theme:'jjband',gap:'wa
  seq:['start','stairs','gapSmall','blocks','gapSmall','stairs','springLedge','gapSmall','blocks','gapSmall','stairs','gapSmall','blocks','springLedge','gapSmall','stairs','springLedge','stairs'],friends:[]});
  L.trees=[];L.jj=1;Object.defineProperty(L,'hid',{get(){try{return !(PC.m||PC.test)}catch(e){return true}}});
  const spot=(x,need)=>{let best=null,bd=1e9;for(const[a,b]of L.ground){if(b-a<need*2+20)continue;const cx2=Math.max(a+need,Math.min(b-need,x)),d=Math.abs(cx2-x);if(d<bd){bd=d;best=cx2}}return best==null?x:best};
+ {const EXT=900;L.giant+=EXT;L.len+=EXT;L.ground[L.ground.length-1][1]+=EXT;L.stage=L.gate+520}
  const JJLINES=jjLines(),ground=['arcticfox','trexdj','pikes','gorillas','eelglock','flamingo','baboon','kangaroo'],need={trexdj:70,pikes:120,eelglock:60};
  ground.forEach((k,i)=>{const x=spot(L.len*(.06+i*.105),need[k]||45);L.an.push([k,x,JJLINES[k]])});
  const led=L.pl.filter(p=>p[1]<=150&&p[2]>=120).sort((a,b)=>a[0]-b[0]),lh=led.slice(-2);lh.forEach(p=>{if(p)p[3]=56});
@@ -5595,7 +5596,8 @@ function bandHi(a){if(!BANDK.includes(a.k))return;bandSnd(a.k);a.play=1;setTimeo
  if(a.k!=='pikes'){a.fol=1;a.fi=JJB.n++;a.join=1}
  setTimeout(()=>{if(state!=='play')return;E.toot=T;jjToot('hi');say(E,a.k==='pikes'?'See you at the big stage!':'Yes please! Welcome to the band!',2.2);a.play=0},2700);
  if(JJB.got===BANDK.length&&!JJB.all){JJB.all=1;setTimeout(()=>{if(state==='play'){E.toot=T;jjToot('saints');say(E,"That's the whole band! Let's go to the big stage!",3)}},5200)}}
-function jjbandStep(dt){if(!JJB||!TH||TH.id!=='jjband')return;
+function jjbandStep(dt){if(!JJB||!TH||TH.id!=='jjband')return;if(JJB.fin){jjFinStep(dt);return}
+ if(state==='play'&&!JJB.done&&LV[LVI].stage&&gate.o>=1&&E.x>=LV[LVI].stage-150&&E.on&&!R){jjFinStart(LV[LVI]);return}
  if(!JJB.said&&state==='play'&&lvlT<=0){JJB.said=1;setTimeout(()=>{if(state==='play')say(E,"I want to start a band! Let's find some friends who play music!",3)},400)}
  const FO=AN.filter(a=>a.fol);
  for(const a of FO){if(a.fd==null){a.fd=110+a.fi*48+Math.random()*30;a.mvg=0;a.wt=0}
@@ -5618,7 +5620,9 @@ function bgJJ(){cx.fillStyle=lg(0,H,['#bfe6ff','#e8f7ff']);cx.fillRect(0,0,W,H);
  const m1=cam*.25;cx.fillStyle='#8fd27a';cx.beginPath();cx.moveTo(0,GY-60);for(let x=0;x<=W+40;x+=40)cx.lineTo(x,GY-70-Math.sin((x+m1)*.006)*26-Math.sin((x+m1)*.017)*8);cx.lineTo(W,H);cx.lineTo(0,H);cx.fill();jjTreesBack();
  const m2=cam*.5;for(let i=Math.floor(m2/520)-1;i<(m2+W)/520+2;i++){const x=i*520-m2;oE(x+120,GY-30,70,34,0,'#6f7173',1.4);wr('#8d8f91',.8,[[x+80,GY-40,x+110,GY-52,x+140,GY-44]]);
   for(let k=0;k<24;k++){const bx=x+k*22+hash(i*31+k)*10,bh=14+hash(i*7+k)*18;cx.strokeStyle=k%2?'#2f8a2a':'#1f6a20';cx.lineWidth=2.2;cx.beginPath();cx.moveTo(bx,GY-2);cx.quadraticCurveTo(bx+2,GY-bh*.6,bx+6*(k%3-1),GY-bh);cx.stroke()}}
- const gx=GIANT-cam-200;if(gx>-160&&gx<W+60){oE(gx,GY-10,120,26,0,'#6f7173',1.6);rr(gx-100,GY-40,200,10,4,'#c9a227');cx.font='900 14px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillStyle='#8a4fd0';cx.fillText('THE BIG STAGE',gx,GY-48);cx.textAlign='left'}}
+ const gx=((LV[LVI]&&LV[LVI].stage)||GIANT-200)-cam;if(gx>-480&&gx<W+480){oE(gx,GY-4,430,24,0,'#6f7173',1.6);wr('#8d8f91',1,[[gx-300,GY-12,gx-150,GY-20,gx,GY-14],[gx+40,GY-14,gx+200,GY-22,gx+340,GY-12]]);
+  for(const s of[-1,1]){rr(gx+s*300-4,GY-190,8,186,3,'#7a4a22')}if(!(JJB&&JJB.fin)){rr(gx-200,GY-214,400,46,12,'#fff6e0');cx.strokeStyle='#8a4fd0';cx.lineWidth=3;cx.strokeRect(gx-194,GY-208,388,34);cx.font='900 22px "Baloo 2",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#8a4fd0';cx.fillText("🐘 JUMBO JIM'S BAND",gx,GY-190);cx.textAlign='left';cx.textBaseline='alphabetic'}
+  cx.strokeStyle='#555';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(gx-300,GY-160);cx.quadraticCurveTo(gx,GY-120,gx+300,GY-160);cx.stroke();for(let k=0;k<14;k++){const u=k/13,bx=gx-290+u*580,by=GY-160+Math.sin(u*Math.PI)*36-2;tri(bx-8,by,bx+8,by,bx,by+14,BC[k%6])}}}
 
 CHAP.push([LV.findIndex(l=>l.jj),"🐘 Jumbo Jim's Band"]);
 
@@ -5652,7 +5656,7 @@ function jjTreeAt(x,y,h,seed,flip,alpha){const img=jjTree(seed),s=h/300;cx.save(
 function jjTreesBack(){const m1=cam*.25;for(let i=Math.floor(m1/380)-1;i<(m1+W)/380+2;i++){const x=i*380-m1+hash(i)*120;jjTreeAt(x,GY-58-hash(i+3)*20,80+hash(i+7)*30,i%3,i%2,.65)}
  const m2=cam*.55;for(let i=Math.floor(m2/640)-1;i<(m2+W)/640+2;i++){const x=i*640-m2+220+hash(i*5)*160;jjTreeAt(x,GY-2,150+hash(i*3)*50,(i+1)%3,(i+1)%2)}}
 /* now and then a big tree right at the front (sparse, slightly see-through so play stays clear) */
-function jjFront(){if(!TH||TH.id!=='jjband')return;const m=cam*1.25;for(let i=Math.floor(m/1900)-1;i<(m+W)/1900+2;i++){if(i<1)continue;const x=i*1900-m+hash(i*11)*400;if(x<-200||x>W+200)continue;jjTreeAt(x,H+250,300,i%3,i%2)}}
+function jjFront(){if(!TH||TH.id!=='jjband')return;if(JJB&&JJB.fin){jjFinDraw();return}const m=cam*1.25;for(let i=Math.floor(m/1900)-1;i<(m+W)/1900+2;i++){if(i<1)continue;const x=i*1900-m+hash(i*11)*400;if(x<-200||x>W+200)continue;jjTreeAt(x,H+250,300,i%3,i%2)}}
 /* climbable treetops: platforms of kind 56 drawn as one of the trees, crown at the platform */
 function jjTreeTop(p,x){const h=GY-(p.y-22);cx.save();jjTreeAt(x+p.w/2,GY+4,h+26,(Math.round(p.x)%3+3)%3,0);cx.restore()}
 /* rescues: a friendly croc that swims you to the bank, a hippo that lifts you up */
@@ -5685,6 +5689,45 @@ function NEXTV(i){let j=i+1;while(j<LV.length&&LV[j].hid)j++;return j<LV.length?
  LV.splice(0,LV.length,...fin,...dr,...bd);
  const ch=[];for(const[i,t]of CHAP){const l=old[i];if(!l||l.draft)continue;ch.push([LV.indexOf(l),t])}
  if(dr.length)ch.push([LV.indexOf(dr[0]),'🚧 Still being built']);CHAP.splice(0,CHAP.length,...ch)}
+
+/* ---------- v111: Jumbo Jim's Band finale – the band lines up at the big stage, each one is introduced, then an original call-and-response tune where jump plays Jumbo's notes ---------- */
+const JJF={order:['trexdj','arcticfox','pikes','gorillas','eelglock','flamingo','baboon','kangaroo','hornet','cockatoo'],
+ slot:{pikes:-330,trexdj:-185,arcticfox:-90,eelglock:95,gorillas:185,flamingo:262,baboon:330,kangaroo:400,hornet:-125,cockatoo:125},
+ intro:{trexdj:'On the decks... T. rex!',arcticfox:'On the beatbox... Arctic fox!',pikes:'On the mics... the pike!',gorillas:'On the maracas... the gorillas!',eelglock:'On the glockenspiel... electric eel!',flamingo:'On the oboe... flamingo!',baboon:'On the bassoon... baboon!',kangaroo:'On the didgeridoo... kangaroo!',hornet:'On the cornet... hornet!',cockatoo:'On the kazoo... cockatoo!'},
+ call:[[0,2,4,7],[5,4,2,4],[3,5,4,2],[7,6,5,4]],resp:[[4,4,2,0],[2,1,0,0],[4,5,4,2],[2,4,0,0]],root:[0,3,4,0],BEAT:.42};
+function jjNote(d,v){v=v||1;toneCh='e';tone(nf(d),.32,'sawtooth',.045*v);tone(nf(d)*2,.32,'square',.012*v);E.toot=T;P.push({x:E.x+(E.dir||1)*30,y:E.y-80,vx:(Math.random()-.5)*40,vy:-90,g:0,t:1,l:1,c:NOTEC[((d%7)+7)%7],r:4,ch:'♪'})}
+function jjFinStart(L){const F={ph:'walk',t0:T,sx:L.stage,cam:Math.max(0,L.stage-W/2),list:[],i:-1,b:-1,pn:0,kj:K.j,mine:0};
+ for(const k of JJF.order){if(k==='pikes'){if(AN.some(a=>a.k==='pikes'&&a.g))F.list.push({k,fake:1,x:L.stage+JJF.slot.pikes,y:GY,play:0,hop:0});continue}const a=AN.find(q=>q.k===k&&q.fol);if(a){a.fin=1;F.list.push(a)}}
+ JJB.fin=F;E.ctrl=false;E.vx=0;E.att=null;say(E,"Here's the big stage! Everybody, get ready!",2.4)}
+function jjFinStep(dt){const F=JJB.fin,t=T-F.t0;IDA=null;
+ E.vx=0;E.on=true;E.y=GY;E.x+=(F.sx-E.x)*Math.min(1,dt*3);E.dir=1;
+ for(const a of F.list){if(a.fake)continue;const tx=F.sx+JJF.slot[a.k];a.x+=(tx-a.x)*Math.min(1,dt*2.6);a.y+=(GY-a.y)*Math.min(1,dt*3);a.fol=Math.abs(tx-a.x)>20?1:0;a.flip=Math.abs(tx-a.x)>20?(tx>a.x?1:0):(a.x>F.sx?0:1)}
+ if(F.ph==='walk'&&t>2.6){F.ph='intro';F.t0=T;F.i=-1}
+ else if(F.ph==='intro'){const i=Math.floor((T-F.t0)/1.6);if(i!==F.i){if(F.i>=0&&F.list[F.i])F.list[F.i].play=0;F.i=i;
+   if(i<F.list.length){const a=F.list[i];a.play=1;a.hop=.5;bandSnd(a.k,.9);F.txt=JJF.intro[a.k];F.spot=a.x}
+   else if(i===F.list.length){F.txt="And on the trunk... JUMBO JIM!";F.spot=E.x;E.wave=.9;jjToot('fan');E.toot=T;burst(E.x,E.y-70,BC,30,200,0,1.2)}
+   else{F.ph='song';F.t0=T+.4;F.b=-1;F.pn=0;F.txt='Your turn! Press jump to play!';F.spot=E.x;F.list.forEach(a=>a.play=0)}}}
+ else if(F.ph==='song'){const b=Math.floor((T-F.t0)/JJF.BEAT);
+  if(K.j&&!F.kj&&b>=0){const s=Math.floor(b/8),pos=b%8;if(s<4&&pos<4&&F.pn<4){jjNote(JJF.call[s][F.pn]);F.pn++;F.mine++}}F.kj=K.j;
+  if(b!==F.b&&b>=0){F.b=b;const s=Math.floor(b/8),pos=b%8;
+   if(s>=4){F.ph='end';F.t0=T;F.txt="Jumbo Jim's Band!";F.spot=null;
+    [0,2,4,7,9,11].forEach((d,k)=>{tone(nf(d),1.6,'triangle',.05,0,k*.02);tone(nf(d)*2,1.6,'sawtooth',.012,0,k*.02)});tone(nf(-7),1.6,'sawtooth',.05);try{noise(1.2,.12)}catch(e){}
+    for(let k=0;k<4;k++)burst(F.sx+(k-1.5)*200,GY-150,BC,30,240,200,1.8,'c');F.list.forEach(a=>{a.play=1;a.hop=.6});return}
+   if(pos===0){F.pn=0;F.txt=s===0?'Your turn! Press jump to play!':'Your turn again!'}
+   if(pos===4)F.txt='Now the band!';
+   /* backing: beatbox kick + hat, maracas, bassoon root, a scratch at the end of each section */
+   toneCh='e';tone(68,.14,'sine',.2,40);if(pos%2)try{noise(.04,.04)}catch(e){}
+   if(pos%4===0){tone(nf(JJF.root[s]-14),.7,'sawtooth',.045);tone(nf(JJF.root[s]-7),.7,'sine',.03)}
+   if(pos===7){tone(300,.1,'sawtooth',.03,900);tone(900,.1,'sawtooth',.03,300,.11)}
+   if(pos<4){if(F.pn<=pos){jjNote(JJF.call[s][pos],.85);F.pn=pos+1}}
+   else{const d=JJF.resp[s][pos-4];tone(nf(d)*2,.3,'triangle',.05);tone(nf(d),.26,'sawtooth',.03);tone(nf(d)*1.5,.26,'square',.012);
+    F.list.forEach((a,k)=>{a.play=(k+pos)%3===0?1:a.play;if(Math.random()<.3)a.hop=.35})}
+   if(pos===0||pos===4)F.list.forEach(a=>a.play=0)}}
+ else if(F.ph==='end'&&T-F.t0>3.2){F.list.forEach(a=>{a.play=0;a.fin=0;a.fol=1});JJB.fin=null;JJB.done=1;E.ctrl=true;say(E,'What a band! Now for the giant candy cane!',3)}}
+function jjFinDraw(){const F=JJB&&JJB.fin;if(!F)return;
+ for(const a of F.list)if(a.fake){cx.save();cx.translate(a.x-cam,a.y);A.pikes(a);cx.restore()}
+ if(F.ph!=='walk'){cx.save();cx.fillStyle='rgba(20,10,50,.28)';cx.fillRect(0,0,W,H);if(F.spot!=null){const x=F.spot-cam,g=cx.createRadialGradient(x,GY-60,10,x,GY-60,140);g.addColorStop(0,'rgba(255,250,200,.45)');g.addColorStop(1,'rgba(255,250,200,0)');cx.fillStyle=g;cx.fillRect(x-160,0,320,H);cx.fillStyle='rgba(255,250,200,.12)';cx.beginPath();cx.moveTo(x-20,0);cx.lineTo(x+20,0);cx.lineTo(x+110,GY);cx.lineTo(x-110,GY);cx.closePath();cx.fill()}cx.restore()}
+ if(F.txt){cx.save();cx.font='900 22px "Baloo 2",sans-serif';cx.textAlign='center';cx.textBaseline='middle';const w=cx.measureText(F.txt).width+40;rr(W/2-w/2,64+insT,w,40,14,'rgba(255,255,255,.95)');cx.fillStyle='#8a4fd0';cx.fillText(F.txt,W/2,85+insT);cx.restore()}}
 
 /* ---------- v79: Fire Station ---------- */
 function buildFire(){const L=build({name:'Fire Station',theme:'firest',gap:'abyss',k:[35,35],fixed:1,
