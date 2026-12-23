@@ -4564,7 +4564,7 @@ function rDrawPets(){for(const p of PETS){if(p.hide)continue;const sx=p.x-cam;if
  btn.hidden=!(onGH&&!stand&&!xbox);
  const ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/i.test(ua);
  btn.addEventListener('click',async e=>{e.stopPropagation();try{ac()}catch(_){}if(dp){dp.prompt();try{await dp.userChoice}catch(_){}dp=null;return}
-  tx.innerHTML=ios?'<p style="margin:0">On iPhone or iPad, in <b>Safari</b>:</p><ol><li>Tap the <b>Share</b> button (a square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol><p style="margin:8px 0 0">'+(BDSOLO?'The party':'Elwyn')+' will be on your home screen and the game opens full screen.</p>'
+  tx.innerHTML=ios?'<p style="margin:0">On iPhone or iPad, in <b>Safari</b>:</p><ol><li>Tap the <b>Share</b> button (a square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol><p style="margin:8px 0 0">'+'The game will be on your home screen and opens full screen.</p>'
    :android?(navigator.brave?'<p style="margin:0">On Android, in <b>Brave</b>:</p><ol><li>Tap the <b>⋮</b> menu (at the top or bottom right, depending on your toolbar).</li>':'<p style="margin:0">On Android, in <b>Chrome</b>:</p><ol><li>Tap the <b>⋮</b> menu at the top right.</li>')+'<li>Tap <b>Add to Home screen</b> (or <b>Install app</b>).</li><li>Tap <b>Add</b> or <b>Install</b>.</li></ol>'
    :'<p style="margin:0">On a computer, in <b>Chrome</b> or <b>Edge</b>, click the <b>install</b> icon at the right of the address bar, then <b>Install</b>.</p>';
   ov.hidden=false});
