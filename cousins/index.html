@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Hand Story Adventure</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="claude:search" content="A side-scrolling Christmas platform game for young children, played on a phone, tablet, computer or with a game controller. You run and jump as an elf, a dog or a cat through 43 snowy, sweet and festive levels, collecting candy canes and waving hello to friendly characters. Bonus levels include a New Year's Eve fireworks tour of cities and a 12 Days of Christmas song level, plus holiday levels with giant teeth to brush, a circus, an aeroplane flight to a sunny island and a water park with slides, pools and a lift. Four difficulty settings, from always-rescued to one life with a friendly polar bear giving chase. A race mode lets you race the pets to the finish for cups, medals and best times. Bright cartoon art with big touch buttons, like a gentle Mario-style platformer.">
+<meta name="claude:search" content="A summer platform adventure. A dog walk past an old well turns into caves, a bone piano and a pirate ship.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
@@ -57,8 +57,9 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 .petbox{position:relative;height:150px;display:grid;place-items:center}#petMsg{text-align:center!important;margin-left:auto!important;margin-right:auto!important}.pgift{font-size:96px;cursor:pointer;animation:gw 1.2s ease-in-out infinite;user-select:none}#petcv{width:200px;height:147px}.pconf{position:absolute;font-size:22px;pointer-events:none;animation:pcf 1.4s ease-out forwards}@keyframes pcf{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
 #mute{z-index:7!important}#sndp{z-index:7!important}
 </style>
+<style>/* noflash */#start{display:none!important}html,body{background:#8fd4ff}body:not(.up)>.ov,body:not(.up)>.b,body:not(.up)>#home,body:not(.up)>#c{visibility:hidden}</style>
 </head>
-<body>
+<body><script>setTimeout(()=>document.body.classList.add('up'),4000)</script>
 <canvas id="c"></canvas>
 <div id="sa" style="position:fixed;left:0;top:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);visibility:hidden;pointer-events:none"></div>
 
@@ -162,8 +163,8 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 .link{margin-top:10px;border:3px solid #cfe2f2;background:#fff;border-radius:30px;font:800 17px/1.1 'Baloo 2',system-ui,sans-serif;color:#17406b;text-decoration:none;padding:8px 22px;white-space:nowrap;min-height:44px;box-shadow:0 4px 0 #cfe2f2;cursor:pointer}.link:active{transform:translateY(2px);box-shadow:0 2px 0 #cfe2f2}#arcYes{font-size:17px;padding:8px 20px;border-radius:30px;min-height:44px;margin-top:10px;white-space:nowrap}.arcsaved{margin:4px 0 0;font-size:13px;color:#4a5f75}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
-<h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 148</p>
+<h1 id="gtitle">Hand Story Adventure</h1>
+
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -211,7 +212,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 <div class="ov" id="turn" hidden><div class="card">
 <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" style="margin-top:6px"><rect x="20" y="8" width="38" height="64" rx="8" fill="none" stroke="#17406b" stroke-width="4"/><rect x="40" y="30" width="64" height="38" rx="8" fill="#e2283a"/><path d="M70 14a22 22 0 0 1 22 12" fill="none" stroke="#1f9a4f" stroke-width="4" stroke-linecap="round"/><path d="M86 26l7 1 1-7" fill="none" stroke="#1f9a4f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <h1>Turn your phone <span>sideways</span></h1>
-<p id="turnp">Elwyn's world is wide, so it's best played sideways.</p>
+<p id="turnp">This one is best played sideways.</p>
 <button class="go" id="anyway">Play anyway</button>
 </div></div>
 
@@ -3742,7 +3743,7 @@ function treeSvg(){const c=decoLoad(),bc=DOPT.b.find(o=>o[0]===c.b)[2],tc=DOPT.t
 const CHAP=[[43,'🚀 More adventures'],[58,'🌟 Even more adventures'],[0,'❄️ Snowy fun'],[8,'🍬 Sweet treats'],[13,'🧊 Ice & wild places'],[19,'🎄 Indoors & stories'],[26,'🎅 North Pole countdown'],[32,'🌙 Christmas Eve'],[37,'🎆 Bonus levels'],[39,'🏖️ Holiday fun']];
 function lvOpen(i){if(LV[i]&&(LV[i].jj||LV[i].draft))return !LV[i].hid;let ul=0;try{ul=PC.ul}catch(e){}if(ul||i===0||SAVE.lv[LV[i].name])return true;let f=-1;LV.forEach((l,j)=>{if(SAVE.lv[l.name]&&!l.hid)f=j});return i<=f+1}
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function updNames(){let n='Elwyn';try{n=PNAME0()}catch(e){}const g=$('gtitle');if(g)g.innerHTML=escH(n)+"'s <span>Christmas Adventure</span>";const t=$('turnp');if(t)t.textContent=n+"'s world is wide, so it's best played sideways."}
+function updNames(){let n='Elwyn';try{n=PNAME0()}catch(e){}const g=$('gtitle');if(g)g.innerHTML=escH(n)+"'s <span>Christmas Adventure</span>";const t=$('turnp');if(t)t.textContent="This one is best played sideways."}
 function renderMenu(){if(BDSOLO){bdStartShow();return}if(HANDSOLO){handStartShow();return}ARCON=false;if(BDCH0!=null){CH=BDCH0;BDCH0=null}bdButton(false);updNames();if(typeof renderPlayAs==='function')renderPlayAs();let firstLocked=-1;$('lvls').innerHTML=LV.map((l,i)=>{if(l.hid)return '';const op=lvOpen(i);if(!op){if(firstLocked<0)firstLocked=i;return ''}const ch=CHAP.find(c=>c[0]===i);const hd=ch?`<div class="chap">${ch[1]}</div>`:'';const r=SAVE.lv[l.name];let g='';const pool=r&&r.b?[0,1,2].map(k=>giftFor(l.name,k)):null;for(let k=0;k<3;k++)g+=r&&k<r.b?(r.o[k]?'<span class="toy" title="'+pool[k][0]+'">'+pool[k][1]+'</span>':GW):GN;return hd+`<button class="lv" data-i="${i}" style="background:${LVC[i]}"><b style="color:${LVC[i]}">${i+1}</b><span class="em">${l.theme==='decor'&&SAVET()?treeSvg():l.icicles?'🧊':LEM[l.theme]||'🎄'}</span><span class="nm">${l.name}</span><span class="gifts">${g}${rBadge(l.name)}</span></button>`}).join('')+(firstLocked>=0?(CHAP.find(c=>c[0]===firstLocked)?`<div class="chap">${CHAP.find(c=>c[0]===firstLocked)[1]}</div>`:'')+`<div class="lv lvlock"><b>${firstLocked+1}</b><span class="em">❓</span><span class="nm">Next adventure…</span><span class="gifts">🔒</span></div>`:'');
  const tot=jarTot(),fill=Math.min(1,(tot%100)/100),j=SAVE.jar;$('jar').innerHTML=`<svg viewBox="0 0 34 40"><rect x="5" y="2" width="24" height="6" rx="2" fill="#c9a227"/><path d="M4 10h26v24a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="rgba(200,230,255,.6)" stroke="#9cc6e2" stroke-width="2"/><rect x="6" y="${36-24*fill}" width="22" height="${24*fill}" rx="2" fill="#ff8fb0"/>${[0,1,2,3,4].map(k=>fill>k/5?`<circle cx="${9+k*4}" cy="${33-k*4}" r="2.5" fill="${['#e2283a','#ffd34d','#1f9a4f','#2f7fd6','#fff'][k]}"/>`:'').join('')}</svg><span>Treat jar: ${tot} treats · ${SAVE.st} sticker${SAVE.st===1?'':'s'}</span>`;
  $('jarp').innerHTML=`🍭 Candy canes: ${j.c||0} · 🍬 Sweets: ${j.s||0} · 🪙 Pudding coins: ${j.o||0} · ⭐ Stars: ${j.t||0} · ✨ Magic dust: ${j.d||0} · ⚪ Snowballs: ${j.b||0} · ⚫ Humbugs: ${j.h||0}${SAVE.st?'<div class="stk">'+STICK.slice(0,SAVE.st).join('')+'</div>':'<div>Collect 100 treats for your first sticker!</div>'}<div>${100-tot%100} more treats until the next sticker.</div>`}
@@ -7249,7 +7250,7 @@ function bgHive(){cx.fillStyle=lg(0,H,['#ffd870','#f0a030']);cx.fillRect(0,0,W,H
 Object.assign(A,{queenbee(a){const fl=Math.sin(T*30)*.4;for(const d of[-1,1]){cx.save();cx.translate(0,-50);cx.rotate(d*(.6+fl));ell(d*8,-8,8,12,'rgba(220,240,255,.75)');cx.restore()}ell(0,-30,16,22,'#ffd34d');for(const yy of[-40,-28,-16])rr(-15,yy,30,5,2,'#1d1d1f');circ(0,-58,11,'#ffd34d');circ(-4,-60,1.8,'#1d1d1f');circ(4,-60,1.8,'#1d1d1f');cx.strokeStyle='#8a5a1a';cx.lineWidth=1.3;cx.beginPath();cx.arc(0,-55,3,.2,Math.PI-.2);cx.stroke();cx.fillStyle='#e2283a';cx.beginPath();cx.moveTo(-8,-68);cx.lineTo(-6,-78);cx.lineTo(-2,-72);cx.lineTo(0,-80);cx.lineTo(2,-72);cx.lineTo(6,-78);cx.lineTo(8,-68);cx.fill()}});
 Object.assign(HT,{queenbee:84});
 
-STAGE2();loadLevel(0);reset();resize();requestAnimationFrame(loop);if(BDSOLO)bdSoloInit();if(HANDSOLO)handSoloInit();
+STAGE2();loadLevel(0);reset();resize();requestAnimationFrame(()=>document.body.classList.add('up'));requestAnimationFrame(loop);if(BDSOLO)bdSoloInit();if(HANDSOLO)handSoloInit();
 }
 </script>
 </body>
