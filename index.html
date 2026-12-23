@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 118</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 119</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -2835,7 +2835,7 @@ function drawRides(front){
    else{rr(x-30,GY-26,60,22,9,c.c);rr(x-33,GY-10,66,9,4,'#1d1d1d');rr(x-26,GY-24,52,4,2,'rgba(255,255,255,.4)');circ(x+20,GY-17,3,'#ffd34d')}}}}
  if(front&&T<(E.dizzy||0)&&state==='play')for(let i=0;i<3;i++){const an=T*5+i*2.1;starP(E.x-cam+Math.cos(an)*16,E.y-96+Math.sin(an)*5,5,'#ffd34d')}}
 function drawFloe(x,y,w,f){if(x+w<-20||x>W+20)return;
- if(f&&f.k==='horse')return drawHorse(x,y,w,f);
+ if(f&&f.k==='horse')return drawHorse(x,y,w,f);if(f&&f.k==='tractor')return drawTractor(x,y,w,f);
  if(f&&f.k&&(xFloe(x,y,w,f)||xFloe2(x,y,w,f)||xFloe3(x,y,w,f)))return;
  if(TH.id==='toyshop')return toyTop(x,y,w);
  if(TH.id==='pirate')return pirBarrel(x,y,w);
@@ -5690,7 +5690,7 @@ function drawHippo(x,y){const H1='#9a8aa6',HD='#7d6c8c',PK='#e8a8b8',wg=Math.sin
  cx.restore()}
 
 /* ---------- v110: unfinished levels moved to a hidden '🚧 Still being built' section at the end (Settings switch, off by default) ---------- */
-const DRAFTT=['farm','playg','smkt','easter','dino','bakery','seaside','market','icep','castle','jungle','sea','fairyg','firest','bsite','zoo','rainbow','treeh','balloonf','lightt','picnic','museum','ccfact','library','starsky','desert','hive'];
+const DRAFTT=['playg','smkt','easter','dino','bakery','seaside','market','icep','castle','jungle','sea','fairyg','firest','bsite','zoo','rainbow','treeh','balloonf','lightt','picnic','museum','ccfact','library','starsky','desert','hive'];
 function NEXTV(i){let j=i+1;while(j<LV.length&&LV[j].hid)j++;return j<LV.length?j:0}
 {const old=LV.slice(),fin=[],dr=[],bd=[];for(const l of LV){if(l.theme==='bday')bd.push(l);else(DRAFTT.includes(l.theme)?dr:fin).push(l)}
  dr.forEach(l=>{l.draft=1;Object.defineProperty(l,'hid',{get(){try{return !PC.dr}catch(e){return true}},configurable:true})});
@@ -6069,6 +6069,25 @@ UPG.cloudf={init(s,L){s.f=(L.fans||[]).map(x=>({x}));s.m=(L.mach||[]).map((x,i)=
    if(m.on){const n=5;for(let k=0;k<n;k++){const u=(T*.35+k/n)%1;flake(x+Math.sin(u*7+k)*24,GY-165-u*140,7+u*5,'rgba(255,255,255,'+(1-u)+')',T+k);flake(x+Math.sin(u*7+k)*24,GY-165-u*140,4+u*3,m.c,T*1.4+k)}}}},
  front(s){upgHud('❄️ Snowflake machines: '+s.n+' / 3','#17406b');if(s.snow){const u=Math.min(1,(T-s.snow)/2);for(let k=0;k<90*u;k++){const v=(T*.18+hash(k*3))%1;flake((hash(k)*W*1.2+Math.sin(T+k)*30)%W,v*(H+20)-10,3+hash(k+9)*6,'rgba(255,255,255,.95)',T+k)}}},
  win(s){if(s.n>=3){s.snow=T;upgJingle([659,784,880,1046,1175,1318],'sine',.08,.18);say(E,"It's snowing everywhere! Snow for Christmas!",3)}else say(E,'Brrr! Next time I\'ll switch on all the snowflake machines!',2.6)}};
+
+/* --- Christmas on the Farm (full): a tractor with a hay trailer drives you across the muddy field, five hens' nests hide Christmas eggs (green button), the barn party at the end --- */
+{const L=upgL('farm');if(L){const j=L.ground.findIndex(([a,b],i)=>i>0&&b-a>340&&a>L.len*.42);if(j>0){const x0=L.ground[j][0]+170;const g=lvAddGap(L,x0,860,720,'hay');if(g){L.mud=[g[0],g[1]];L.fl.push([g[0]+8,g[1]-8-130,130,.5,{k:'tractor',y:GY-50}]);for(let k=0;k<5;k++)L.canes.push([g[0]+120+k*120,GY-100])}}
+ L.nests=upgSpots(L,[.1,.28,.5,.7,.86],50);L.need=Math.round(L.canes.length*.6)}}
+function drawTractor(x,y,w,f){const d=f.dx<-.01?-1:f.dx>.01?1:(f.dir||1);f.dir=d;const tx=d>0?x+w+4:x-4;
+ rr(x,y+14,w,12,3,'#8a5a2a');for(let k=0;k<3;k++)rr(x+6+k*(w-12)/3,y+2,(w-12)/3-4,14,3,'#e8c860');for(let k=0;k<3;k++){cx.strokeStyle='#c8a040';cx.lineWidth=1.4;line(x+10+k*(w-12)/3,y+9,x+(w-12)/3*(k+1)-2,y+9)}
+ for(const wx of[x+24,x+w-24]){circ(wx,y+36,13,'#2a2a2e');circ(wx,y+36,6,'#c8282e');cx.save();cx.translate(wx,y+36);cx.rotate(x*.06);rr(-1.5,-12,3,24,1,'#555');cx.restore()}
+ cx.strokeStyle='#555';cx.lineWidth=3;line(d>0?x+w:x,y+22,tx,y+22);
+ cx.save();cx.translate(tx,0);cx.scale(d,1);rr(0,y-6,58,30,6,'#d83030');rr(4,y-44,30,40,4,'#d83030');rr(8,y-40,22,18,3,'#bfe6ff');rr(2,y-48,34,6,3,'#a81e24');rr(44,y-24,4,18,2,'#444');
+ if(Math.sin(T*8)>.3)circ(46+Math.sin(T*3)*2,y-30-((T*30)%14),4,'rgba(200,200,200,.7)');
+ circ(18,y+30,20,'#2a2a2e');circ(18,y+30,9,'#f0c020');cx.save();cx.translate(18,y+30);cx.rotate(x*.04);for(let k=0;k<4;k++){cx.rotate(Math.PI/2);rr(-2,10,4,8,1,'#444')}cx.restore();circ(50,y+38,12,'#2a2a2e');circ(50,y+38,5,'#f0c020');circ(56,y+4,3,'#fff3a0');cx.restore()}
+UPG.farm={init(s,L){s.n=(L.nests||[]).map(x=>({x,got:0}));s.got=0;s.mud=L.mud;s.party=0},
+ act(s){const q=s.n.find(o=>!o.got&&Math.abs(E.x-o.x)<46&&E.y>GY-60);if(!q)return false;q.got=1;s.got++;toneCh='e';[660,520].forEach((f,i)=>tone(f,.12,'square',.04,0,i*.1));burst(q.x,GY-14,['#fffaf0','#ffe9a0','#e8c860'],16,150,300,.8);upgJingle([523,659,784],'triangle',.07,.1);
+  say(E,s.got<5?'A Christmas egg! '+s.got+' of 5!':'All five eggs! The hens will be so happy!',2.4);return true},
+ back(s){if(s.mud){const a=s.mud[0]-cam,b=s.mud[1]-cam;if(b>-20&&a<W+20){rr(a,GY-2,b-a,H-GY+4,0,'#6a4424');for(let k=0;k<9;k++){const px=a+30+((b-a-60)*hash(k+3));ell(px,GY+18+hash(k)*30,22+hash(k+1)*18,6,'#4e3018')}for(let k=0;k<6;k++)ell(a+40+k*(b-a-80)/5,GY+4,10,3,'rgba(255,255,255,.25)');
+   cx.fillStyle='#5a3a1e';cx.font='800 13px "Baloo 2",sans-serif';}}
+  for(const q of s.n){const x=q.x-cam;if(x<-40||x>W+40)continue;ell(x,GY-6,26,9,'#c8a040');for(let k=-3;k<=3;k++){cx.strokeStyle='#a88030';cx.lineWidth=1.6;line(x+k*7,GY-12,x+k*7+4,GY-2)}if(!q.got){ell(x-6,GY-14,6,8,'#fffaf0');ell(x+6,GY-15,6,8,'#ffe9a0');if(Math.sin(T*3+q.x)>.6)starP(x+12,GY-26,3,'#fff3a0')}}},
+ front(s){upgHud('🥚 Christmas eggs: '+s.got+' / 5','#8a5a2a');if(s.party){const gx=GIANT-cam;for(let k=0;k<14;k++){const u=(T*.6+k/14)%1;circ(gx-200+hash(k)*400,40+u*200,4,['#ff4050','#ffd34d','#5ad06a','#4fa0ff'][k%4])}}},
+ win(s){if(s.got>=5){s.party=1;upgJingle([392,392,392,294,330,330,294,0,494,494,440,440,392],'square',.06,.2);for(let k=0;k<3;k++)setTimeout(()=>burst(GIANT-60+k*40,GY-60,['#fffaf0','#ffe9a0','#ff4050','#5ad06a'],30,240,300,1.4),k*350);say(E,'Moo! Oink! Cluck! A Christmas party in the barn!',3)}else say(E,'Cluck! Next time I\'ll find all the eggs!',2.6)}};
 
 /* ---------- v79: Fire Station ---------- */
 function buildFire(){const L=build({name:'Fire Station',theme:'firest',gap:'abyss',k:[35,35],fixed:1,
