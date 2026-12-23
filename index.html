@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 128</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 129</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -2835,7 +2835,7 @@ function drawRides(front){
    else{rr(x-30,GY-26,60,22,9,c.c);rr(x-33,GY-10,66,9,4,'#1d1d1d');rr(x-26,GY-24,52,4,2,'rgba(255,255,255,.4)');circ(x+20,GY-17,3,'#ffd34d')}}}}
  if(front&&T<(E.dizzy||0)&&state==='play')for(let i=0;i<3;i++){const an=T*5+i*2.1;starP(E.x-cam+Math.cos(an)*16,E.y-96+Math.sin(an)*5,5,'#ffd34d')}}
 function drawFloe(x,y,w,f){if(x+w<-20||x>W+20)return;
- if(f&&f.k==='horse')return drawHorse(x,y,w,f);if(f&&f.k==='tractor')return drawTractor(x,y,w,f);if(f&&f.k==='bronto')return drawBronto(x,y,w,f);
+ if(f&&f.k==='horse')return drawHorse(x,y,w,f);if(f&&f.k==='tractor')return drawTractor(x,y,w,f);if(f&&f.k==='bronto')return drawBronto(x,y,w,f);if(f&&f.k==='hippoB')return drawHippoB(x,y,w,f);
  if(f&&f.k&&(xFloe(x,y,w,f)||xFloe2(x,y,w,f)||xFloe3(x,y,w,f)))return;
  if(TH.id==='toyshop')return toyTop(x,y,w);
  if(TH.id==='pirate')return pirBarrel(x,y,w);
@@ -5690,7 +5690,7 @@ function drawHippo(x,y){const H1='#9a8aa6',HD='#7d6c8c',PK='#e8a8b8',wg=Math.sin
  cx.restore()}
 
 /* ---------- v110: unfinished levels moved to a hidden '🚧 Still being built' section at the end (Settings switch, off by default) ---------- */
-const DRAFTT=['jungle','sea','fairyg','firest','bsite','zoo','rainbow','treeh','balloonf','lightt','picnic','museum','ccfact','library','starsky','desert','hive'];
+const DRAFTT=['sea','fairyg','firest','bsite','zoo','rainbow','treeh','balloonf','lightt','picnic','museum','ccfact','library','starsky','desert','hive'];
 function NEXTV(i){let j=i+1;while(j<LV.length&&LV[j].hid)j++;return j<LV.length?j:0}
 {const old=LV.slice(),fin=[],dr=[],bd=[];for(const l of LV){if(l.theme==='bday')bd.push(l);else(DRAFTT.includes(l.theme)?dr:fin).push(l)}
  dr.forEach(l=>{l.draft=1;Object.defineProperty(l,'hid',{get(){try{return !PC.dr}catch(e){return true}},configurable:true})});
@@ -6275,6 +6275,30 @@ function castleGear(k,x,y,s,d){cx.save();cx.translate(x,y);cx.scale(s*(d||1),s);
  else if(k==='shield'){cx.fillStyle='#2f7fd6';cx.beginPath();cx.moveTo(-14,-16);cx.lineTo(14,-16);cx.lineTo(14,2);cx.quadraticCurveTo(14,16,0,22);cx.quadraticCurveTo(-14,16,-14,2);cx.closePath();cx.fill();cx.strokeStyle='#ffd34d';cx.lineWidth=3;cx.stroke();rr(-2,-12,4,28,1,'#ffd34d');rr(-10,-4,20,4,1,'#ffd34d')}
  else{cx.fillStyle='#c81e2e';cx.beginPath();cx.moveTo(-10,-16);cx.lineTo(10,-16);cx.lineTo(16,16);cx.lineTo(-16,16);cx.closePath();cx.fill();rr(-12,-18,24,5,2,'#ffd34d')}
  cx.restore()}
+
+/* --- Jungle Safari (full): hop across the wide river on the backs of bobbing hippos, snap five shy animals peeping out of the leaves with the safari camera (green button), photo album at the end --- */
+{const L=upgL('jungle');if(L){const j=L.ground.findIndex(([a,b],i)=>i>0&&b-a>340&&a>L.len*.45);if(j>0){const x0=L.ground[j][0]+170;const g=lvAddGap(L,x0,820,700,'water');if(g){L.river=g;for(let k=0;k<4;k++){const hx=g[0]+70+k*150;L.fl.push([hx,hx,90,0,{k:'hippoB',hy:GY+6,amp:26,hs:1.3,ph:k*1.6}]);L.canes.push([hx+45,GY-90])}}}
+ L.peep=upgSpots(L,[.12,.3,.52,.7,.87],55);L.need=Math.round(L.canes.length*.6)}}
+function drawHippoB(x,y,w,f){cx.save();cx.beginPath();cx.rect(x-30,0,w+60,GY+8);cx.clip();cx.fillStyle='#9a7ab0';cx.beginPath();cx.ellipse(x+w/2,y+16,w/2+6,24,0,Math.PI,0);cx.fill();ell(x+w/2,y+4,w/2-6,5,'rgba(255,255,255,.18)');
+ ell(x+w+6,y+8,18,15,'#9a7ab0');circ(x+w+2,y-6,5,'#fff');circ(x+w+3,y-6,2.4,'#1d1d1f');ell(x+w-6,y-10,4,6,'#8a6aa0');ell(x+w+20,y+2,3,2,'#5a3a70');cx.restore();
+ if(y>GY-6)for(let k=0;k<3;k++){const u=(T*1.5+k/3)%1;cx.strokeStyle='rgba(255,255,255,'+(1-u)+')';cx.lineWidth=1.5;cx.beginPath();cx.ellipse(x+w/2,GY+4,w/2+10+u*20,4+u*3,0,0,7);cx.stroke()}}
+function jungleHead(k,x,y){cx.save();cx.translate(x,y);
+ if(k==='tiger'){circ(-12,-14,7,'#f08a1a');circ(12,-14,7,'#f08a1a');circ(0,0,18,'#f08a1a');for(const d of[-1,1]){cx.strokeStyle='#1d1d1f';cx.lineWidth=2.5;line(d*16,-4,d*8,-2);line(d*16,4,d*9,3)}rr(-2,-17,4,8,1,'#1d1d1f');ell(0,8,9,6,'#fff');circ(-6,-4,2.6,'#1d1d1f');circ(6,-4,2.6,'#1d1d1f');circ(0,5,2.4,'#e26a8a')}
+ else if(k==='zebra'){ell(0,0,14,20,'#fff');ell(-8,-20,4,8,'#fff');ell(8,-20,4,8,'#fff');for(let i=0;i<4;i++)rr(-14,-14+i*7,28,3,1,'#1d1d1f');ell(0,14,11,8,'#3a3a3a');circ(-6,-4,2.4,'#1d1d1f');circ(6,-4,2.4,'#1d1d1f');rr(-3,-28,6,10,2,'#1d1d1f')}
+ else if(k==='elephant'){ell(-18,-2,12,16,'#9aa0ab');ell(18,-2,12,16,'#9aa0ab');circ(0,-2,16,'#aab0bb');rr(-5,4,10,22,5,'#aab0bb');circ(-6,-6,2.4,'#1d1d1f');circ(6,-6,2.4,'#1d1d1f');rr(-11,10,4,6,2,'#fffaf0');rr(7,10,4,6,2,'#fffaf0')}
+ else if(k==='toucan'){circ(0,0,13,'#1d1d1f');ell(-2,4,8,8,'#fff');circ(4,-4,4,'#fff');circ(5,-4,2,'#1d1d1f');cx.fillStyle='#f0a020';cx.beginPath();cx.moveTo(10,-6);cx.quadraticCurveTo(34,-6,36,6);cx.quadraticCurveTo(22,2,10,4);cx.fill();rr(30,0,6,5,2,'#e2283a')}
+ else{ell(0,4,18,12,'#5ac040');circ(-9,-6,7,'#5ac040');circ(9,-6,7,'#5ac040');circ(-9,-7,4,'#fff');circ(9,-7,4,'#fff');circ(-9,-7,2,'#1d1d1f');circ(9,-7,2,'#1d1d1f');cx.strokeStyle='#2a7a20';cx.lineWidth=2;cx.beginPath();cx.arc(0,4,8,.3,Math.PI-.3);cx.stroke()}
+ cx.restore()}
+UPG.jungle={init(s,L){s.p=(L.peep||[]).map((x,i)=>({x,k:['tiger','zebra','elephant','toucan','frog'][i%5],snap:0}));s.n=0;s.flash=0;s.album=0},
+ act(s){const q=s.p.find(o=>!o.snap&&Math.abs(E.x-o.x)<70&&E.y>GY-80);if(!q)return false;q.snap=1;s.n++;s.flash=T;toneCh='e';tone(2400,.05,'square',.05);tone(900,.12,'triangle',.04,0,.06);say(E,'Snap! A '+q.k+'! '+s.n+' of 5 photos!',2);return true},
+ back(s){for(const q of s.p){const x=q.x-cam;if(x<-80||x>W+80)continue;const peek=q.snap?1:Math.max(0,Math.sin(T*.8+q.x*.01)*1.6-.4),py=GY-30-Math.min(1,peek)*34;if(peek>0)jungleHead(q.k,x+4,py);
+   for(const[dx,dy,r,c]of[[-30,-18,22,'#2a8a3a'],[0,-30,26,'#3aa04a'],[30,-18,22,'#2a8a3a'],[-14,-6,18,'#3aa04a'],[16,-6,18,'#2a8a3a']])circ(x+dx,GY+dy,r,c);for(let k=0;k<5;k++){cx.fillStyle='#4ab85a';cx.beginPath();cx.ellipse(x-34+k*17,GY-40+Math.abs(k-2)*6,6,14,(k-2)*.4,0,7);cx.fill()}
+   if(q.snap){rr(x+24,GY-70,26,30,2,'#fff');rr(x+27,GY-67,20,18,1,'#bfe6ff')}}},
+ front(s){if(s.flash&&T-s.flash<.25){cx.save();cx.globalAlpha=(.25-(T-s.flash))*3;cx.fillStyle='#fff';cx.fillRect(0,0,W,H);cx.restore()}
+  if(!E.hide&&state==='play'){const x=E.x-cam+E.dir*12,y=E.y-34;rr(x-8,y-6,16,11,2,'#333');circ(x+E.dir*2,y,4,'#8ab8f0');rr(x-5,y-9,5,3,1,'#555')}
+  if(s.album){const u=Math.min(1,(T-s.album)*1.5);s.p.forEach((q,i)=>{const x=W/2-170+i*85,y=124+(1-u)*220;cx.save();cx.translate(x,y);cx.rotate((i-2)*.06);rr(-34,-38,68,76,3,'#fff');rr(-29,-33,58,50,2,'#bfe6a8');jungleHead(q.k,0,-6);cx.restore()})}
+  upgHud('📷 Safari photos: '+s.n+' / 5','#1f6a2a')},
+ win(s){if(s.n>=5){s.album=T;upgJingle([523,659,784,988,1046],'triangle',.07,.13);say(E,'My safari photo album! Tiger, zebra, elephant, toucan and frog!',3.2)}else say(E,'Next time I\'ll take photos of all the animals!',2.6)}};
 
 /* ---------- v79: Fire Station ---------- */
 function buildFire(){const L=build({name:'Fire Station',theme:'firest',gap:'abyss',k:[35,35],fixed:1,
