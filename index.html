@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 140</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 141</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -5690,7 +5690,7 @@ function drawHippo(x,y){const H1='#9a8aa6',HD='#7d6c8c',PK='#e8a8b8',wg=Math.sin
  cx.restore()}
 
 /* ---------- v110: unfinished levels moved to a hidden '🚧 Still being built' section at the end (Settings switch, off by default) ---------- */
-const DRAFTT=['ccfact','library','starsky','desert','hive'];
+const DRAFTT=['library','starsky','desert','hive'];
 function NEXTV(i){let j=i+1;while(j<LV.length&&LV[j].hid)j++;return j<LV.length?j:0}
 {const old=LV.slice(),fin=[],dr=[],bd=[];for(const l of LV){if(l.theme==='bday')bd.push(l);else(DRAFTT.includes(l.theme)?dr:fin).push(l)}
  dr.forEach(l=>{l.draft=1;Object.defineProperty(l,'hid',{get(){try{return !PC.dr}catch(e){return true}},configurable:true})});
@@ -6477,6 +6477,22 @@ UPG.museum={init(s,L){s.e=(L.exh||[]).map((x,i)=>({x,k:['globe','train','robot',
  front(s){if(s.cert){const u=Math.min(1,(T-s.cert)*2);cx.save();cx.translate(W/2,150);cx.scale(u,u);rr(-110,-40,220,80,8,'#fffaf0');cx.strokeStyle='#c8a040';cx.lineWidth=4;cx.strokeRect(-104,-34,208,68);cx.fillStyle='#8a5a10';cx.font='900 18px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillText('Museum Explorer',0,-4);cx.font='700 13px "Baloo 2",sans-serif';cx.fillText('Elwyn',0,18);cx.restore()}
   upgHud('🏛️ Passport stamps: '+s.n+' / 4','#8a5a10')},
  win(s){if(s.n>=4){s.cert=T;upgJingle([523,659,784,1046,784,1046],'triangle',.07,.13);say(E,'I\'m a Museum Explorer!',3)}else say(E,'Next time I\'ll see all the exhibits!',2.6)}};
+
+/* --- Candy Cane Factory (full): candy-cane hooks glide along an overhead rail across the big ball pit – jump up to grab one and ride across; four flavour testing stands – strawberry, mint, orange, blueberry (green button); the biggest candy cane ever made at the end --- */
+{const L=upgL('ccfact');if(L){const j=L.ground.findIndex(([a,b],i)=>i>0&&b-a>340&&a>L.len*.42);if(j>0){const x0=L.ground[j][0]+170;const g=lvAddGap(L,x0,820,700,'balls');if(g){L.rail={a:g[0]-80,b:g[1]+60,y:GY-205};L.pl=L.pl.filter(p=>!(p[0]<g[1]+80&&p[0]+p[2]>g[0]-140));for(let k=0;k<5;k++)L.canes.push([g[0]+120+k*115,GY-100])}}
+ L.taste=upgSpots(L,[.15,.33,.72,.88],55);if(L.rail)L.taste=L.taste.map(x=>x>L.rail.a-100&&x<L.rail.b+100?L.rail.b+240:x);L.need=Math.round(L.canes.length*.6)}}
+UPG.ccfact={init(s,L){s.r=L.rail||null;s.ride=null;s.rode=0;s.t=(L.taste||[]).map((x,i)=>({x,k:['strawberry','mint','orange','blueberry'][i%4],c:['#ff6b8a','#5ad0a0','#ff9a2a','#5a8af0'][i%4],got:0}));s.n=0;s.big=0},
+ hx(s,i){const r=s.r,len=r.b-r.a;return r.a+((T*110+i*len/4)%len)},
+ act(s){const q=s.t.find(o=>!o.got&&Math.abs(E.x-o.x)<46&&E.y>GY-60);if(!q)return false;q.got=1;s.n++;toneCh='e';[1046,1318].forEach((f,i)=>tone(f,.12,'sine',.05,0,i*.1));burst(q.x,GY-60,[q.c,'#fff'],14,130,200,.7);say(E,'Mmm, '+q.k+' candy cane! Yummy! '+s.n+' of 4!',2);return true},
+ step(s,dt){const r=s.r;if(!r)return;if(s.ride){const x=this.hx(s,s.ride.i);if(x<s.ride.px-50){s.ride=null;E.vy=0;return}s.ride.px=x;E.x=x;E.y=r.y+112;E.vy=0;E.on=false;if(x>r.b-40){s.ride=null;s.rode=1;E.vy=-100;say(E,'Wheee! Down I go!',1.2)}return}
+  if(E.on||E.y>GY-40&&E.vy>=0)return;for(let i=0;i<4;i++){const x=this.hx(s,i);if(x>r.b-90)continue;if(Math.abs(E.x-x)<30&&E.y-75<r.y+60&&E.y-75>r.y-25){s.ride={i,px:x};toneCh='e';tone(700,.1,'triangle',.05);break}}},
+ back(s){const r=s.r;if(r){const a=r.a-cam,b=r.b-cam;if(b>-60&&a<W+60){rr(a-10,r.y-8,b-a+20,10,4,'#9aa0ab');for(const px of[a-10,b+6])rr(px,r.y-8,6,GY-r.y+8,2,'#8a909a');for(let i=0;i<4;i++){const x=this.hx(s,i)-cam;cx.strokeStyle='#e2283a';cx.lineWidth=6;cx.lineCap='round';cx.beginPath();cx.moveTo(x,r.y);cx.lineTo(x,r.y+26);cx.arc(x+10,r.y+26,10,Math.PI,0,true);cx.stroke();cx.strokeStyle='#fff';cx.lineWidth=2;for(let k=0;k<3;k++)line(x-3,r.y+4+k*8,x+3,r.y+8+k*8);circ(x,r.y-2,4,'#555')}}}
+  for(const q of s.t){const x=q.x-cam;if(x<-50||x>W+50)continue;rr(x-20,GY-34,40,34,4,'#fff');rr(x-20,GY-34,40,6,3,q.c);cx.fillStyle=q.c;cx.font='800 8px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillText('TASTE',x,GY-14);cx.textAlign='left';
+   if(!q.got){cx.save();cx.translate(x,GY-44);cx.strokeStyle=q.c;cx.lineWidth=5;cx.lineCap='round';cx.beginPath();cx.moveTo(0,10);cx.lineTo(0,-10);cx.arc(7,-10,7,Math.PI,0);cx.stroke();cx.strokeStyle='#fff';cx.lineWidth=1.6;for(let k=0;k<3;k++)line(-2,6-k*7,2,3-k*7);cx.restore();if(Math.sin(T*3+q.x)>.5)starP(x+14,GY-60,3,'#fff3a0')}}
+  if(s.big){const u=T-s.big;for(let k=0;k<10;k++){circ(GIANT-cam-100+Math.cos(u*3+k)*90,GY-180+Math.sin(u*3+k)*40,4,['#ff6b8a','#5ad0a0','#ff9a2a','#5a8af0','#fff'][k%5])}}},
+ front(s){if(s.ride&&!E.hide){const x=E.x-cam,y=s.r.y;cx.strokeStyle='#e2283a';cx.lineWidth=6;cx.lineCap='round';cx.beginPath();cx.moveTo(x,y);cx.lineTo(x,y+26);cx.arc(x+10,y+26,10,Math.PI,0,true);cx.stroke()}
+  upgHud('🍬 Flavours tasted: '+s.n+' / 4','#b81e2e')},
+ win(s){if(s.n>=4){s.big=T;upgJingle([784,988,1175,1568,1175,1568,2093],'sine',.07,.13);say(E,'The biggest candy cane ever made! In every flavour!',3)}else say(E,'Next time I\'ll taste all the flavours!',2.6)}};
 
 /* ---------- v79: Fire Station ---------- */
 function buildFire(){const L=build({name:'Fire Station',theme:'firest',gap:'abyss',k:[35,35],fixed:1,
