@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 127</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 128</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -5690,7 +5690,7 @@ function drawHippo(x,y){const H1='#9a8aa6',HD='#7d6c8c',PK='#e8a8b8',wg=Math.sin
  cx.restore()}
 
 /* ---------- v110: unfinished levels moved to a hidden '🚧 Still being built' section at the end (Settings switch, off by default) ---------- */
-const DRAFTT=['castle','jungle','sea','fairyg','firest','bsite','zoo','rainbow','treeh','balloonf','lightt','picnic','museum','ccfact','library','starsky','desert','hive'];
+const DRAFTT=['jungle','sea','fairyg','firest','bsite','zoo','rainbow','treeh','balloonf','lightt','picnic','museum','ccfact','library','starsky','desert','hive'];
 function NEXTV(i){let j=i+1;while(j<LV.length&&LV[j].hid)j++;return j<LV.length?j:0}
 {const old=LV.slice(),fin=[],dr=[],bd=[];for(const l of LV){if(l.theme==='bday')bd.push(l);else(DRAFTT.includes(l.theme)?dr:fin).push(l)}
  dr.forEach(l=>{l.draft=1;Object.defineProperty(l,'hid',{get(){try{return !PC.dr}catch(e){return true}},configurable:true})});
@@ -6251,6 +6251,30 @@ UPG.icep={init(s,L){s.b=(L.ib||[]).map(([a,b])=>({a,b,t:0,p:null}));s.f=(L.frz||
   if(s.sparkle){const gx=GIANT-cam;for(let k=0;k<20;k++){const u=(T*.5+hash(k))%1;starP(gx-300+hash(k+3)*500,30+u*240,3+hash(k)*3,'rgba(255,255,255,'+(1-u)+')')}}},
  front(s){for(const b of s.b){const cxp=b.a-80-cam;if(cxp<-40||cxp>W+40)continue;const sy=(SOL.find(q=>cxp+cam>q.x-6&&cxp+cam<q.x+q.w+6)||{y:GY}).y;rr(cxp-12,sy-34,24,34,3,'#5a7ac8');rr(cxp-16,sy-36,32,6,3,'#2f4a9a');gemD(cxp,sy-46+Math.sin(T*2)*3,1.4);if(!b.t&&Math.sin(T*3)>0)starP(cxp+14,sy-62,4,'#fff')}upgHud('🧊 Frozen friends freed: '+s.freed+' / 4','#2a4a9a')},
  win(s){if(s.freed>=4){s.sparkle=1;upgJingle([1318,1568,1760,2093,1760,2093,2637],'sine',.07,.14);say(E,'The Ice Queen says thank you! The whole palace sparkles!',3)}else say(E,'Brrr! Next time I\'ll free all my frozen friends!',2.6)}};
+
+/* --- Knights' Castle (full): pull the lever and the drawbridge comes down over the wide moat; collect a knight's helmet, shield and red cape (green button) and Elwyn wears them; knighted "Sir Elwyn" at the end --- */
+{const L=upgL('castle');if(L){const j=L.ground.findIndex(([a,b],i)=>i>0&&b-a>340&&a>L.len*.45);if(j>0){const x0=L.ground[j][0]+170;const g=lvAddGap(L,x0,640,520,'water');if(g){L.dbr=g;for(let k=0;k<3;k++)L.canes.push([g[0]+140+k*120,GY-70])}}
+ L.kit=upgSpots(L,[.18,.4,.75],50);L.need=Math.round(L.canes.length*.6)}}
+UPG.castle={init(s,L){s.d=L.dbr?{a:L.dbr[0],b:L.dbr[1],t:0,p:null}:null;s.k=(L.kit||[]).map((x,i)=>({x,k:['helmet','shield','cape'][i],got:0}));s.n=0;s.has={};s.sir=0},
+ act(s){const d=s.d;if(d&&!d.t&&Math.abs(E.x-(d.a-70))<50&&E.y>GY-30){d.t=T;toneCh='e';for(let k=0;k<8;k++)tone(180+(k%2)*40,.08,'square',.04,0,k*.12);say(E,'Lower the drawbridge!',1.6);setTimeout(()=>{if(UP&&UP.s===s&&!d.p){d.p={x:d.a-4,y:GY,w:d.b-d.a+8,k:1,sp:0,dx:0};PL.push(d.p);toneCh='e';tone(90,.4,'sawtooth',.08);gsh=.3}},1100);return true}
+  const q=s.k.find(o=>!o.got&&Math.abs(E.x-o.x)<46&&E.y>GY-60);if(!q)return false;q.got=1;s.n++;s.has[q.k]=1;toneCh='e';upgJingle([523,659,784],'square',.05,.1);burst(E.x,E.y-50,['#c8ccd4','#ffd34d','#e2283a'],16,150,200,.8);
+  say(E,(q.k==='helmet'?'A shiny knight\'s helmet!':q.k==='shield'?'A knight\'s shield!':'A royal red cape!')+(s.n<3?'':' I look like a real knight!'),2.2);return true},
+ back(s){const d=s.d;if(d){const a=d.a-cam,b=d.b-cam;if(b>-200&&a<W+200){rr(b,GY-170,70,170,0,'#9aa0ab');for(let k=0;k<4;k++)rr(b+k*20-2,GY-186,14,18,0,'#9aa0ab');cx.fillStyle='#3a2a1a';cx.beginPath();cx.moveTo(b+10,GY);cx.lineTo(b+10,GY-90);cx.quadraticCurveTo(b+35,GY-120,b+60,GY-90);cx.lineTo(b+60,GY);cx.fill();
+    const u=d.t?Math.min(1,(T-d.t)/1.1):0,ang=-Math.PI/2*(1-u*u),L2=b-a+4;cx.save();cx.translate(b+2,GY);cx.rotate(Math.PI+ang*-1);cx.restore();
+    const ex=b+2-Math.cos(ang)*L2,ey=GY+Math.sin(ang)*L2;cx.save();cx.translate(b+2,GY);cx.rotate(Math.atan2(ey-GY,ex-(b+2)));for(let k=0;k<L2;k+=26)rr(k,-6,24,12,2,'#8a5a2a');rr(0,-2,L2,3,0,'#5a3418');cx.restore();
+    cx.strokeStyle='#555';cx.lineWidth=2.5;line(b+40,GY-150,ex+(b-ex)*.15,ey+(GY-ey)*.15);
+    const lx=a-70;rr(lx-14,GY-12,28,12,3,'#5a5f6a');cx.save();cx.translate(lx,GY-10);cx.rotate(d.t?.7:-.7);rr(-3,-34,6,34,2,'#7a4a22');circ(0,-36,6,'#e2283a');cx.restore();if(!d.t&&Math.sin(T*3)>0)starP(lx+16,GY-50,4,'#ffd34d')}}
+  for(const q of s.k){if(q.got)continue;const x=q.x-cam;if(x<-40||x>W+40)continue;const y=GY-30+Math.sin(T*2+q.x)*3;circ(x,y,22,'rgba(255,240,160,.35)');castleGear(q.k,x,y,1,1)}
+  if(s.has.cape&&state!=='menu'&&!E.hide){const x=E.x-cam,y=E.y,sw=Math.sin(T*6)*(Math.abs(E.vx||0)>20?6:2);cx.fillStyle='#c81e2e';cx.beginPath();cx.moveTo(x-8,y-50);cx.lineTo(x+8,y-50);cx.lineTo(x+12-E.dir*(8+sw),y-8);cx.lineTo(x-12-E.dir*(8+sw),y-8);cx.closePath();cx.fill();rr(x-10,y-52,20,5,2,'#ffd34d')}},
+ front(s){const d=s.d;if(d&&d.p){const a=d.a-cam;for(let k=-4;k<d.b-d.a+4;k+=26)rr(a+k,GY-3,24,12,2,'#8a5a2a');rr(a-4,GY,d.b-d.a+8,3,0,'#5a3418')}if(!E.hide&&state!=='menu'){const x=E.x-cam,y=E.y;if(s.has.helmet)castleGear('helmet',x,y-62,.9,E.dir);if(s.has.shield)castleGear('shield',x+E.dir*14,y-26,.75,E.dir)}
+  if(s.sir){const u=T-s.sir;if(u<5){cx.save();cx.globalAlpha=Math.min(1,u*2,(5-u));cx.fillStyle='#ffd34d';cx.font='900 30px "Baloo 2",sans-serif';cx.textAlign='center';cx.strokeStyle='#7a3a10';cx.lineWidth=5;cx.strokeText('Sir Elwyn!',W/2,140);cx.fillText('Sir Elwyn!',W/2,140);cx.restore()}}
+  upgHud('🛡️ Knight\'s kit: '+s.n+' / 3','#5a2a8a')},
+ win(s){if(s.n>=3){s.sir=T;upgJingle([523,523,523,659,784,659,784,1046],'square',.06,.15);burst(E.x,E.y-60,['#ffd34d','#e2283a','#2f7fd6','#fff'],40,240,200,1.4);say(E,'Arise, Sir Elwyn! A real Christmas knight!',3)}else say(E,'Next time I\'ll find all the knight\'s kit!',2.6)}};
+function castleGear(k,x,y,s,d){cx.save();cx.translate(x,y);cx.scale(s*(d||1),s);
+ if(k==='helmet'){cx.fillStyle='#c8ccd4';cx.beginPath();cx.arc(0,0,16,Math.PI,0);cx.lineTo(16,10);cx.lineTo(-16,10);cx.fill();rr(-16,2,32,5,1,'#9aa0ab');rr(2,-2,12,3,1,'#555');rr(2,4,12,2,1,'#555');cx.fillStyle='#e2283a';cx.beginPath();cx.moveTo(-2,-16);cx.quadraticCurveTo(-14,-30,-22,-18);cx.quadraticCurveTo(-12,-22,-4,-14);cx.fill()}
+ else if(k==='shield'){cx.fillStyle='#2f7fd6';cx.beginPath();cx.moveTo(-14,-16);cx.lineTo(14,-16);cx.lineTo(14,2);cx.quadraticCurveTo(14,16,0,22);cx.quadraticCurveTo(-14,16,-14,2);cx.closePath();cx.fill();cx.strokeStyle='#ffd34d';cx.lineWidth=3;cx.stroke();rr(-2,-12,4,28,1,'#ffd34d');rr(-10,-4,20,4,1,'#ffd34d')}
+ else{cx.fillStyle='#c81e2e';cx.beginPath();cx.moveTo(-10,-16);cx.lineTo(10,-16);cx.lineTo(16,16);cx.lineTo(-16,16);cx.closePath();cx.fill();rr(-12,-18,24,5,2,'#ffd34d')}
+ cx.restore()}
 
 /* ---------- v79: Fire Station ---------- */
 function buildFire(){const L=build({name:'Fire Station',theme:'firest',gap:'abyss',k:[35,35],fixed:1,
