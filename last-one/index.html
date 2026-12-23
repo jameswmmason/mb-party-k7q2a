@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Last One in Stock</title>
+<meta name="claude:search" content="A retro action game that travels through the history of video games. Play a bat-and-ball screen from 1972, a colour-clash platformer from 1982, a fast 16-bit run from 1990, then fight a scalper robot in a warehouse today. Keyboard, touch or controller.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Last One">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0b0b14;color:#f4f2ff;font:500 16px/1.45 "Chakra Petch",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#app{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;place-items:center}
+#cv{display:block;background:#000;image-rendering:auto}
+button{font:700 16px/1.1 "Chakra Petch",system-ui,sans-serif;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,.gpf{outline:3px solid #ffe14d;outline-offset:3px}
+.ov{position:fixed;inset:0;display:grid;place-items:center;padding:14px;background:rgba(8,6,20,.62);overflow:auto;touch-action:pan-y}
+.ov[hidden]{display:none}
+.box{width:min(760px,100%);text-align:center}
+h1{font:400 clamp(22px,5.4vw,44px)/1.25 "Press Start 2P",monospace;margin:0 0 10px;color:#fff;text-shadow:3px 3px 0 #e0218a,6px 6px 0 #2434d8;text-wrap:balance}
+.box p{margin:0 auto 14px;max-width:54ch}
+.go{background:#ffe14d;color:#14101f;border:0;border-radius:6px;padding:14px 26px;font-size:20px;box-shadow:0 5px 0 #b08a00}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #b08a00}
+.eras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:18px 0 12px}
+.era{border:2px solid #4a4580;background:#17142c;border-radius:6px;min-height:74px;padding:8px 4px;display:grid;gap:5px;place-content:center;font-size:13px}
+.era b{font:400 13px/1 "Press Start 2P",monospace}
+.era.lock{opacity:.5}
+.era.slot{border-style:dashed;border-color:#8a86c0;color:#cfcbff}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.sm{background:#241f45;border:2px solid #4a4580;border-radius:6px;padding:10px 14px;min-height:44px}
+.sm.on{background:#e0218a;border-color:#ff7fc0}
+.keys{font-size:14px;color:#cfcbff;margin-top:12px}
+#pad{position:fixed;inset:0;pointer-events:none;display:none}
+#pad.on{display:block}
+#pad .p{position:absolute;pointer-events:auto;border:2px solid rgba(255,255,255,.45);background:rgba(30,26,60,.5);display:grid;place-items:center;color:#fff;font:700 20px "Chakra Petch",sans-serif}
+#pad .p.on{background:rgba(255,225,77,.6)}
+#cross{position:absolute;left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));width:150px;height:150px;pointer-events:auto}
+#cross i{position:absolute;width:50px;height:50px;border:2px solid rgba(255,255,255,.45);background:rgba(30,26,60,.5);border-radius:8px}
+#cross i.on{background:rgba(255,225,77,.6)}
+#bA,#bB{width:76px;height:76px;border-radius:50%}
+#bA{right:calc(14px + env(safe-area-inset-right));bottom:calc(52px + env(safe-area-inset-bottom));background:rgba(224,33,138,.55)!important}
+#bB{right:calc(100px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));background:rgba(36,52,216,.55)!important}
+#top{position:fixed;right:calc(8px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));display:none;gap:8px}
+#top.on{display:flex}
+#top button{width:44px;height:44px;border-radius:8px;border:2px solid rgba(255,255,255,.4);background:rgba(20,16,40,.6);padding:0}
+@media(orientation:portrait){#top{top:calc(56.25vw + 12px + env(safe-area-inset-top))}}
+.tch{display:none}@media(pointer:coarse){.tch{display:block}.kb{display:none}}
+@media(max-width:620px){.eras{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-height:430px){.era{min-height:54px}.eras{margin:10px 0 8px}.box p{margin-bottom:8px;font-size:14px}.keys{margin-top:6px;font-size:13px}h1{font-size:26px;margin-bottom:6px}.go{padding:10px 22px;font-size:18px}}
+</style>
+</head>
+<body>
+<div id="app"><canvas id="cv" width="1280" height="720" aria-label="Game screen"></canvas></div>
+<div id="pad"><div id="cross"><i style="left:50px;top:0"></i><i style="left:50px;top:100px"></i><i style="left:0;top:50px"></i><i style="left:100px;top:50px"></i></div><div class="p" id="bA">A</div><div class="p" id="bB">B</div></div>
+<div id="top"><button id="mute" aria-label="Sound on or off">♪</button><button id="pause" aria-label="Pause">II</button></div>
+<div class="ov" id="menu"><div class="box">
+<h1>Last One in Stock</h1>
+<p>Morgan saved up. Then the shops sold out. There's one left, and it's on the other side of fifty years of video games.</p>
+<button class="go" id="play">Start</button>
+<div class="eras" id="eras"></div>
+<div class="row"><button class="sm" data-d="0">Normal</button><button class="sm" data-d="1">Hard</button><button class="sm" data-d="2">Brutal</button></div>
+<div class="keys" id="best"></div>
+<div class="keys tch">Turn your phone sideways · or connect a controller</div>
+<div class="keys kb">Arrows to move · Z or Space for A · X for B · P to pause · or plug in a controller</div>
+</div></div>
+<div class="ov" id="pz" hidden><div class="box"><h1>Paused</h1><p id="tip"></p><div class="row"><button class="go" id="res">Carry on</button><button class="sm" id="rst">Restart this year</button><button class="sm" id="quit">Main menu</button></div></div></div>
+<div class="ov" id="over" hidden><div class="box"><h1>Game over</h1><p id="ovt"></p><div class="row"><button class="go" id="cont">Insert coin</button><button class="sm" id="quit2">Main menu</button></div></div></div>
+<script src="game.js"></script>
+</body>
+</html>
