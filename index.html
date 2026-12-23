@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 136</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 137</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -5690,7 +5690,7 @@ function drawHippo(x,y){const H1='#9a8aa6',HD='#7d6c8c',PK='#e8a8b8',wg=Math.sin
  cx.restore()}
 
 /* ---------- v110: unfinished levels moved to a hidden '🚧 Still being built' section at the end (Settings switch, off by default) ---------- */
-const DRAFTT=['balloonf','lightt','picnic','museum','ccfact','library','starsky','desert','hive'];
+const DRAFTT=['lightt','picnic','museum','ccfact','library','starsky','desert','hive'];
 function NEXTV(i){let j=i+1;while(j<LV.length&&LV[j].hid)j++;return j<LV.length?j:0}
 {const old=LV.slice(),fin=[],dr=[],bd=[];for(const l of LV){if(l.theme==='bday')bd.push(l);else(DRAFTT.includes(l.theme)?dr:fin).push(l)}
  dr.forEach(l=>{l.draft=1;Object.defineProperty(l,'hid',{get(){try{return !PC.dr}catch(e){return true}},configurable:true})});
@@ -6414,6 +6414,20 @@ UPG.treeh={init(s,L){s.b=(L.thBell||[]).map(([x,y])=>({x,y,rung:0}));s.n=0;s.par
   if(s.party){for(let k=0;k<12;k++){const x=(GIANT-cam-320)+k*50,y=60+Math.sin(k*1.3)*20;cx.strokeStyle='#7a4a22';cx.lineWidth=1;line(x-25,y-8,x+25,y-8);ell(x,y+6,9,12,['#ff4050','#ffd34d','#5ad06a','#4fa0ff'][k%4]);circ(x,y+6,14,'rgba(255,240,180,.25)')}}},
  front(s){upgHud('🔔 Treehouse bells: '+s.n+' / '+s.b.length,'#6a3a10')},
  win(s){if(s.n>=s.b.length&&s.b.length){s.party=T;upgJingle([784,698,659,587,523,587,659,784],'sine',.07,.16);say(E,'Ding dong merrily! A lantern party in the treehouses!',3)}else say(E,'Next time I\'ll ring all the treehouse bells!',2.6)}};
+
+/* --- Balloon Festival (full): fly your own hot air balloon across the huge sky gap – tap the green button to fire the burner and go up, it sinks slowly in between; canes at all heights to steer for; everyone's balloons launch at the end --- */
+{const L=upgL('balloonf');if(L){const j=L.ground.findIndex(([a,b],i)=>i>0&&b-a>340&&a>L.len*.4);if(j>0){const x0=L.ground[j][0]+170;const g=lvAddGap(L,x0,1500,1380,'sky');if(g){L.bal={a:g[0]-70,b:g[1]+60};const hs=[220,120,60,150,230,90,170,60,200];hs.forEach((h,k)=>L.canes.push([g[0]+120+k*130,GY-h]))}}L.need=Math.round(L.canes.length*.6)}}
+UPG.balloonf={init(s,L){s.b=L.bal||null;s.fly=null;s.done=0;s.launch=0;s.burn=0},
+ act(s){if(s.fly){s.fly.vy=Math.max(-200,s.fly.vy-150);s.burn=T;toneCh='e';try{noise(.25,.05)}catch(_){}return true}
+  if(s.b&&!s.done&&Math.abs(E.x-s.b.a)<60&&E.y>GY-30){s.fly={y:GY,vy:-120};E.ctrl=false;say(E,'Tap the green button to fire the burner!',2.6);toneCh='e';try{noise(.4,.06)}catch(_){}return true}return false},
+ step(s,dt){const f=s.fly;if(!f)return;f.vy=Math.min(70,f.vy+110*dt);f.y+=f.vy*dt;if(f.y<70){f.y=70;f.vy=Math.max(0,f.vy)}if(f.y>GY){f.y=GY;f.vy=Math.min(0,f.vy)}E.x+=110*dt;E.y=f.y;E.vy=0;E.vx=0;E.on=false;E.dir=1;
+  if(E.x>=s.b.b){s.fly=null;s.done=1;E.ctrl=true;E.y=Math.min(E.y,GY);E.vy=0;say(E,'What a balloon ride!',1.8)}},
+ back(s){if(s.fly&&!E.hide){const x=E.x-cam,y=E.y;for(let k=0;k<6;k++){cx.fillStyle=k%2?'#ffd34d':'#e2283a';cx.beginPath();cx.ellipse(x,y-140,46-k*7.5,52,0,0,Math.PI*2);cx.fill()}cx.fillStyle='#e2283a';cx.beginPath();cx.moveTo(x-30,y-104);cx.lineTo(x+30,y-104);cx.lineTo(x+14,y-86);cx.lineTo(x-14,y-86);cx.fill();cx.strokeStyle='#7a4a22';cx.lineWidth=1.5;line(x-14,y-86,x-20,y-24);line(x+14,y-86,x+20,y-24);if(T-s.burn<.3){cx.fillStyle='#ff9a1a';cx.beginPath();cx.moveTo(x-6,y-84);cx.quadraticCurveTo(x,y-108,x+6,y-84);cx.fill()}}if(s.b&&!s.fly&&!s.done){const x=s.b.a-cam;if(x>-80&&x<W+80){hotAir(x-36,GY-6,72,'#e2283a','#ffd34d');if(Math.sin(T*3)>0)starP(x+44,GY-150,4,'#ffd34d')}}
+  if(s.done&&!s.fly){const x=s.b.b+50-cam;if(x>-80&&x<W+80)hotAir(x-36,GY-6,72,'#e2283a','#ffd34d')}
+  if(s.launch){const u=T-s.launch;for(let k=0;k<9;k++){const bx=GIANT-cam-380+k*70,by=GY-20-Math.max(0,u-k*.15)*60-Math.sin(T+k)*4;if(by<-200)continue;hotAir(bx-20,by,40,BC[k%6],BC[(k+2)%6])}}},
+ front(s){if(s.fly&&!E.hide){const x=E.x-cam,y=E.y;rr(x-24,y-26,48,28,5,'#a0703a');for(let k=0;k<4;k++)rr(x-22,y-22+k*6,44,2,1,'rgba(0,0,0,.18)');rr(x-26,y-28,52,5,2,'#7a4a22')}
+  if(s.b)upgHud('🎈 Balloon flight: '+(s.done?'done!':s.fly?'flying!':'not yet'),'#a8306a')},
+ win(s){s.launch=T;if(s.done){upgJingle([523,659,784,1046,1318],'triangle',.07,.14);say(E,'Up go all the balloons! Merry Christmas from the sky!',3)}else say(E,'Next time I\'ll fly the big balloon!',2.6)}};
 
 /* ---------- v79: Fire Station ---------- */
 function buildFire(){const L=build({name:'Fire Station',theme:'firest',gap:'abyss',k:[35,35],fixed:1,
