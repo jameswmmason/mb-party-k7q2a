@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 147</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 148</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -1188,7 +1188,7 @@ B6.park,B6.forest,B6.ginger,B6.tree,buildClimb(),B6.train,B6.stable,B6.sky,
 const BDZ={B:2400,C:4900,S:6500,P:7300,K:9600};
 const BDNAME="Maria's Birthday Bash";
 let BD=null,BDCH0=null,BDST={};
-const BDSOLO=0;/*HAND{*/const HANDSOLO=1;/*}HAND*/
+const BDSOLO=0;const HANDSOLO=1;
 function bdOn(){return !!(TH&&TH.id==='bday')}
 function bdZone(x){return x<BDZ.B?'A':x<BDZ.C?'B':x<BDZ.S?'C':x<BDZ.P?'S':x<BDZ.K?'P':'K'}
 function bdDisco(){const z=bdZone(cam+W/2);return z==='B'||z==='K'}
@@ -3743,7 +3743,7 @@ const CHAP=[[43,'🚀 More adventures'],[58,'🌟 Even more adventures'],[0,'❄
 function lvOpen(i){if(LV[i]&&(LV[i].jj||LV[i].draft))return !LV[i].hid;let ul=0;try{ul=PC.ul}catch(e){}if(ul||i===0||SAVE.lv[LV[i].name])return true;let f=-1;LV.forEach((l,j)=>{if(SAVE.lv[l.name]&&!l.hid)f=j});return i<=f+1}
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function updNames(){let n='Elwyn';try{n=PNAME0()}catch(e){}const g=$('gtitle');if(g)g.innerHTML=escH(n)+"'s <span>Christmas Adventure</span>";const t=$('turnp');if(t)t.textContent=n+"'s world is wide, so it's best played sideways."}
-function renderMenu(){if(BDSOLO){bdStartShow();return}/*HAND{*/if(HANDSOLO){handStartShow();return}/*}HAND*/ARCON=false;if(BDCH0!=null){CH=BDCH0;BDCH0=null}bdButton(false);updNames();if(typeof renderPlayAs==='function')renderPlayAs();let firstLocked=-1;$('lvls').innerHTML=/*HAND{*/handMenuBtn()+/*}HAND*/LV.map((l,i)=>{if(l.hid)return '';const op=lvOpen(i);if(!op){if(firstLocked<0)firstLocked=i;return ''}const ch=CHAP.find(c=>c[0]===i);const hd=ch?`<div class="chap">${ch[1]}</div>`:'';const r=SAVE.lv[l.name];let g='';const pool=r&&r.b?[0,1,2].map(k=>giftFor(l.name,k)):null;for(let k=0;k<3;k++)g+=r&&k<r.b?(r.o[k]?'<span class="toy" title="'+pool[k][0]+'">'+pool[k][1]+'</span>':GW):GN;return hd+`<button class="lv" data-i="${i}" style="background:${LVC[i]}"><b style="color:${LVC[i]}">${i+1}</b><span class="em">${l.theme==='decor'&&SAVET()?treeSvg():l.icicles?'🧊':LEM[l.theme]||'🎄'}</span><span class="nm">${l.name}</span><span class="gifts">${g}${rBadge(l.name)}</span></button>`}).join('')+(firstLocked>=0?(CHAP.find(c=>c[0]===firstLocked)?`<div class="chap">${CHAP.find(c=>c[0]===firstLocked)[1]}</div>`:'')+`<div class="lv lvlock"><b>${firstLocked+1}</b><span class="em">❓</span><span class="nm">Next adventure…</span><span class="gifts">🔒</span></div>`:'');
+function renderMenu(){if(BDSOLO){bdStartShow();return}if(HANDSOLO){handStartShow();return}ARCON=false;if(BDCH0!=null){CH=BDCH0;BDCH0=null}bdButton(false);updNames();if(typeof renderPlayAs==='function')renderPlayAs();let firstLocked=-1;$('lvls').innerHTML=LV.map((l,i)=>{if(l.hid)return '';const op=lvOpen(i);if(!op){if(firstLocked<0)firstLocked=i;return ''}const ch=CHAP.find(c=>c[0]===i);const hd=ch?`<div class="chap">${ch[1]}</div>`:'';const r=SAVE.lv[l.name];let g='';const pool=r&&r.b?[0,1,2].map(k=>giftFor(l.name,k)):null;for(let k=0;k<3;k++)g+=r&&k<r.b?(r.o[k]?'<span class="toy" title="'+pool[k][0]+'">'+pool[k][1]+'</span>':GW):GN;return hd+`<button class="lv" data-i="${i}" style="background:${LVC[i]}"><b style="color:${LVC[i]}">${i+1}</b><span class="em">${l.theme==='decor'&&SAVET()?treeSvg():l.icicles?'🧊':LEM[l.theme]||'🎄'}</span><span class="nm">${l.name}</span><span class="gifts">${g}${rBadge(l.name)}</span></button>`}).join('')+(firstLocked>=0?(CHAP.find(c=>c[0]===firstLocked)?`<div class="chap">${CHAP.find(c=>c[0]===firstLocked)[1]}</div>`:'')+`<div class="lv lvlock"><b>${firstLocked+1}</b><span class="em">❓</span><span class="nm">Next adventure…</span><span class="gifts">🔒</span></div>`:'');
  const tot=jarTot(),fill=Math.min(1,(tot%100)/100),j=SAVE.jar;$('jar').innerHTML=`<svg viewBox="0 0 34 40"><rect x="5" y="2" width="24" height="6" rx="2" fill="#c9a227"/><path d="M4 10h26v24a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="rgba(200,230,255,.6)" stroke="#9cc6e2" stroke-width="2"/><rect x="6" y="${36-24*fill}" width="22" height="${24*fill}" rx="2" fill="#ff8fb0"/>${[0,1,2,3,4].map(k=>fill>k/5?`<circle cx="${9+k*4}" cy="${33-k*4}" r="2.5" fill="${['#e2283a','#ffd34d','#1f9a4f','#2f7fd6','#fff'][k]}"/>`:'').join('')}</svg><span>Treat jar: ${tot} treats · ${SAVE.st} sticker${SAVE.st===1?'':'s'}</span>`;
  $('jarp').innerHTML=`🍭 Candy canes: ${j.c||0} · 🍬 Sweets: ${j.s||0} · 🪙 Pudding coins: ${j.o||0} · ⭐ Stars: ${j.t||0} · ✨ Magic dust: ${j.d||0} · ⚪ Snowballs: ${j.b||0} · ⚫ Humbugs: ${j.h||0}${SAVE.st?'<div class="stk">'+STICK.slice(0,SAVE.st).join('')+'</div>':'<div>Collect 100 treats for your first sticker!</div>'}<div>${100-tot%100} more treats until the next sticker.</div>`}
 function meOf(id){if(id===PID)return ME;let m=Object.assign({},PLD);try{Object.assign(m,JSON.parse(localStorage.getItem(id?'elwynMe_'+id:'elwynMe')||'{}'))}catch(e){}return m}
@@ -4056,9 +4056,9 @@ function drawPlayer(){if(ROBO&&ROBO.on&&!ROBO.drawing&&!E.hide&&TH&&TH.id==='rob
 function drawPets(){if(RACE)return rDrawPets();if(TH&&TH.id==='world')return;for(const p of PETS){if(p.hide)continue;const sx=p.x-cam;if(sx<-60||sx>W+60)continue;if(p.k!=='e'&&p.ida){const q2=Object.assign({},p);drawPetAct(PDF(p.k),q2,p.ida)}else if(p.k!=='e'){const q2=Object.assign({},p);v41Pose(p,q2);PDF(p.k)(q2)}else{p.q=p.q||{me:1,pose:null,hide:false,rot:0,dz:0,wave:0};Object.assign(p.q,{x:p.x,y:p.y,dir:p.dir,on:p.on,st:p.mv?0:1,walk:p.walk*.7,vx:p.mv?(p.vx||100):0,wave:p.hop>0?1:0});drawElf(p.q,PEC)}}}
 function petUnlock(li){const n=LV[li].theme,nm=LV[li].name;let k=null;if(n==='dinner'&&!PC.j)k='j';else if(n==='panto'&&!PC.a)k='a';else if(n==='world'&&!PC.s)k='s';else for(const q in PUNL)if(PUNL[q]===nm&&!PC[q])k=q;if(!k&&PC.mpend&&n==='music')k='m';if(k==='m')PC.mpend=0;if(!k)return '';PC[k]=1;if(k!=='s'){PC.nxt=k;PC.nxtL=null}petSave();return k}
 function sOK(){try{return !!(PC.s||PC.test)}catch(e){return false}}
-function petMenu(){const box=$('petRows');if(!box)return;box.innerHTML='';if(BDSOLO/*HAND{*/||HANDSOLO/*}HAND*/){box.style.display='none';return} /* v93: birthday page shows sound options only */
+function petMenu(){const box=$('petRows');if(!box)return;box.innerHTML='';if(BDSOLO||HANDSOLO){box.style.display='none';return} /* v93: birthday page shows sound options only */
  {const th=document.createElement('div');th.className='tsth';th.textContent='🎂 Special';box.appendChild(th);const b=document.createElement('button');b.style.background='#2f7fd6';b.innerHTML="🎂 Maria's Birthday Bash";b.onclick=e=>{e.stopPropagation();if(window.optsBack)optsBack();$('setp').hidden=true;$('sndp').hidden=true;$('start').hidden=true;ARCON=false;RACE=null;start(bdIndex())};box.appendChild(b)}
- /*HAND{*/{const b=document.createElement('button');b.style.background='#1d6a7a';b.innerHTML='✋ Hand Story Adventure';b.onclick=e=>{e.stopPropagation();if(window.optsBack)optsBack();$('setp').hidden=true;$('sndp').hidden=true;$('start').hidden=true;ARCON=false;RACE=null;start(handIndex())};box.appendChild(b)}/*}HAND*/
+ 
  {const u=!!PC.dr,b=document.createElement('button');b.className=u?'':'off';b.innerHTML='🚧 Show unfinished levels <b>'+(u?'On':'Off')+'</b>';b.onclick=e=>{e.stopPropagation();PC.dr=u?0:1;petSave();petMenu();renderMenu()};box.appendChild(b)}
  {const th=document.createElement('div');th.className='tsth';th.textContent='🧪 Testing';box.appendChild(th)}
  {const u=!!PC.ul,b=document.createElement('button');b.className=u?'':'off';b.style.background=u?'#8a4fd0':'';b.innerHTML='🧪 Unlock all levels <b>'+(u?'On':'Off')+'</b>';b.onclick=e=>{e.stopPropagation();PC.ul=u?0:1;petSave();petMenu();renderMenu()};box.appendChild(b)}
@@ -4090,7 +4090,7 @@ function petPrev(){if(!PREV||$('petp').hidden)return;const c2=$('petcv').getCont
 function deerSvg(c,sp){return '<svg viewBox="0 0 60 52"><path d="M14 10 l4 8 M18 10 l2 6 M30 10 l-4 8 M26 10 l-2 6 M14 10 l-4 -2 M30 10 l4 -2" stroke="'+(sp?'#7fe0ff':'#8a5a2b')+'" stroke-width="2.5" stroke-linecap="round" fill="none"/><ellipse cx="36" cy="32" rx="16" ry="9" fill="#b8763a"/><rect x="24" y="36" width="4" height="13" rx="2" fill="#8a5a2b"/><rect x="44" y="36" width="4" height="13" rx="2" fill="#8a5a2b"/><path d="M24 30 L18 20" stroke="#b8763a" stroke-width="7" stroke-linecap="round"/><ellipse cx="18" cy="20" rx="8" ry="6" fill="#b8763a"/><circle cx="11" cy="21" r="3" fill="#e2283a"/><circle cx="18" cy="18" r="1.5" fill="#222"/><path d="M20 26 Q24 30 26 28" stroke="'+c+'" stroke-width="4" fill="none"/><path d="M52 30 q6-2 5-7" stroke="#b8763a" stroke-width="3" fill="none"/>'+(sp?'<path d="M8 6l1.5 3 3 .5-2.2 2 .5 3-2.8-1.5-2.8 1.5.5-3-2.2-2 3-.5z" fill="#fff3a0"/>':'')+'</svg>'}
 let SPK=0,DEERP={ok:false};try{SPK=+(JSON.parse(localStorage.getItem(PK('elwynDeer'))||'0'))||0}catch(e){}
 function openDeer(li){const box=$('deerRows');box.innerHTML='';TEAM.forEach(([n,c],k)=>{const b=document.createElement('button');b.innerHTML=deerSvg(c,k<2)+n;if(k===SPK)b.className='sel';b.onclick=()=>{SPK=k;try{localStorage.setItem(PK('elwynDeer'),JSON.stringify(k))}catch(e){}tone(784,.1,'triangle',.08);DEERP.ok=true;$('deerp').hidden=true;start(li)};box.appendChild(b)});$('start').hidden=true;$('win').hidden=true;$('deerp').hidden=false}
-function start(i=LVI){/*HAND{*/if(HANDSOLO){i=handIndex();const o=$('hdStart');if(o)o.hidden=true}/*}HAND*/if(BDSOLO){i=bdIndex();const o=$('bdStart');if(o)o.hidden=true}LVI=i;bdCHfix(i);if(RACE?!raceGate():!diffGate())return;if(LV[i]&&LV[i].theme==='sparkle'&&!DEERP.ok){openDeer(i);return}DEERP.ok=false;ac();loadLevel(i);reset();state='play';petsInit();xInit();xInit2();xInit3();roboInit();craneInit();spaceInit();lostInit();musicInit();jjbandInit();secInit();secLevelInit();upgInit();lvlT=3.2;raceInit();E.blink=0;diffLevelStart();if(TH.id==='bday'){bdInit();B.length=0;say(E,"It's my birthday! Let's get the party ready!",3.2)}else BD=null;$('start').hidden=true;$('win').hidden=true;document.body.classList.add('playing');if(!RACE&&!(LV[LVI]&&LV[LVI].sec)&&!SEC0.ret)say(E,TH.dust?"Let's find candy canes and magic reindeer dust!":TH.noGate?(TH.id==='plane'?"Let's fly to our holiday!":"Wheee! Down the hill we go!"):"Let's find "+NEED+" "+CW()+"!",3);if(SANTA0&&!RACE){say(SANTA0,"Wake up, Elwyn! It's Christmas Eve and I need your help! Please find the magic reindeer dust!",5.5);setTimeout(()=>{if(state==='play')say(E,'Yawn! Coming, Father Christmas!',2.5)},5600)}
+function start(i=LVI){if(HANDSOLO){i=handIndex();const o=$('hdStart');if(o)o.hidden=true}if(BDSOLO){i=bdIndex();const o=$('bdStart');if(o)o.hidden=true}LVI=i;bdCHfix(i);if(RACE?!raceGate():!diffGate())return;if(LV[i]&&LV[i].theme==='sparkle'&&!DEERP.ok){openDeer(i);return}DEERP.ok=false;ac();loadLevel(i);reset();state='play';petsInit();xInit();xInit2();xInit3();roboInit();craneInit();spaceInit();lostInit();musicInit();jjbandInit();secInit();secLevelInit();upgInit();lvlT=3.2;raceInit();E.blink=0;diffLevelStart();if(TH.id==='bday'){bdInit();B.length=0;say(E,"It's my birthday! Let's get the party ready!",3.2)}else BD=null;$('start').hidden=true;$('win').hidden=true;document.body.classList.add('playing');if(!RACE&&!(LV[LVI]&&LV[LVI].sec)&&!SEC0.ret)say(E,TH.dust?"Let's find candy canes and magic reindeer dust!":TH.noGate?(TH.id==='plane'?"Let's fly to our holiday!":"Wheee! Down the hill we go!"):"Let's find "+NEED+" "+CW()+"!",3);if(SANTA0&&!RACE){say(SANTA0,"Wake up, Elwyn! It's Christmas Eve and I need your help! Please find the magic reindeer dust!",5.5);setTimeout(()=>{if(state==='play')say(E,'Yawn! Coming, Father Christmas!',2.5)},5600)}
  try{const d=document.documentElement;if(d.requestFullscreen&&matchMedia('(pointer:coarse)').matches&&!document.fullscreenElement)d.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}
 $('again').addEventListener('click',()=>{if(RACE&&!giftMode){$('win').hidden=true;start(LVI);return}if(giftMode){giftMode=0;$('win').hidden=true;renderMenu();$('start').hidden=false;state='menu';settleE();return}start(LV[LVI]&&(LV[LVI].theme==='bday'||LV[LVI].theme==='hand')?LVI:LVI<LVLAST()?NEXTV(LVI):0)});
 $('home').addEventListener('click',e=>{e.stopPropagation();if(state!=='play')return;state='pause';ptr.clear();for(const k in kb)kb[k]=false;Object.assign(K,{l:false,r:false,j:false,w:false});pads.forEach(([k,el])=>el.classList.remove('on'));$('pause').hidden=false});
@@ -6558,9 +6558,9 @@ UPG.hive={init(s,L){s.wg=L.wing||null;s.on=0;s.pj=0;s.lf=0;s.f=(L.flow||[]).map(
  front(s){upgHud('🌼 Pollen: '+s.n+' / 4'+(s.wg?'   🐝 Wings: '+(s.on?'on!':'at the stand'):''),'#a87010')},
  win(s){if(s.n>=4){s.cake=T;upgJingle([659,784,880,1046,880,1046,1318],'triangle',.07,.14);say(E,'The Queen Bee baked a honey Christmas cake! Bzzz-licious!',3)}else say(E,'Bzzz! Next time I\'ll collect all the pollen!',2.6)}};
 
-/*HAND{*/
+
 /* ---------- v147: Hand Story Adventure – Elwyn, his cousins and Jovie. Down the well, caves, bone keys, treasure cavern, pirate ship home.
-   Everything about this level is between the HAND markers: tools/make_birthday.py and tools/make_public.py cut it out of the public pages. ---------- */
+   This file is NOT part of the main game: tools/make_cousins.py puts it into game/index.html's empty slots to make game/cousins.html. ---------- */
 THEMES.hand={id:'hand',noGate:1,water:['#1f8fb0','#0b3a55'],gb:['#6a5f7e','#3a3350'],cap:'#8f84a6',wall:null,slide:['#2f7fd6','#fff'],pole:'#ddd',post:'wood',beam:'#6b4428',snow:0,rescue:{water:['bubble']}};
 const HS={WELL:800,LIM:736,C0:1080,ROCK:1560,HOLE:1980,DARK:2120,GATE:3110,FORK:[3520,3670,3820],C1:4060,B0:4100,KEY:4560,DOOR:5170,SHORE:6500,SHIP:6800,DECK:246,WALL:9400,DOCK:10050,HOME:11150,ROCKS:[7420,7880,8340,8800]};
 function buildHand(){const L={name:'Hand Story Adventure',theme:'hand',hid:1,ground:[[0,1080],[1080,1900],[2060,2430],[2770,4060],[4100,HS.SHORE],[10340,11600]],gapT:['abyss','water','water','abyss','water'],
@@ -6673,19 +6673,28 @@ UPG.hand={
   s.bad=[{sc:1.32,h:92},{sc:1.12,h:80},{sc:.98,h:70}].map((b,i)=>Object.assign(b,{k:'bad'+i,x:-999,y:GY,dir:1,walk:0,st:0,wave:0,on:0}));
   s.rp={x:-999,y:0,w:40,k:62,sp:0,dx:0};s.dk={x:s.sx-200,y:HS.DECK,w:400,k:62,sp:0,dx:0};PL.push(s.rp,s.dk);CANES.forEach((c,i)=>{c.star=true;c.gi=i});NEED=CANES.length;friends=0;s.kj=s.kw=false;s.pon=true;
   const pp=document.querySelector('#pause p');if(pp)pp.textContent="Your treasure on this level won't be saved."},
- zone(s){return s.ph==='surf'||s.ph==='well'?[0,HS.C0]:s.ph==='cave'?[HS.C0,HS.C1]:[HS.B0,LEVEL]},
+ zone(s){return s.ph==='surf'||s.ph==='hop'||s.ph==='well'?[0,HS.C0]:s.ph==='cave'?[HS.C0,HS.C1]:[HS.B0,LEVEL]},
  act(s){
   if(s.ph==='surf'&&E.x>HS.WELL-112){this.down(s,'bucket');return true}
   if(s.ph==='cave'){if(!s.gate&&s.o.gate&&E.x>HS.GATE-130){s.gate=.01;E.wave=.8;gsh=.4;toneCh='e';tone(90,1.1,'sawtooth',.05,150);noise(.5,.07);const f=s.F[3];hSay(s,'enfys','Pull! Hooray, it\'s opening!',2);return true}
    const i=HS.FORK.findIndex(x=>Math.abs(E.x-x)<52);if(i>=0&&s.o.fork&&!s.fade){if(i===s.good){s.q.length=0;say(E,'In we go! Good girl, Jovie!',1.6);toneCh='e';upgJingle([392,523,659],'triangle',.07,.1);hFade(s,()=>{s.ph='bones';E.x=HS.B0+130;E.y=GY;E.vx=0;E.vy=0;cam=HS.B0;hSpot(s,E.x,26)})}
     else{hBats(HS.FORK[i],GY-60);toneCh='e';for(let k=0;k<5;k++)tone(1500+k*130,.06,'square',.02,1900,k*.07);say(E,'Eek! Bats! Not that one!',1.8);s.q.length=0;s.qt=T+1.6;hSay(s,'jovie','Woof! Over here!',1.8)}return true}}
   E.wave=1;return true},
- down(s,how){if(s.ph!=='surf')return;s.ph='well';s.how=how;s.d=0;s.t0=T;s.idle=0;E.ctrl=false;E.vx=0;E.hide=true;s.F.forEach(f=>f.hold=0);s.q.length=0;s.qt=0;B.length=0;hSay(s,'e',how==='bucket'?'Hold tight, Jovie! Down we go!':'Down the ladder, one rung at a time!',2.2);toneCh='e';tone(220,.5,'sawtooth',.03,140)},
+ down(s,how){if(s.ph!=='surf')return;s.ph='hop';s.how=how;s.ht=0;s.hx=E.x;s.hf=s.F.map(f=>f.x);E.ctrl=false;E.vx=0;E.hide=true;s.F.forEach(f=>f.hold=0);s.q.length=0;s.qt=0;B.length=0;say(E,how==='bucket'?'Into the bucket!':'Geronimo!',.8);sfx.jump()},
+ /* everyone really jumps in: Elwyn, then Jovie into the bucket, then the cousins one by one */
+ hop(s,dt){const t0=s.ht;s.ht+=dt;const t=s.ht,by=GY-50,low=Math.max(0,Math.min(1,(t-1.35)/1))*78,arc=(a,d,x0,y0,x1,y1,h)=>{const u=Math.max(0,Math.min(1,(t-a)/d));return[x0+(x1-x0)*u,y0+(y1-y0)*u-Math.sin(u*Math.PI)*h,u]},at=(q,f)=>{if(t0<q&&t>=q)f()};s.low=low;
+  const bk=s.how==='bucket',e=arc(0,.85,s.hx,GY,bk?HS.WELL-20:HS.WELL+16,bk?by-4:GY+26,bk?62:96);E.x=e[0];E.y=e[1]+(bk&&e[2]>=1?low:0);s.eu=e[2];
+  at(.85,()=>{if(bk){toneCh='e';tone(170,.16,'triangle',.1,110);noise(.05,.05);s.bs=.3}else{toneCh='e';tone(500,.5,'sine',.05,160);say({x:HS.WELL,y:GY-30,h:20},'Wheeeee!',1.2)}});
+  s.F.forEach((f,i)=>{const a=i?1.35+i*.36:.6,d=i?.62:.7,x1=i?HS.WELL+8:HS.WELL-4,run=Math.max(0,Math.min(1,t/(a||1))),ex=i?HS.WELL-66:HS.WELL-70,sx=s.hf[i]+(ex-s.hf[i])*run;
+   if(t<a){const ox=f.x;f.x=sx;f.y=GY;f.on=true;f.mv=Math.abs(f.x-ox)>.2;f.walk+=Math.abs(f.x-ox)/(i?13:9);f.st=f.mv?0:1;f.dir=1}else{const q=arc(a,d,ex,GY,x1,i?GY+26:by-4,i?84:74);f.x=q[0];f.y=q[1]+(!i&&q[2]>=1?low:0);f.on=false;f.mv=false;f.in=q[2];if(!i&&q[2]>=1)f.on=true}
+   at(a,()=>{toneCh='e';if(i)sfx.jump();else{noise(.07,.06);tone(300,.09,'square',.04,170)}})});
+  at(1.35,()=>{toneCh='e';for(let k=0;k<6;k++)tone(170-k*6,.09,'sawtooth',.02,120,k*.16)});
+  if(t>2.8&&!s.fade)hFade(s,()=>{s.ph='well';s.d=0;s.t0=T;s.cl=0;B.length=0;s.F.forEach(f=>{f.in=0;f.on=true;f.mv=false});hSay(s,'e',s.how==='bucket'?'Hold tight, Jovie! Down we go!':'Down the ladder, one rung at a time!',2.2)})},
  fire(s){if(s.rec>0||s.ph!=='sail')return;s.rec=.6;s.shots.push({x:s.sx+224,x0:s.sx+224,y:HS.DECK-14});toneCh='e';tone(95,.4,'sawtooth',.11,42);noise(.25,.13);gsh=Math.max(gsh,.18);burst(s.sx+232,HS.DECK-18,['#ddd','#bbb','#ffb84a'],14,170,0,.7)},
  sail(s){s.ph='sail';s.deckF=1;E.ctrl=false;s.rel=E.x-s.sx;s.co=cam-s.sx;s.q.length=0;s.F.forEach(f=>f.go=null);hSay(s,'e','Anchor up! Set sail for home!',2);hSay(s,'morgan','Rocks ahead! Press jump to fire the cannon!',2.8);upgJingle([392,523,659,784],'triangle',.08,.12)},
  step(s,dt){if(state==='win'){s.F.forEach((f,i)=>{if(!f.go)f.go={x:HS.HOME-26+[46,-52,92,-98][i],v:220}});hFollow(s,dt);s.F.forEach(f=>{if(f.hop<=0&&Math.random()<dt*2)f.hop=.35});THEMES.hand.snow=1;return}if(state!=='play')return;
-  const jE=K.j&&!s.kj,wE=K.w&&!s.kw;s.kj=K.j;s.kw=K.w;THEMES.hand.snow=s.ph==='surf'||(s.sx>HS.WALL+200)?1:0;s.rec=Math.max(0,s.rec-dt);
-  if(s.fade){const f=s.fade;f.t+=dt;E.ctrl=false;E.vx=0;if(f.t>.6&&!f.d){f.d=1;f.f()}if(f.t>1.2){s.fade=null;E.ctrl=true;E.hide=false}}
+  const jE=K.j&&!s.kj,wE=K.w&&!s.kw;s.kj=K.j;s.kw=K.w;THEMES.hand.snow=s.ph==='surf'||s.ph==='hop'||(s.sx>HS.WALL+200)?1:0;s.rec=Math.max(0,s.rec-dt);
+  if(s.fade){const f=s.fade;f.t+=dt;E.ctrl=false;E.vx=0;if(f.t>.6&&!f.d){f.d=1;f.f()}if(f.t>1.2){s.fade=null;if(s.ph!=='well'){E.ctrl=true;E.hide=false}}}
   hTalk(s);
   let lo=16,hi=1e9;const F=k=>s.F.find(f=>f.k===k);
   if(s.ph==='surf'){hi=HS.LIM;
@@ -6694,6 +6703,7 @@ UPG.hand={
    hOnce(s,'b',E.x>560,()=>{hSay(s,'enfys','Wow! A giant stone hand!',2.2)});
    hOnce(s,'c',E.x>HS.WELL-116,()=>{s.q.length=0;hSay(s,'morgan',"It's holding a bucket! Ride down or climb down?",3)});
    if(E.x>HS.WELL-112&&jE){E.jb=-9;this.down(s,'climb')}}
+  else if(s.ph==='hop'){this.hop(s,dt);return}
   else if(s.ph==='well'){const any=K.j||K.r||K.w||K.l;const v=s.how==='bucket'?(any?.2:.12):(any?.17:(T-s.t0>4?.05:0));s.d+=v*dt;if(any||s.how==='bucket')s.cl=(s.cl||0)+dt*(any?7:4);if(Math.floor(s.cl)!==s.clk){s.clk=Math.floor(s.cl||0);toneCh='e';tone(s.how==='bucket'?180:420-s.d*160,.05,'square',.018)}
    E.x=cam+W*.5;E.y=230;E.vy=0;s.F.forEach((f,i)=>{f.x=cam+W*.5+(i?90:12);f.y=i?[0,225,150,75][i]:225});
    hOnce(s,'w1',s.d>.3,()=>{B.length=0;hSay(s,'coral','Ooh, glow-worms!',1.8)});hOnce(s,'w2',s.d>.62,()=>hSay(s,'morgan','Hello-o-o-o! It echoes!',2));
@@ -6747,7 +6757,7 @@ UPG.hand={
  slope(x,s){const r=this.ramp(s);if(!r)return x<s.sx+200?HS.DECK:GY;if(x<=r[0])return r[1];if(x>=r[2])return r[3];return r[1]+(r[3]-r[1])*(x-r[0])/(r[2]-r[0])},
  /* --- drawing --- */
  bg(s){if(!s){hSurf();return}if(s.ph==='sail'){s.co+=(-W*.42-s.co)*Math.min(1,.03);cam=s.sx+s.co}else{const[a,b]=this.zone(s);cam=Math.max(a,Math.min(b-W,cam))}
-  if(s.ph==='surf'||s.ph==='well'){hSurf();return}
+  if(s.ph==='surf'||s.ph==='hop'||s.ph==='well'){hSurf();return}
   if(s.ph==='cave'){hCaveBg('#1b1e3c','#3a2c4e',['#262a4c','#30305a']);return}
   const dx=HS.DOOR-cam,wx=s.wall>=3?HS.WALL+40-cam:1e9;
   if(dx>0){cx.save();cx.beginPath();cx.rect(0,-20,dx,H+40);cx.clip();hCaveBg('#2a1c34','#4e3340',['#3a2844','#48324c']);cx.restore()}
@@ -6761,6 +6771,7 @@ UPG.hand={
  plat(s,p,x){if(p.k===62)return;const cav=p.x>5000;if(cav){shp(()=>{cx.moveTo(x-4,p.y);cx.lineTo(x+p.w+4,p.y);cx.quadraticCurveTo(x+p.w-6,p.y+26,x+p.w*.55,p.y+30);cx.quadraticCurveTo(x+12,p.y+26,x-4,p.y)},'#4f7288',2,'#1d3648');rr(x-4,p.y-2,p.w+8,6,3,'#e8c98a')}
   else{cx.globalAlpha=.3;oE(x+p.w/2,p.y+6,p.w*.7,20,0,'#5fe0ff',0);cx.globalAlpha=1;shp(()=>{cx.moveTo(x-3,p.y);cx.lineTo(x+p.w+3,p.y);cx.lineTo(x+p.w-10,p.y+18);cx.lineTo(x+p.w/2,H);cx.lineTo(x+10,p.y+18);cx.closePath()},'#4fb8dc',2,'#1f6a8a');tri(x+4,p.y+2,x+p.w*.5,p.y+2,x+p.w*.35,p.y+15,'rgba(255,255,255,.45)')}},
  back(s){
+  if(s.ph==='hop'){const x=HS.WELL-cam;hHand(x);hWellBack(x)}
   if(s.ph==='surf'){const x=HS.WELL-cam;hHand(x);hWellBack(x);const by=GY-50+Math.sin(T*1.4)*2;cx.strokeStyle='#c8a870';cx.lineWidth=3;line(x-10,GY-166,x-10,by-60);hBucket(x-10,by,.8);hWellFront(x)}
   if(s.ph==='cave'){
    {const x=HS.C0+90-cam;cx.save();cx.globalAlpha=.22;cx.fillStyle='#cfe4ff';cx.beginPath();cx.moveTo(x-34,-10);cx.lineTo(x+34,-10);cx.lineTo(x+66,GY);cx.lineTo(x-66,GY);cx.fill();cx.restore();cx.strokeStyle='#c8a870';cx.lineWidth=3;line(x,-10,x,GY-66);hBucket(x,GY-8,.85);for(let y=0;y<GY-20;y+=22)rr(x+44,y,26,4,1,'#8a5a2b');rr(x+42,-10,4,GY,1,'#6b4428');rr(x+68,-10,4,GY,1,'#6b4428')}
@@ -6769,7 +6780,7 @@ UPG.hand={
    const gx=HS.GATE-cam;if(gx>-120&&gx<W+120){const up=s.gate*150;rr(gx+34,0,30,GY,2,'#4a4266');rr(gx-16,GY-178,84,30,4,'#5a5278');cx.save();cx.beginPath();cx.rect(gx-10,GY-150,60,150);cx.clip();for(let i=0;i<4;i++)rr(gx-6+i*12,GY-150-up,6,146,2,'#8a90a2');for(const y of[-120,-70,-24])rr(gx-8,GY+y-up,46,6,2,'#6a7084');cx.restore();
     for(const[lx,ly]of[[gx-30,GY-112],[gx-34,GY-26]]){cx.save();cx.translate(lx,ly);circ(0,0,7,'#5a5f6b');cx.rotate(s.gate?.9:-.9);rr(-2.5,-24,5,24,2,'#a0652e');circ(0,-25,5,'#e2283a');cx.restore()}}
    HS.FORK.forEach((f,i)=>{const x=f-cam;if(x<-90||x>W+90)return;shp(()=>{cx.moveTo(x-46,GY);cx.quadraticCurveTo(x-52,GY-108,x,GY-116);cx.quadraticCurveTo(x+52,GY-108,x+46,GY);cx.closePath()},'#5a5278',2,'#2a2440');shp(()=>{cx.moveTo(x-34,GY);cx.quadraticCurveTo(x-38,GY-88,x,GY-96);cx.quadraticCurveTo(x+38,GY-88,x+34,GY);cx.closePath()},'#0c0a18',0);if(i===s.good){cx.globalAlpha=.3+.15*Math.sin(T*2);oE(x,GY-34,24,34,0,'#ffcf6a',0);cx.globalAlpha=1}else for(const e of[-7,7])circ(x+e,GY-50,2.4,Math.sin(T*.9+i)>-.8?'#ffe08a':'#0c0a18')})}
-  if(s.ph!=='surf'&&s.ph!=='well'&&s.ph!=='cave'){
+  if(s.ph!=='surf'&&s.ph!=='hop'&&s.ph!=='well'&&s.ph!=='cave'){
    /* bone cave: a sleeping fossil in the wall, five bone keys and the hand door */
    {const x=4330-cam;if(x>-260&&x<W+260){cx.save();cx.translate(x,150);cx.globalAlpha=.9;oE(-62,-8,48,30,-.1,'#d8cdb4',2,'#6a5a4a');shp(()=>{cx.moveTo(-96,6);cx.lineTo(-150,18);cx.lineTo(-146,30);cx.lineTo(-84,24)},'#d8cdb4',2,'#6a5a4a');circ(-70,-14,9,'#3a2838');for(let i=0;i<5;i++)tri(-142+i*11,20,-134+i*11,19,-138+i*11,28,'#fff8e6');for(let i=0;i<8;i++){oE(-6+i*22,4-Math.sin(i*.45)*20,9,7,0,'#d8cdb4',1.6,'#6a5a4a');if(i>0&&i<6){cx.strokeStyle='#cbbfa4';cx.lineWidth=5;cx.beginPath();cx.moveTo(-6+i*22,10-Math.sin(i*.45)*20);cx.quadraticCurveTo(12+i*22,36,-4+i*22,58);cx.stroke()}}cx.restore()}}
    s.keys.forEach((k,i)=>{const x=k.x-cam;if(x<-60||x>W+60)return;const lit=s.kn<5&&s.o.k1&&s.seq[s.kn]===i,y=GY-6+k.d*5;if(lit){cx.globalAlpha=.45+.3*Math.sin(T*6);oE(x,y-2,52,20,0,'#ffd34d',0);cx.globalAlpha=1;const b=Math.sin(T*5)*5;tri(x-11,y-60+b,x+11,y-60+b,x,y-44+b,'#ffd34d');rr(x-4,y-76+b,8,18,2,'#ffd34d')}const c=lit?'#fff0b0':k.d>1?'#bff0ff':'#efe6d0';for(const q of[-34,34])for(const r of[-4,6])oE(x+q,y+r,9,7,0,c,1.8,'#7a6a52');rr(x-34,y-6,68,14,5,c);cx.strokeStyle='#7a6a52';cx.lineWidth=1.8;line(x-28,y-6,x+28,y-6);line(x-28,y+8,x+28,y+8);rr(x-33,y-5,66,12,4,c)});
@@ -6786,6 +6797,9 @@ UPG.hand={
  giant(s){const x=HS.HOME+90-cam;if(x>-260&&x<W+260){hHouse(x);if(state==='win'){hChest(x-190,GY,1);hPile(x-262,GY,.8,4)}}},
  front(s){const C=s.C;
   if(s.ph==='well'){this.shaft(s);this.fadeD(s);return}
+  if(s.ph==='hop'){const x=HS.WELL-cam,by=GY-50+s.low+(s.bs>0?Math.sin(s.bs*30)*3:0);s.bs=Math.max(0,(s.bs||0)-.016);const elw=()=>drawElf({x:E.x,y:E.y,dir:1,on:false,vx:0,pose:null,st:0,wave:0,walk:0,rot:0,dz:0,hide:false,sc:.84},C.elwyn),bk=s.how==='bucket',inn=s.F.filter(f=>f.in>.45),out=s.F.filter(f=>!(f.in>.45));
+   cx.save();cx.beginPath();cx.rect(-20,-200,W+40,GY-6+200);cx.clip();if(s.eu>.45)elw();inn.filter(f=>f.k==='jovie').forEach(f=>hDrawF(s,f,C));cx.strokeStyle='#c8a870';cx.lineWidth=3;line(x-10,GY-166,x-10,by-60);hBucket(x-10,by,.8);inn.filter(f=>f.k!=='jovie').forEach(f=>hDrawF(s,f,C));cx.restore();
+   hWellFront(x);out.slice().reverse().forEach(f=>hDrawF(s,f,C));if(s.eu<=.45)elw();this.fadeD(s);return}
   s.F.slice().reverse().forEach(f=>hDrawF(s,f,C));
   if(s.bad[0].on&&s.ph!=='sail'&&s.ph!=='dock')s.bad.slice().reverse().forEach(b=>{const x=b.x-cam;if(x>-80&&x<W+80)drawElf({x:b.x,y:GY-(b.hop||0),dir:b.dir,on:true,vx:b.mv?100:0,pose:null,st:0,wave:s.ph==='ready'?1:0,walk:b.walk,rot:0,dz:0,hide:false,sc:b.sc},C[b.k])});
   if(!E.hide)drawPlayer();
@@ -6816,15 +6830,13 @@ UPG.hand={
   cx.save();cx.translate(0,-14);drawJovie({k:'j',x:cam+jx+(s.how==='bucket'?20:0),y:by,dir:1,walk:0,mv:false,on:true,vy:0,hop:0,h:44});cx.restore();hBucket(jx,by,1.35);
   if(s.how==='climb')drawElf(q(W*.5,232,.84,k),C.elwyn);
   E.x=cam+(s.how==='bucket'?jx-14:W*.5);E.y=s.how==='bucket'?208:232;if(s.how==='climb')hLabel(W*.5-20,H-24,'Hold any button to climb down')},
- hudOff(s){return s.ph==='surf'||s.ph==='well'||s.ph==='cave'||s.ph==='bones'},
- music(s){const N={surf:0,cave:1,bones:1,well:1}[s.ph];if(s.ph==='bones'&&s.o.k1){musicNext=T+.6;return}
+ hudOff(s){return s.ph==='surf'||s.ph==='hop'||s.ph==='well'||s.ph==='cave'||s.ph==='bones'},
+ music(s){const N={surf:0,hop:0,cave:1,bones:1,well:1}[s.ph];if(s.ph==='bones'&&s.o.k1){musicNext=T+.6;return}
   if(N===1){[220,0,262,0,330,0,294,262,0,247,0,196].forEach((f,i)=>{if(f)tone(f,.7,'sine',.035,0,i*.42)});tone(110,2.4,'triangle',.018);tone(98,2.4,'triangle',.018,0,2.6);musicNext=T+6.2;return}
   const q=s.o.bad&&s.ph!=='dock'?.155:.2,M=s.o.bad&&s.ph!=='dock'?[294,0,349,440,0,440,392,349,392,440,0,294,294,0,349,440,0,587,523,440,392,440,0,0]:[392,0,440,494,0,587,494,0,440,392,0,330,392,0,440,494,440,392,440,0,0,392,0,0];M.forEach((f,i)=>{if(f)tone(f,q*1.3,'triangle',.034,0,i*q)});for(let i=0;i<8;i++)tone([147,110,131,110][i%4]*(s.o.bad?1:1.33),q*1.6,'sine',.03,0,i*3*q);musicNext=T+24*q},
  win(s){s.q.length=0;hSay(s,'e',"We're home, and we've got the treasure!",3);hSay(s,'enfys','Hooray for the Hand Story gang!',2.6);say(E,"We're home, and we've got the treasure!",3);for(let k=0;k<4;k++)setTimeout(()=>burst(HS.HOME-60+k*50,GY-70,['#ffd34d','#ff3b52','#2fd07a','#3f7dff','#dff6ff'],34,250,280,1.6),k*280)},
  wtitle:'Adventure <span>complete! 💎</span>',wcount:()=>'Treasure: '+got+' of '+NEED,wfr:()=>'With Morgan, Coral, Enfys and Jovie',wmsg:'You sailed the treasure all the way home! 3 presents!',again:'Play again!'};
 function hShipFrontIf(s){if(s.ph==='cavern'||s.ph==='board'||s.ph==='ready'||s.ph==='sail'||s.ph==='dock')hShipFront(s.sx,s.by)}
-/* menu entries */
-function handMenuBtn(){const l=LV[handIndex()];if(!l)return '';return '<div class="chap">💎 Special adventure</div><button class="lv" data-i="'+handIndex()+'" style="background:#1d6a7a"><b style="color:#1d6a7a">✋</b><span class="em">🏴‍☠️</span><span class="nm">'+l.name+'</span><span class="gifts"></span></button>'}
 /* own page (cousins page): HANDSOLO=1 */
 function handSoloInit(){document.body.classList.add('handsolo');const st=document.createElement('style');st.textContent='body.handsolo #start{display:none!important}#hdStart .card{text-align:center;max-width:620px;max-height:94vh;overflow:auto}#hdStart canvas{width:100%;max-width:min(480px,46vh*2);height:auto;border-radius:12px;display:block;margin:0 auto}#hdStart h1{margin:8px 0 4px}#hdStart p{font-size:15px;margin:4px auto 10px!important;max-width:none}#hdStart .help{font:700 13px "Baloo 2",sans-serif;color:#17406b;opacity:.8;margin-top:8px}';document.head.appendChild(st);
  const o=document.createElement('div');o.className='ov';o.id='hdStart';o.innerHTML='<div class="card"><canvas id="hdArt" width="960" height="440"></canvas><h1>Hand Story <span>Adventure</span></h1><p>Down the well, through the caves and off to find the treasure!</p><button class="go" id="hdGo">✋ Start the adventure!</button><div class="help">← → walk · ⤒ jump · green button to do things</div></div>';document.body.appendChild(o);
@@ -6832,7 +6844,7 @@ function handSoloInit(){document.body.classList.add('handsolo');const st=documen
  $('hdGo').addEventListener('click',e=>{e.stopPropagation();try{ac()}catch(_){}start(handIndex())});handStartShow()}
 function handStartShow(){const o=$('hdStart');if(!o)return;$('start').hidden=true;o.hidden=false;state='menu';document.body.classList.remove('playing');UP=null;try{bdCHfix(handIndex());loadLevel(handIndex());reset();cam=0;handArt()}catch(e){console.error(e)}}
 function handArt(){const c=$('hdArt').getContext('2d'),sv=cx,oc=cam,ow=W;try{cx=c;cam=6300;W=480;c.setTransform(2,0,0,2,0,-150);hCavern();c.fillStyle='#e8c98a';c.fillRect(0,GY-4,480,80);const C=HKC();hPile(60,GY,1,3);hPile(432,GY,1.1,9);hChest(374,GY,1);cam=0;const q=(x,sc,d)=>({x,y:GY,dir:d,on:true,vx:0,pose:null,st:1,wave:1,walk:0,rot:0,dz:0,hide:false,sc});drawElf(q(150,1.5,1),C.morgan);drawElf(q(206,1.5,1),C.coral);drawElf(q(318,1.29,-1),C.enfys);drawElf(q(264,1.12,1),C.elwyn);drawJovie({k:'j',x:104,y:GY+14,dir:1,walk:0,mv:false,on:true,vy:0,hop:0,h:44})}catch(e){console.error(e)}cx=sv;cam=oc;W=ow}
-/*}HAND*/
+
 /* ---------- v79: Fire Station ---------- */
 function buildFire(){const L=build({name:'Fire Station',theme:'firest',gap:'abyss',k:[35,35],fixed:1,
  seq:['start','stairs','gapSmall','tower','wall','gapSmall','blocks','springLedge','gapBars','stairs','gapSmall','tower','blocks','gapSmall','slideWall','stairs'],
@@ -7040,7 +7052,7 @@ function bgHive(){cx.fillStyle=lg(0,H,['#ffd870','#f0a030']);cx.fillRect(0,0,W,H
 Object.assign(A,{queenbee(a){const fl=Math.sin(T*30)*.4;for(const d of[-1,1]){cx.save();cx.translate(0,-50);cx.rotate(d*(.6+fl));ell(d*8,-8,8,12,'rgba(220,240,255,.75)');cx.restore()}ell(0,-30,16,22,'#ffd34d');for(const yy of[-40,-28,-16])rr(-15,yy,30,5,2,'#1d1d1f');circ(0,-58,11,'#ffd34d');circ(-4,-60,1.8,'#1d1d1f');circ(4,-60,1.8,'#1d1d1f');cx.strokeStyle='#8a5a1a';cx.lineWidth=1.3;cx.beginPath();cx.arc(0,-55,3,.2,Math.PI-.2);cx.stroke();cx.fillStyle='#e2283a';cx.beginPath();cx.moveTo(-8,-68);cx.lineTo(-6,-78);cx.lineTo(-2,-72);cx.lineTo(0,-80);cx.lineTo(2,-72);cx.lineTo(6,-78);cx.lineTo(8,-68);cx.fill()}});
 Object.assign(HT,{queenbee:84});
 
-STAGE2();loadLevel(0);reset();resize();requestAnimationFrame(loop);if(BDSOLO)bdSoloInit();/*HAND{*/if(HANDSOLO)handSoloInit();else if(!BDSOLO)renderMenu();/*}HAND*/
+STAGE2();loadLevel(0);reset();resize();requestAnimationFrame(loop);if(BDSOLO)bdSoloInit();if(HANDSOLO)handSoloInit();
 }
 </script>
 </body>
