@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 137</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 138</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -5690,7 +5690,7 @@ function drawHippo(x,y){const H1='#9a8aa6',HD='#7d6c8c',PK='#e8a8b8',wg=Math.sin
  cx.restore()}
 
 /* ---------- v110: unfinished levels moved to a hidden '🚧 Still being built' section at the end (Settings switch, off by default) ---------- */
-const DRAFTT=['lightt','picnic','museum','ccfact','library','starsky','desert','hive'];
+const DRAFTT=['picnic','museum','ccfact','library','starsky','desert','hive'];
 function NEXTV(i){let j=i+1;while(j<LV.length&&LV[j].hid)j++;return j<LV.length?j:0}
 {const old=LV.slice(),fin=[],dr=[],bd=[];for(const l of LV){if(l.theme==='bday')bd.push(l);else(DRAFTT.includes(l.theme)?dr:fin).push(l)}
  dr.forEach(l=>{l.draft=1;Object.defineProperty(l,'hid',{get(){try{return !PC.dr}catch(e){return true}},configurable:true})});
@@ -6428,6 +6428,22 @@ UPG.balloonf={init(s,L){s.b=L.bal||null;s.fly=null;s.done=0;s.launch=0;s.burn=0}
  front(s){if(s.fly&&!E.hide){const x=E.x-cam,y=E.y;rr(x-24,y-26,48,28,5,'#a0703a');for(let k=0;k<4;k++)rr(x-22,y-22+k*6,44,2,1,'rgba(0,0,0,.18)');rr(x-26,y-28,52,5,2,'#7a4a22')}
   if(s.b)upgHud('🎈 Balloon flight: '+(s.done?'done!':s.fly?'flying!':'not yet'),'#a8306a')},
  win(s){s.launch=T;if(s.done){upgJingle([523,659,784,1046,1318],'triangle',.07,.14);say(E,'Up go all the balloons! Merry Christmas from the sky!',3)}else say(E,'Next time I\'ll fly the big balloon!',2.6)}};
+
+/* --- Christmas Lights Trail (full): glowing stepping stones across the pond switch on and off in a wave, four dark light sculptures – reindeer, snowman, star, present – to switch on (green button), the whole trail blazes at the end --- */
+{const L=upgL('lightt');if(L){const j=L.ground.findIndex(([a,b],i)=>i>0&&b-a>340&&a>L.len*.42);if(j>0){const x0=L.ground[j][0]+170;const g=lvAddGap(L,x0,880,760,'water');if(g){L.glow=g;for(let k=0;k<6;k++){const px=g[0]+40+k*120;L.pl.push([px,GY-30-(k%2)*30,80,13,-k*.7]);L.canes.push([px+40,GY-90-(k%2)*30])}}}
+ L.sculpt=upgSpots(L,[.16,.36,.7,.86],70);if(L.glow)L.sculpt=L.sculpt.map(x=>x>L.glow[0]-120&&x<L.glow[1]+120?L.glow[1]+260:x);L.need=Math.round(L.canes.length*.6)}}
+UPG.lightt={init(s,L){s.sc=(L.sculpt||[]).map((x,i)=>({x,k:['reindeer','snowman','star','present'][i%4],on:0}));s.n=0;s.blaze=0},
+ act(s){const q=s.sc.find(o=>!o.on&&Math.abs(E.x-o.x)<70&&E.y>GY-60);if(!q)return false;q.on=T;s.n++;toneCh='e';tone(1200,.05,'square',.04);[784,988,1175,1568].forEach((f,i)=>tone(f,.2,'sine',.05,0,.1+i*.08));say(E,'Click! The '+q.k+' lights up! '+s.n+' of 4!',2);return true},
+ back(s){for(const q of s.sc){const x=q.x-cam;if(x<-100||x>W+100)continue;const on=!!q.on,c=t=>on?t:'rgba(120,130,160,.5)',gl=on?.5+.3*Math.sin(T*4+q.x):0;cx.save();cx.lineWidth=4;cx.lineCap='round';cx.lineJoin='round';if(on){cx.shadowColor='#fff3a0';cx.shadowBlur=14}
+   if(q.k==='reindeer'){cx.strokeStyle=c('#ffd34d');cx.beginPath();cx.ellipse(x,GY-60,34,18,0,0,7);cx.moveTo(x-20,GY-45);cx.lineTo(x-24,GY-4);cx.moveTo(x+20,GY-45);cx.lineTo(x+24,GY-4);cx.moveTo(x+28,GY-70);cx.lineTo(x+42,GY-98);cx.stroke();cx.beginPath();cx.arc(x+48,GY-104,10,0,7);cx.stroke();cx.beginPath();cx.moveTo(x+44,GY-114);cx.lineTo(x+38,GY-130);cx.lineTo(x+30,GY-136);cx.moveTo(x+52,GY-114);cx.lineTo(x+58,GY-130);cx.lineTo(x+66,GY-136);cx.stroke();if(on)circ(x+57,GY-102,4,'#ff4050')}
+   else if(q.k==='snowman'){cx.strokeStyle=c('#bff0ff');cx.beginPath();cx.arc(x,GY-30,28,0,7);cx.stroke();cx.beginPath();cx.arc(x,GY-82,20,0,7);cx.stroke();cx.strokeStyle=c('#ff4050');line(x-24,GY-104,x+24,GY-104);cx.strokeRect(x-14,GY-128,28,22);if(on){circ(x-7,GY-86,3,'#fff');circ(x+7,GY-86,3,'#fff');circ(x,GY-78,3,'#ff9a1a')}}
+   else if(q.k==='star'){cx.strokeStyle=c('#ffd34d');cx.beginPath();for(let i=0;i<10;i++){const r=i%2?22:50,an=-Math.PI/2+i*Math.PI/5;cx.lineTo(x+Math.cos(an)*r,GY-80+Math.sin(an)*r)}cx.closePath();cx.stroke();cx.strokeStyle=c('#c8ccd4');line(x,GY-58,x,GY)}
+   else{cx.strokeStyle=c('#ff4050');cx.strokeRect(x-36,GY-66,72,66);cx.strokeStyle=c('#5ad06a');line(x,GY-66,x,GY);line(x-36,GY-34,x+36,GY-34);cx.beginPath();cx.ellipse(x-12,GY-76,12,8,-.4,0,7);cx.ellipse(x+12,GY-76,12,8,.4,0,7);cx.stroke()}
+   cx.restore();if(on&&gl)circ(x,GY-60,70,'rgba(255,240,170,'+(gl*.18)+')');
+   rr(x-60,GY-16,14,16,3,'#3a3f4a');circ(x-53,GY-10,4,on?'#5ad06a':(Math.sin(T*4)>0?'#ff4050':'#802030'))}
+  if(s.blaze){const u=T-s.blaze;for(let k=0;k<6;k++){const fu=(u*.5+k/6)%1,fx=(k*137)%W,fy=200-fu*170;if(fu>.7)for(let j=0;j<10;j++){const an=j/10*Math.PI*2,r=(fu-.7)*160;circ(fx+Math.cos(an)*r,fy+Math.sin(an)*r,2.5,BC[(k+j)%6])}else circ(fx,fy,3,'#fff3a0')}}},
+ front(s){upgHud('💡 Light displays on: '+s.n+' / 4','#3a2a8a')},
+ win(s){if(s.n>=4){s.blaze=T;upgJingle([659,659,784,659,880,784,659,1046],'sine',.07,.14);say(E,'The whole Christmas Lights Trail is glowing! Wow!',3)}else say(E,'Next time I\'ll switch on all the light displays!',2.6)}};
 
 /* ---------- v79: Fire Station ---------- */
 function buildFire(){const L=build({name:'Fire Station',theme:'firest',gap:'abyss',k:[35,35],fixed:1,
