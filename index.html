@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 144</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 145</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -5690,7 +5690,7 @@ function drawHippo(x,y){const H1='#9a8aa6',HD='#7d6c8c',PK='#e8a8b8',wg=Math.sin
  cx.restore()}
 
 /* ---------- v110: unfinished levels moved to a hidden '🚧 Still being built' section at the end (Settings switch, off by default) ---------- */
-const DRAFTT=['hive'];
+const DRAFTT=[];
 function NEXTV(i){let j=i+1;while(j<LV.length&&LV[j].hid)j++;return j<LV.length?j:0}
 {const old=LV.slice(),fin=[],dr=[],bd=[];for(const l of LV){if(l.theme==='bday')bd.push(l);else(DRAFTT.includes(l.theme)?dr:fin).push(l)}
  dr.forEach(l=>{l.draft=1;Object.defineProperty(l,'hid',{get(){try{return !PC.dr}catch(e){return true}},configurable:true})});
@@ -6534,6 +6534,21 @@ UPG.desert={init(s,L){s.w=(L.wells||[]).map(x=>({x,t:0}));s.n=0;s.st=L.storm||nu
  front(s){const st=s.st;if(st){const a=st.a-cam,b=st.b-cam;if(b>0&&a<W){const g=this.gust();cx.save();cx.globalAlpha=.25*g;cx.fillStyle='#e8c080';cx.fillRect(Math.max(0,a),0,Math.min(W,b)-Math.max(0,a),GY);cx.restore();for(let k=0;k<30*g;k++){const y=hash(k)*GY,xx=((hash(k+9)*W*2-T*600*g)%(W+100)+W+100)%(W+100)-50;if(xx<a||xx>b)continue;cx.strokeStyle='rgba(255,230,180,.7)';cx.lineWidth=1.5;line(xx,y,xx+24,y-2)}}}
   upgHud('💧 Wells: '+s.n+' / 3','#2a6aa8')},
  win(s){if(s.n>=3){s.oasis=T;upgJingle([523,659,784,988,1046],'sine',.07,.15);say(E,'The oasis is full of water! Flowers and palm trees everywhere!',3)}else say(E,'Next time I\'ll fill water from all the wells!',2.6)}};
+
+/* --- Busy Bee Hive (full): put on bee wings at the stand (green button) and flutter across the huge drop – tap jump in the air to flap; collect pollen from four big flowers (green button); the Queen Bee bakes a honey Christmas cake at the end --- */
+{const L=upgL('hive');if(L){const j=L.ground.findIndex(([a,b],i)=>i>0&&b-a>340&&a>L.len*.42);if(j>0){const x0=L.ground[j][0]+170;const g=lvAddGap(L,x0,880,760,'abyss');if(g){L.wing={a:g[0]-110,g0:g[0],g1:g[1]};for(let k=0;k<6;k++)L.canes.push([g[0]+90+k*115,GY-120-(k%3)*45])}}
+ L.flow=upgSpots(L,[.15,.33,.72,.87],55);if(L.wing)L.flow=L.flow.map(x=>x>L.wing.a-100&&x<L.wing.g1+100?L.wing.g1+240:x);L.need=Math.round(L.canes.length*.6)}}
+UPG.hive={init(s,L){s.wg=L.wing||null;s.on=0;s.pj=0;s.lf=0;s.f=(L.flow||[]).map((x,i)=>({x,c:['#ff6b8a','#ffd34d','#b49bff','#ff9a2a'][i%4],got:0}));s.n=0;s.cake=0},
+ flap(s){if(T-s.lf<.22)return;s.lf=T;E.vy=E.y<165?-100:-430;E.on=false;toneCh='e';tone(260,.08,'triangle',.04,320)},
+ act(s){if(s.on&&!E.on){this.flap(s);return true}if(s.wg&&!s.on&&Math.abs(E.x-s.wg.a)<55&&E.y>GY-30){s.on=T;toneCh='e';[880,1100,1320].forEach((f,i)=>tone(f,.15,'sine',.05,0,i*.08));say(E,'Bee wings! Jump, then keep tapping jump to fly! Bzzz!',2.8);return true}
+  const q=s.f.find(o=>!o.got&&Math.abs(E.x-o.x)<50&&E.y>GY-90);if(q){q.got=1;s.n++;toneCh='e';tone(1200,.12,'sine',.05);burst(q.x,GY-70,['#ffd34d','#fff3a0'],18,130,100,.8);say(E,'Pollen for the hive! '+s.n+' of 4!',1.8);return true}return false},
+ step(s,dt){if(!s.on)return;if(E.y<105){E.y=105;if(E.vy<0)E.vy=0}const j=!!(typeof K!=='undefined'&&K.j);if(j&&!s.pj&&!E.on)this.flap(s);s.pj=j;if(E.on&&E.x>s.wg.g1+40&&T-s.on>1){s.on=0;say(E,'Bzzz! I flew like a bee!',1.6)}if(T-s.on>40&&E.on)s.on=0},
+ back(s){if(s.on&&!E.hide){const x=E.x-cam,y=E.y-48,fl=Math.sin(T*(E.on?6:40))*.5+.5;cx.save();cx.globalAlpha=.75;for(const d of[-1,1]){cx.fillStyle='#e8f6ff';cx.beginPath();cx.ellipse(x-E.dir*6+d*10,y-8-fl*6,16,9,d*(.5+fl*.4),0,7);cx.fill();cx.strokeStyle='#9ac8e8';cx.lineWidth=1.5;cx.stroke()}cx.restore()}
+  if(s.wg&&!s.on){const x=s.wg.a-cam;if(x>-60&&x<W+60){rr(x-3,GY-50,6,50,2,'#8a5a32');rr(x-20,GY-56,40,8,3,'#a0703a');cx.save();cx.globalAlpha=.85;for(const d of[-1,1]){cx.fillStyle='#e8f6ff';cx.beginPath();cx.ellipse(x+d*14,GY-70,16,9,d*.6,0,7);cx.fill();cx.strokeStyle='#9ac8e8';cx.lineWidth=1.5;cx.stroke()}cx.restore();if(Math.sin(T*3)>0)starP(x+26,GY-90,4,'#ffd34d')}}
+  for(const q of s.f){const x=q.x-cam;if(x<-60||x>W+60)continue;cx.strokeStyle='#3a9a3a';cx.lineWidth=5;line(x,GY,x,GY-60);ell(x-12,GY-30,10,5,'#4ab84a');for(let k=0;k<6;k++){const an=k*Math.PI/3+T*.3;circ(x+Math.cos(an)*16,GY-70+Math.sin(an)*16,11,q.c)}circ(x,GY-70,10,q.got?'#c8a040':'#ffd34d');if(!q.got){for(let k=0;k<4;k++)circ(x-5+(k%2)*10,GY-75+Math.floor(k/2)*10,1.6,'#e0a020');if(Math.sin(T*3+q.x)>.5)starP(x+22,GY-92,3,'#fff')}}
+  if(s.cake){const gx=GIANT-cam-190,u=Math.min(1,(T-s.cake)*1.5);if(gx>-120&&gx<W+120){cx.save();cx.translate(gx,GY);cx.scale(u,u);rr(-50,-40,100,40,6,'#f0c060');rr(-50,-44,100,10,5,'#fff3c0');for(let k=0;k<5;k++)ell(-40+k*20,-36,6,8,'#e0a020');rr(-34,-74,68,30,6,'#f0c060');rr(-34,-78,68,8,4,'#fff3c0');rr(-2,-96,4,18,1,'#ff6b8a');ell(0,-100,3,5,'#ffd34d');cx.restore()}}},
+ front(s){upgHud('🌼 Pollen: '+s.n+' / 4'+(s.wg?'   🐝 Wings: '+(s.on?'on!':'at the stand'):''),'#a87010')},
+ win(s){if(s.n>=4){s.cake=T;upgJingle([659,784,880,1046,880,1046,1318],'triangle',.07,.14);say(E,'The Queen Bee baked a honey Christmas cake! Bzzz-licious!',3)}else say(E,'Bzzz! Next time I\'ll collect all the pollen!',2.6)}};
 
 /* ---------- v79: Fire Station ---------- */
 function buildFire(){const L=build({name:'Fire Station',theme:'firest',gap:'abyss',k:[35,35],fixed:1,
