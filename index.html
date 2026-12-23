@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 131</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 132</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -5690,7 +5690,7 @@ function drawHippo(x,y){const H1='#9a8aa6',HD='#7d6c8c',PK='#e8a8b8',wg=Math.sin
  cx.restore()}
 
 /* ---------- v110: unfinished levels moved to a hidden '🚧 Still being built' section at the end (Settings switch, off by default) ---------- */
-const DRAFTT=['firest','bsite','zoo','rainbow','treeh','balloonf','lightt','picnic','museum','ccfact','library','starsky','desert','hive'];
+const DRAFTT=['bsite','zoo','rainbow','treeh','balloonf','lightt','picnic','museum','ccfact','library','starsky','desert','hive'];
 function NEXTV(i){let j=i+1;while(j<LV.length&&LV[j].hid)j++;return j<LV.length?j:0}
 {const old=LV.slice(),fin=[],dr=[],bd=[];for(const l of LV){if(l.theme==='bday')bd.push(l);else(DRAFTT.includes(l.theme)?dr:fin).push(l)}
  dr.forEach(l=>{l.draft=1;Object.defineProperty(l,'hid',{get(){try{return !PC.dr}catch(e){return true}},configurable:true})});
@@ -6331,6 +6331,26 @@ UPG.fairyg={init(s,L){s.d=(L.dand||[]).map(x=>({x,used:0}));s.fl=null;s.f=(L.fai
  front(s){if(s.fl&&!E.hide){const x=E.x-cam,y=E.y-80;cx.strokeStyle='#c8a060';cx.lineWidth=1.5;line(x,y,x+6,E.y-50);for(let k=0;k<14;k++){const an=Math.PI+k/13*Math.PI;cx.strokeStyle='rgba(255,255,255,.95)';cx.lineWidth=1.2;line(x,y,x+Math.cos(an)*20,y+Math.sin(an)*14);circ(x+Math.cos(an)*21,y+Math.sin(an)*15,2,'#fff')}}
   upgHud('🧚 Fairies caught: '+s.n+' / 5','#8a3a9a')},
  win(s){if(s.n>=5){s.ring=T;upgJingle([1046,1318,1568,2093,1568,2093,2637],'sine',.06,.14);burst(GIANT-170,GY-100,['#ff9ad5','#9fd8ff','#c8f0a0','#ffe08a','#fff'],40,200,-40,1.4);say(E,'The fairies dance in a ring and grant me a Christmas wish!',3)}else say(E,'Next time I\'ll catch all the fairies!',2.6)}};
+
+/* --- Fire Station (full): put out four little fires with the hose (green button, three squirts each), climb the fire engine's ladder to rescue a kitten from a tall tree, a Junior Firefighter badge at the end --- */
+{const L=upgL('firest');if(L){const sp=upgSpots(L,[.5],330);if(sp[0]){const tx=sp[0]+120;L.kit={x:tx,y:GY-205};for(let k=0;k<6;k++)L.pl.push([tx-300+k*42,GY-36-k*30,40,35]);L.pl.push([tx-48,GY-200,60,35])}
+ L.fires=upgSpots(L,[.16,.34,.68,.86],50);if(L.kit)L.fires=L.fires.map(x=>Math.abs(x-L.kit.x)<380?L.kit.x+420:x);L.need=Math.round(L.canes.length*.6)}}
+UPG.firest={init(s,L){s.f=(L.fires||[]).map(x=>({x,hp:3,t:0}));s.out=0;s.spray=0;s.k=L.kit?{x:L.kit.x,y:L.kit.y,got:0}:null;s.badge=0},
+ act(s){const k=s.k;if(k&&!k.got&&Math.abs(E.x-k.x)<70&&E.y<GY-150){k.got=T;toneCh='e';[880,1100,880].forEach((f,i)=>tone(f,.12,'triangle',.05,0,i*.12));say(E,'Got you, little kitten! You\'re safe now!',2.2);return true}
+  const q=s.f.find(o=>o.hp>0&&Math.abs(E.x-o.x)<110&&Math.abs(E.y-GY)<40);if(!q)return false;s.spray=T;q.hp--;q.t=T;toneCh='e';try{noise(.45,.06)}catch(_){}E.dir=q.x>E.x?1:-1;
+  if(q.hp<=0){s.out++;setTimeout(()=>{if(UP&&UP.s===s){upgJingle([659,784,988],'triangle',.06,.09);say(E,s.out<4?'Fire out! '+s.out+' of 4!':'All the fires are out!',1.8)}},500)}return true},
+ back(s){const k=s.k;if(k){const x=k.x-cam;if(x>-200&&x<W+200){rr(x-8,GY-240,16,240,4,'#7a4a22');cx.save();cx.translate(x,GY-205);rr(-70,-3,70,8,3,'#7a4a22');cx.restore();for(const[dx,dy,r]of[[0,-260,50],[-50,-230,36],[46,-226,38],[-80,-200,26],[30,-190,30]])circ(x+dx,dy+GY,r,'#2f8a4a');
+    const steps=6;rr(x-312,GY-30,52,30,6,'#d8282e');for(let i=0;i<steps;i++){const sx=x-300+i*42-cam+cam;}cx.strokeStyle='#c8ccd4';cx.lineWidth=4;line(x-300,GY-36,x-48,GY-200);line(x-280,GY-40,x-30,GY-204);
+    if(!k.got){cx.save();cx.translate(x-34,GY-212);ell(0,0,12,9,'#f0a040');circ(-10,-8,8,'#f0a040');tri(-16,-14,-13,-22,-9,-15,'#f0a040');tri(-7,-15,-4,-22,-2,-13,'#f0a040');circ(-13,-9,1.6,'#1d1d1f');circ(-8,-9,1.6,'#1d1d1f');cx.strokeStyle='#f0a040';cx.lineWidth=3;cx.beginPath();cx.moveTo(10,0);cx.quadraticCurveTo(18,10,14+Math.sin(T*3)*3,18);cx.stroke();cx.restore();if(Math.sin(T*4)>.5)say&&0}}}
+  for(const q of s.f){const x=q.x-cam;if(x<-80||x>W+80)continue;rr(x-16,GY-18,32,18,3,'#6a6f7a');rr(x-18,GY-20,36,5,2,'#8a909a');const sz=q.hp/3;
+   if(q.hp>0){for(let i=0;i<3;i++){const fl=Math.sin(T*12+i*2)*3;cx.fillStyle=['#ff4a1a','#ff9a1a','#ffd34d'][i];cx.beginPath();cx.moveTo(x-14*sz+i*3,GY-18);cx.quadraticCurveTo(x-10*sz,GY-40*sz-fl-i*-6,x+fl*.5,GY-(56-i*14)*sz);cx.quadraticCurveTo(x+10*sz,GY-40*sz+fl,x+14*sz-i*3,GY-18);cx.fill()}}
+   else if(T-q.t<3)for(let k2=0;k2<3;k2++){const u=(T*.7+k2/3)%1;circ(x-6+k2*6,GY-30-u*50,6+u*8,'rgba(220,220,230,'+(.6-u*.6)+')')}}
+  if(T-s.spray<.5){const x0=E.x-cam+E.dir*18,y0=E.y-30;for(let k2=0;k2<14;k2++){const u=k2/14,dx=E.dir*u*110,dy=-Math.sin(u*Math.PI)*24+u*u*20;circ(x0+dx,y0+dy,3+u*2,'rgba(120,190,255,.8)')}}},
+ front(s){if(!E.hide&&state==='play'){const x=E.x-cam+E.dir*14,y=E.y-30;rr(x-4,y-3,12,6,2,'#d8282e');rr(x+(E.dir>0?6:-8),y-2,6,4,1,'#c8ccd4')}
+  const k=s.k;if(k&&k.got&&!E.hide){cx.save();cx.translate(E.x-cam-E.dir*6,E.y-74);ell(0,0,10,7,'#f0a040');circ(-E.dir*8,-6,7,'#f0a040');circ(-E.dir*10,-7,1.4,'#1d1d1f');cx.restore()}
+  if(s.badge){const u=Math.min(1,(T-s.badge)*2);cx.save();cx.translate(W/2,150);cx.scale(u,u);starP(0,0,38,'#ffd34d');circ(0,0,22,'#d8282e');cx.fillStyle='#fff';cx.font='900 11px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillText('JUNIOR',0,-2);cx.fillText('FIREFIGHTER',0,10);cx.restore()}
+  upgHud('🔥 Fires out: '+s.out+' / 4'+(s.k?'   🐱 Kitten: '+(s.k.got?'safe!':'stuck!'):''),'#a81e1e')},
+ win(s){if(s.out>=4&&(!s.k||s.k.got)){s.badge=T;upgJingle([988,784,988,784,988,784],'square',.05,.22);say(E,'Nee-naw! I\'m a Junior Firefighter!',3)}else say(E,'Next time I\'ll put out every fire and rescue the kitten!',2.6)}};
 
 /* ---------- v79: Fire Station ---------- */
 function buildFire(){const L=build({name:'Fire Station',theme:'firest',gap:'abyss',k:[35,35],fixed:1,
