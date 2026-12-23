@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 143</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 144</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -5690,7 +5690,7 @@ function drawHippo(x,y){const H1='#9a8aa6',HD='#7d6c8c',PK='#e8a8b8',wg=Math.sin
  cx.restore()}
 
 /* ---------- v110: unfinished levels moved to a hidden '🚧 Still being built' section at the end (Settings switch, off by default) ---------- */
-const DRAFTT=['desert','hive'];
+const DRAFTT=['hive'];
 function NEXTV(i){let j=i+1;while(j<LV.length&&LV[j].hid)j++;return j<LV.length?j:0}
 {const old=LV.slice(),fin=[],dr=[],bd=[];for(const l of LV){if(l.theme==='bday')bd.push(l);else(DRAFTT.includes(l.theme)?dr:fin).push(l)}
  dr.forEach(l=>{l.draft=1;Object.defineProperty(l,'hid',{get(){try{return !PC.dr}catch(e){return true}},configurable:true})});
@@ -6519,6 +6519,21 @@ UPG.starsky={init(s,L){s.c=(L.cons||[]).map((x,i)=>({x,d:CONS[i%3],lit:CONS[i%3]
   if(s.sleigh){const u=(T-s.sleigh)*.25,x=-120+u*(W+240),y=170-Math.sin(u*Math.PI)*50;cx.save();cx.translate(x,y);rr(-20,-8,40,14,5,'#e2283a');rr(-22,4,44,3,1,'#ffd34d');circ(-4,-16,8,'#e2283a');circ(-4,-14,5,'#ffd8b0');ell(-4,-9,7,5,'#fff');for(let k=0;k<3;k++){ell(34+k*26,-4,10,5,'#8a5a32');line(28+k*26,-4,22+k*26,-4)}cx.restore()}},
  front(s){if(s.ride&&!E.hide){starP(E.x-cam,E.y+6,16,'#fff3a0')}upgHud('✨ Constellations: '+s.n+' / 3','#3a2a8a')},
  win(s){if(s.n>=3){s.sleigh=T;upgJingle([659,659,659,0,659,659,659,0,659,784,523,587,659],'sine',.07,.15);say(E,'Look! Father Christmas\'s sleigh flying past the moon!',3.2)}else say(E,'Next time I\'ll light up all the constellations!',2.6)}};
+
+/* --- Desert Oasis (full): fill a water jug at three wells (green button), a sandstorm stretch where gusts push you back – shelter behind the rocks, the oasis pool fills up and blooms at the end --- */
+{const L=upgL('desert');if(L){const j=L.ground.findIndex(([a,b],i)=>i>0&&b-a>300&&a>L.len*.45);if(j>0){const x0=L.ground[j][0]+150;shiftLv(L,x0,1100);L.storm={a:x0+60,b:x0+1040,rocks:[x0+330,x0+700]};for(let k=0;k<6;k++)L.canes.push([x0+150+k*150,GY-60])}
+ L.wells=upgSpots(L,[.16,.36,.84],60);if(L.storm)L.wells=L.wells.map(x=>x>L.storm.a-100&&x<L.storm.b+100?L.storm.b+220:x);L.need=Math.round(L.canes.length*.6)}}
+UPG.desert={init(s,L){s.w=(L.wells||[]).map(x=>({x,t:0}));s.n=0;s.st=L.storm||null;s.said=0;s.oasis=0},
+ gust(){return .55+.45*Math.max(0,Math.sin(T*1.3))},
+ act(s){const q=s.w.find(o=>!o.t&&Math.abs(E.x-o.x)<55&&E.y>GY-60);if(!q)return false;q.t=T;s.n++;toneCh='e';for(let k=0;k<5;k++)tone(500+k*60,.1,'sine',.04,0,k*.08);say(E,'Splish splosh! Water for the oasis! '+s.n+' of 3!',2);return true},
+ step(s,dt){const st=s.st;if(!st||state!=='play')return;if(E.x>st.a&&E.x<st.b){if(!s.said){s.said=1;say(E,'A sandstorm! Hide behind the rocks when it blows!',2.4)}const shel=st.rocks.some(r=>E.x>r+20&&E.x<r+110);if(!shel)E.x-=115*this.gust()*dt}},
+ back(s){const st=s.st;if(st){for(const r of st.rocks){const x=r-cam;if(x<-120||x>W+120)continue;cx.fillStyle='#a07050';cx.beginPath();cx.moveTo(x-10,GY);cx.quadraticCurveTo(x+10,GY-80,x+50,GY-76);cx.quadraticCurveTo(x+80,GY-60,x+70,GY);cx.fill();ell(x+30,GY-54,14,6,'rgba(255,255,255,.18)')}}
+  for(const q of s.w){const x=q.x-cam;if(x<-80||x>W+80)continue;rr(x-26,GY-34,52,34,4,'#c8a070');for(let k=0;k<3;k++)rr(x-26,GY-30+k*10,52,2,0,'rgba(0,0,0,.15)');ell(x,GY-34,26,6,q.t?'#4fb0e8':'#3a2a1a');rr(x-30,GY-80,4,46,1,'#7a4a22');rr(x+26,GY-80,4,46,1,'#7a4a22');rr(x-32,GY-84,64,6,2,'#7a4a22');cx.strokeStyle='#888';cx.lineWidth=1.5;line(x,GY-80,x,GY-56+(q.t?Math.min(20,(T-q.t)*20):0));rr(x-7,GY-58+(q.t?Math.min(20,(T-q.t)*20):0),14,12,3,'#8a5a32');
+   if(q.t){rr(x+34,GY-22,16,22,4,'#c8843a');ell(x+42,GY-22,7,3,'#4fb0e8')}else if(Math.sin(T*3+q.x)>.5)starP(x+30,GY-90,3,'#fff3a0')}
+  if(s.oasis){const gx=GIANT-cam-200,u=Math.min(1,(T-s.oasis)*.6);ell(gx,GY+4,110*u+10,14*u+2,'#4fb0e8');ell(gx-20,GY,60*u,5*u,'rgba(255,255,255,.35)');for(let k=0;k<6;k++){const fx=gx-120+k*48;if(u>k/6){rr(fx-1,GY-16,2,14,1,'#3a9a3a');circ(fx,GY-18,5,['#ff6b8a','#ffd34d','#fff','#ff9ad5','#ff6b8a','#ffd34d'][k])}}cx.save();cx.translate(gx+140,GY);rr(-5,-120*u,10,120*u,4,'#8a5a32');if(u>.6)for(let k=0;k<5;k++){cx.save();cx.translate(0,-120*u);cx.rotate(-1.4+k*.7);ell(30,0,30,8,'#3aa04a');cx.restore()}cx.restore()}},
+ front(s){const st=s.st;if(st){const a=st.a-cam,b=st.b-cam;if(b>0&&a<W){const g=this.gust();cx.save();cx.globalAlpha=.25*g;cx.fillStyle='#e8c080';cx.fillRect(Math.max(0,a),0,Math.min(W,b)-Math.max(0,a),GY);cx.restore();for(let k=0;k<30*g;k++){const y=hash(k)*GY,xx=((hash(k+9)*W*2-T*600*g)%(W+100)+W+100)%(W+100)-50;if(xx<a||xx>b)continue;cx.strokeStyle='rgba(255,230,180,.7)';cx.lineWidth=1.5;line(xx,y,xx+24,y-2)}}}
+  upgHud('💧 Wells: '+s.n+' / 3','#2a6aa8')},
+ win(s){if(s.n>=3){s.oasis=T;upgJingle([523,659,784,988,1046],'sine',.07,.15);say(E,'The oasis is full of water! Flowers and palm trees everywhere!',3)}else say(E,'Next time I\'ll fill water from all the wells!',2.6)}};
 
 /* ---------- v79: Fire Station ---------- */
 function buildFire(){const L=build({name:'Fire Station',theme:'firest',gap:'abyss',k:[35,35],fixed:1,
