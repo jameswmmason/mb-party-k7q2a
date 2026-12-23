@@ -163,7 +163,7 @@ body.fly #bl svg,body.fly #br svg{transform:rotate(90deg)}
 </style>
 <div class="ov" id="start"><div class="card" style="position:relative"><button id="setBtn" aria-label="Settings">⚙️</button>
 <h1 id="gtitle">Elwyn's <span>Christmas Adventure</span></h1>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 124</p>
+<p style="margin:4px 0 0;font-size:14px;font-weight:800;color:#1f9a4f">Version 125</p>
 <div id="modes"><button id="storyBtn" class="mode m-story"><span class="bb"><canvas data-pose="story"></canvas><svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M20 5Q11 0 2 3v22q9-3 18 2zM20 5q9-5 18-2v22q-9-3-18 2z" fill="#fff" stroke="#17406b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 10h8M7 15h8M25 10h8M25 15h8" stroke="#9cc4ee" stroke-width="2" stroke-linecap="round"/></svg></span>Story</button><button id="raceBtn" class="mode m-race"><span class="bb"><i class="fin"></i><canvas data-pose="race"></canvas><svg class="mi" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="3.5" height="42" rx="1.5" fill="#6b3a1e"/><path d="M5 3h27v20H5z" fill="#fff" stroke="#17406b" stroke-width="1.5"/><path d="M5 3h7v5H5zM19 3h7v5h-7zM12 8h7v5h-7zM26 8h6v5h-6zM5 13h7v5H5zM19 13h7v5h-7zM12 18h7v5h-7zM26 18h6v5h-6z" fill="#17406b"/></svg></span>Race</button><button id="arcBtn" class="mode m-arc"><span class="bb"><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><svg class="ms" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8 4.4 18.1l1.5-6.3L1 7.6 7.4 7z" fill="#ffd34d"/></svg><canvas data-pose="arc"></canvas><svg class="mi" viewBox="0 0 46 28" aria-hidden="true"><path d="M10 3h26q9 0 10 13 1 12-7 12-5 0-8-6H15q-3 6-8 6-8 0-7-12Q2 3 10 3z" fill="#5a2fa0" stroke="#fff" stroke-width="1.5"/><path d="M9 11h3V8h4v3h3v4h-3v3h-4v-3H9z" fill="#fff"/><circle cx="31" cy="11" r="2.6" fill="#ffd34d"/><circle cx="37" cy="15" r="2.6" fill="#ff6fa8"/></svg></span>Arcade</button></div><div class="hrows"><div class="hrow"><button id="chBtn" class="mebtn pick" aria-label="Who you are playing as"></button><button id="diffBtn" class="mebtn pick">🐣 Little Elf</button></div><div class="hrow"><button id="meBtn" class="mebtn pick">Get dressed</button><button id="whoBtn" class="mebtn pick">👥 Change player</button></div><div class="hrow1"><button id="jar" aria-label="Treat jar"></button></div></div><div id="jarp" hidden></div>
 <div id="storyBox" hidden><p style="margin:4px auto 8px">📖 Story: collect candy canes, say hi to friends and find the giant candy cane! Pick a level:</p>
 <div class="lvls" id="lvls"></div></div>
@@ -5690,7 +5690,7 @@ function drawHippo(x,y){const H1='#9a8aa6',HD='#7d6c8c',PK='#e8a8b8',wg=Math.sin
  cx.restore()}
 
 /* ---------- v110: unfinished levels moved to a hidden '🚧 Still being built' section at the end (Settings switch, off by default) ---------- */
-const DRAFTT=['seaside','market','icep','castle','jungle','sea','fairyg','firest','bsite','zoo','rainbow','treeh','balloonf','lightt','picnic','museum','ccfact','library','starsky','desert','hive'];
+const DRAFTT=['market','icep','castle','jungle','sea','fairyg','firest','bsite','zoo','rainbow','treeh','balloonf','lightt','picnic','museum','ccfact','library','starsky','desert','hive'];
 function NEXTV(i){let j=i+1;while(j<LV.length&&LV[j].hid)j++;return j<LV.length?j:0}
 {const old=LV.slice(),fin=[],dr=[],bd=[];for(const l of LV){if(l.theme==='bday')bd.push(l);else(DRAFTT.includes(l.theme)?dr:fin).push(l)}
  dr.forEach(l=>{l.draft=1;Object.defineProperty(l,'hid',{get(){try{return !PC.dr}catch(e){return true}},configurable:true})});
@@ -6191,6 +6191,27 @@ UPG.bakery={init(s,L){s.st=(L.stn||[]).map((x,i)=>({x,k:['bowl','pin','oven'][i]
   if(s.tray){const gx=GIANT-cam-150;if(gx>-100&&gx<W+100){rr(gx-60,GY-36,120,10,4,'#c8ccd4');rr(gx-4,GY-26,8,26,2,'#8a96a8');for(let r=0;r<2;r++)for(let k=0;k<5;k++)mpie(gx-44+k*22+r*11,GY-44-r*10,.9)}}},
  front(s){if(state!=='play')return;const ic=['🥣','🌀','🥧'];let t='Mince pies: ';s.st.forEach((q,i)=>{t+=ic[i]+(q.done?'✓ ':' ')});if(s.g)t+='  Gingerbread: '+(s.g.caught?'caught!':'run!');upgHud(t,'#8a4a1a')},
  win(s){if(s.step>=3){s.tray=1;upgJingle([523,659,784,659,784,1046],'triangle',.08,.14);burst(GIANT-150,GY-60,['#e8b060','#fff','#e2283a','#5ad06a'],34,220,300,1.3);say(E,'Warm mince pies for everyone! Yum yum!',3)}else say(E,'Next time I\'ll bake the mince pies!',2.6)}};
+
+/* --- Seaside Day (full): build three sandcastles (green button, three pats each), surf a big wave across the sea on a surfboard, ice creams from the van at the end --- */
+{const L=upgL('seaside');if(L){const j=L.ground.findIndex(([a,b],i)=>i>0&&b-a>340&&a>L.len*.42);if(j>0){const x0=L.ground[j][0]+170;const g=lvAddGap(L,x0,900,760,'water');if(g){L.surf={a:g[0]-40,b:g[1]+70};for(let k=1;k<8;k++){const u=k/8;L.canes.push([L.surf.a+(L.surf.b-L.surf.a)*u,GY-60-Math.sin(u*Math.PI)*60])}}}
+ L.sand=upgSpots(L,[.15,.36,.72],60);L.need=Math.round(L.canes.length*.6)}}
+UPG.seaside={init(s,L){s.c=(L.sand||[]).map(x=>({x,n:0,t:0}));s.done=0;s.sf=L.surf||null;s.ride=null;s.ice=0},
+ act(s){if(s.sf&&!s.ride&&Math.abs(E.x-s.sf.a)<50&&E.y>GY-30){s.ride={t0:T,d:3.4};E.ctrl=false;say(E,'Surf\'s up! Woohoo!',1.6);toneCh='e';try{noise(.6,.05)}catch(_){}return true}
+  const q=s.c.find(o=>o.n<3&&Math.abs(E.x-o.x)<50&&E.y>GY-60);if(!q)return false;q.n++;q.t=T;toneCh='e';tone(220+q.n*90,.12,'triangle',.06);burst(q.x,GY-10,['#f4d890','#e8c070'],10,110,300,.5);
+  if(q.n===3){s.done++;upgJingle([659,784,988],'triangle',.07,.09);say(E,s.done<3?'A sandcastle! '+s.done+' of 3!':'Three super sandcastles!',2)}else say(E,q.n===1?'Pat pat!':'Add the towers!',.9);return true},
+ step(s,dt){if(s.ride){const u=Math.min(1,(T-s.ride.t0)/s.ride.d);E.x=s.sf.a+(s.sf.b-s.sf.a)*u;E.y=GY-6-Math.sin(u*Math.PI)*60-Math.sin(u*20)*5;E.vy=0;E.vx=0;E.on=false;E.dir=1;if(Math.random()<.5)P.push({x:E.x-24,y:E.y+4,vx:-80,vy:-40,g:200,t:.6,l:.6,c:'rgba(255,255,255,.9)',r:3});
+   if(u>=1){s.ride=null;E.ctrl=true;E.y=GY;E.on=true;say(E,'What a wave!',1.6)}}},
+ back(s){if(s.sf){const a=s.sf.a-cam;if(s.ride){const u=(T-s.ride.t0)/s.ride.d,wx=E.x-cam,top=E.y+6;cx.fillStyle='#4fb0e8';cx.beginPath();cx.moveTo(wx-160,GY+20);cx.quadraticCurveTo(wx-40,GY+10,wx-10,top+4);cx.quadraticCurveTo(wx+30,top-14,wx+46,top+8);cx.quadraticCurveTo(wx+60,GY,wx+120,GY+20);cx.closePath();cx.fill();cx.strokeStyle='#fff';cx.lineWidth=4;cx.beginPath();cx.moveTo(wx-10,top+4);cx.quadraticCurveTo(wx+30,top-14,wx+46,top+8);cx.stroke();
+    cx.save();cx.translate(wx,top+2);cx.rotate(-.08+Math.sin(u*20)*.05);ell(0,0,34,6,'#ff8a3a');ell(0,-1,30,3,'#ffd34d');cx.restore()}
+   else if(a>-60&&a<W+60){cx.save();cx.translate(a,GY);cx.rotate(-1.2);ell(0,-30,32,7,'#ff8a3a');ell(0,-31,28,3,'#ffd34d');cx.restore();if(Math.sin(T*3)>0)starP(a+20,GY-70,4,'#ffd34d')}}
+  for(const q of s.c){const x=q.x-cam;if(x<-60||x>W+60)continue;ell(x,GY-2,44,9,'#f4d890');
+   if(q.n<3){cx.save();cx.translate(x+34,GY);cx.fillStyle='#e2283a';cx.beginPath();cx.moveTo(-9,-18);cx.lineTo(9,-18);cx.lineTo(7,0);cx.lineTo(-7,0);cx.fill();cx.strokeStyle='#e2283a';cx.lineWidth=1.5;cx.beginPath();cx.arc(0,-18,8,Math.PI,0);cx.stroke();rr(-28,-30,3,30,1,'#2f7fd6');rr(-31,-6,9,8,2,'#2f7fd6');cx.restore()}
+   const sq=T-q.t<.2?1-(T-q.t)*2:1;if(q.n>=1){cx.fillStyle='#e8c070';cx.beginPath();cx.moveTo(x-30,GY);cx.lineTo(x-26,GY-22*sq);cx.lineTo(x+26,GY-22*sq);cx.lineTo(x+30,GY);cx.fill();for(let k=0;k<6;k++)rr(x-26+k*9,GY-26*sq,6,5,1,'#e8c070')}
+   if(q.n>=2){for(const dx of[-18,18]){rr(x+dx-8,GY-44,16,22,2,'#e0b460');for(let k=0;k<3;k++)rr(x+dx-8+k*6,GY-48,4,5,1,'#e0b460')}rr(x-7,GY-54,14,32,2,'#e8c070')}
+   if(q.n>=3){rr(x-1,GY-76,2,22,1,'#7a4a22');cx.fillStyle=['#e2283a','#2f7fd6','#5ad06a'][s.c.indexOf(q)%3];cx.beginPath();cx.moveTo(x+1,GY-76);cx.lineTo(x+16+Math.sin(T*6)*2,GY-71);cx.lineTo(x+1,GY-66);cx.fill()}}
+  if(s.ice){const cone=(x,y,c)=>{cx.fillStyle='#e8b060';cx.beginPath();cx.moveTo(x-7,y);cx.lineTo(x+7,y);cx.lineTo(x,y+20);cx.fill();circ(x,y-4,9,c);rr(x+3,y-18,3,14,1,'#6a3a1a')};const vx=GIANT-cam-90,u=T-s.ice;for(let k=0;k<5;k++){const t=Math.min(1,Math.max(0,u*1.4-k*.25));if(t<=0)continue;cone(vx-80+k*40,GY-130-Math.sin(t*Math.PI)*30+Math.sin(T*3+k)*3,['#fffaf0','#ff9ad5','#7fd0ff','#fff3a0','#c8f0b0'][k])}if(u>.6)cone(E.x-cam+E.dir*16,E.y-50,'#fffaf0')}},
+ front(s){upgHud('🏰 Sandcastles: '+s.done+' / 3','#b06a10')},
+ win(s){if(s.done>=3){s.ice=T;upgJingle([440,523,587,659,698,659,587,494,392,440,494,523],'sine',.08,.2);burst(GIANT-90,GY-120,['#ff9ad5','#fffaf0','#7fd0ff','#e8b060'],34,220,300,1.3);say(E,'Ice creams for everyone! With a flake on top!',3)}else say(E,'Next time I\'ll build all the sandcastles!',2.6)}};
 
 /* ---------- v79: Fire Station ---------- */
 function buildFire(){const L=build({name:'Fire Station',theme:'firest',gap:'abyss',k:[35,35],fixed:1,
