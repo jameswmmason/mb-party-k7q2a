@@ -85,6 +85,7 @@ const S = {
   gun() { this.noise(.09, 3200, 500, .22); this.tone(170, 60, .07, .22, 'square'); },
   foe(v) { this.noise(.1, 1500, 300, .1 * v); },
   hit() { this.tone(1900, 1200, .04, .07, 'triangle'); },
+  clank() { this.tone(2300, 1700, .07, .1, 'square'); this.noise(.05, 6000, 3000, .1, 'highpass'); },
   boom(v = 1) { this.noise(.5 + v * .7, 1300, 45, .5 * Math.min(1, v)); this.tone(100, 28, .5 + v * .3, .5 * Math.min(1, v)); },
   hurt() { this.noise(.18, 900, 200, .35); this.tone(260, 90, .14, .2, 'square'); },
   beam() { this.tone(180, 1400, 1.1, .16, 'sawtooth'); this.tone(90, 700, 1.1, .2); },
@@ -164,10 +165,10 @@ class Cloud {
     d.l = d.m = life; d.vx = vx; d.vy = vy; d.vz = vz; d.a = a; d.b = b; d.al = al; d.g = g; d.dr = dr;
     this.c[i * 4] = (col >> 16 & 255) / 255; this.c[i * 4 + 1] = (col >> 8 & 255) / 255; this.c[i * 4 + 2] = (col & 255) / 255;
   }
-  up(dt, sz) {
+  up(dt, sz, sy = 0) {
     for (let i = 0; i < this.n; i++) {
       const d = this.d[i]; if (d.l <= 0) { this.s[i] = 0; continue; } d.l -= dt; const u = 1 - Math.max(0, d.l) / d.m, k = i * 3, f = d.dr ? Math.exp(-d.dr * dt) : 1;
-      d.vx *= f; d.vy = d.vy * f - d.g * dt; d.vz *= f; this.p[k] += d.vx * dt; this.p[k + 1] += d.vy * dt; this.p[k + 2] += (d.vz + sz) * dt;
+      d.vx *= f; d.vy = d.vy * f - d.g * dt; d.vz *= f; this.p[k] += d.vx * dt; this.p[k + 1] += (d.vy + sy) * dt; this.p[k + 2] += (d.vz + sz) * dt;
       this.s[i] = lerp(d.a, d.b, Math.sqrt(u)); this.c[i * 4 + 3] = d.al * (u < .1 ? u * 10 : 1 - (u - .1) / .9);
     }
     for (const a of Object.values(this.g.attributes)) a.needsUpdate = true;
@@ -193,8 +194,8 @@ class FX {
   chunk(p, s) { const c = this.chunks[this.ci = (this.ci + 1) % this.chunks.length]; c.p.copy(p); c.v.set(rnd(-14, 14), rnd(2, 17), rnd(-14, 14)).multiplyScalar(Math.sqrt(s)); c.r.set(rnd(9), rnd(9), rnd(9)); c.s = rnd(.2, .7) * s; c.l = 2.4; }
   splash(p, s = 1) { for (let i = 0; i < 16; i++) this.smk.add(p.x + rnd(-1, 1) * s, p.y, p.z + rnd(-1, 1) * s, rnd(-2, 2) * s, rnd(5, 15) * s, rnd(-2, 2) * s, rnd(.8, 1.5), s * 1.2, s * 3.6, 0xcfd2c6, .75, 15 * s); }
   up(dt) {
-    this.fire.up(dt, this.sz); this.smk.up(dt, this.sz); this.light.intensity = this.light.intensity < 1 ? 0 : this.light.intensity * Math.exp(-7 * dt);
-    const m = FX.m, q = FX.q, e = FX.e, s = FX.s; this.chunks.forEach((c, i) => { if (c.l > 0) { c.l -= dt; c.v.y -= 20 * dt; c.p.addScaledVector(c.v, dt); c.p.z += this.sz * dt; if (c.p.y < this.floor) { c.p.y = this.floor; c.v.multiplyScalar(.4); c.v.y = Math.abs(c.v.y); } } const k = c.l > 0 ? c.s : 0; e.set(c.r.x * c.l * 3, c.r.y * c.l * 3, c.r.z); m.compose(c.p, q.setFromEuler(e), s.set(k, k * .5, k * 1.3)); this.im.setMatrixAt(i, m); }); this.im.instanceMatrix.needsUpdate = true;
+    this.fire.up(dt, this.sz, this.sy); this.smk.up(dt, this.sz, this.sy); this.light.intensity = this.light.intensity < 1 ? 0 : this.light.intensity * Math.exp(-7 * dt);
+    const m = FX.m, q = FX.q, e = FX.e, s = FX.s; this.chunks.forEach((c, i) => { if (c.l > 0) { c.l -= dt; c.v.y -= 20 * dt; c.p.addScaledVector(c.v, dt); c.p.z += this.sz * dt; c.p.y += (this.sy || 0) * dt; if (c.p.y < this.floor) { c.p.y = this.floor; c.v.multiplyScalar(.4); c.v.y = Math.abs(c.v.y); } } const k = c.l > 0 ? c.s : 0; e.set(c.r.x * c.l * 3, c.r.y * c.l * 3, c.r.z); m.compose(c.p, q.setFromEuler(e), s.set(k, k * .5, k * 1.3)); this.im.setMatrixAt(i, m); }); this.im.instanceMatrix.needsUpdate = true;
   }
 }
 FX.m = new THREE.Matrix4(); FX.q = new THREE.Quaternion(); FX.e = new THREE.Euler(); FX.s = V();

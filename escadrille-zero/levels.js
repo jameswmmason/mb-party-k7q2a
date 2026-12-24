@@ -33,8 +33,9 @@ class Level {
   }
   canSee() { return true; }
   aim() {
-    const f = V(0, 0, -1).applyQuaternion(cam.quaternion), o = cam.getWorldPosition(V()); let best = null, bs = 1e9;
+    const f = V(0, 0, -1).applyQuaternion(cam.quaternion), o = cam.getWorldPosition(V()); let best = null, bs = 1e9; this.arm = null;
     for (const e of this.en) {
+      if (e.locked && !e.dead) { const d = e.c.clone().sub(o), z = d.dot(f); if (z > 1 && Math.sqrt(Math.max(0, d.lengthSq() - z * z)) < e.r) this.arm = e; }
       if (e.dead || e.noAim || e.locked) continue; const d = e.c.clone().sub(o), z = d.dot(f); if (z < 1 || z > this.range) continue;
       const off = Math.sqrt(Math.max(0, d.lengthSq() - z * z)), lim = e.r * 1.35 + z * this.assist; if (off < lim) { const s = off / lim + z / this.range * .3; if (s < bs && this.canSee(e, z)) { bs = s; best = e; } }
     }
@@ -48,7 +49,7 @@ class Level {
     }
   }
   strike(b) { // player's round against enemies
-    for (const e of this.en) if (!e.dead && !e.gone && segD2(b.o, b.p, e.c) < e.r * e.r * 1.1) { const p = e.c.clone().addScaledVector(b.v, -e.r * .5 / b.v.length()); this.fx.spark(p, 3, clamp(e.r * .18, .15, 1.4)); if (!b.ally) { this.hits++; HUD.hit(); S.hit(); } this.hurtEnemy(e, b.dmg); return true; } return false;
+    for (const e of this.en) if (!e.dead && !e.gone && segD2(b.o, b.p, e.c) < e.r * e.r * 1.1) { const p = e.c.clone().addScaledVector(b.v, -e.r * .5 / b.v.length()); if (e.locked) { this.fx.spark(p, 4, 1.1, 0x9fd0ff); if (!b.ally) S.clank(); return true; } this.fx.spark(p, 3, clamp(e.r * .18, .15, 1.4)); if (!b.ally) { this.hits++; HUD.hit(); S.hit(); } this.hurtEnemy(e, b.dmg); return true; } return false;
   }
   zout() {
     if (this.cz < 100 || this.over) return; this.cz = 0; S.beam(); HUD.flash(.35); HUD.say('zout', pick(['Up you go. Do not come back.', 'Holding them. It hurts. Hurry!', 'Gravity is only a suggestion.']), 2.6);
@@ -76,7 +77,7 @@ class Level {
     for (const w of this.wrecks) {
       w.t += dt; w.v.y -= w.g * dt; w.o.position.addScaledVector(w.v, dt); w.o.rotation.x += w.r.x * dt; w.o.rotation.y += w.r.y * dt; w.o.rotation.z += w.r.z * dt; w.e = (w.e || 0) - dt;
       if (w.e <= 0 && !w.quiet) { w.e = .04; this.fx.flame(w.o.position, w.s); if (Math.random() < .6) this.fx.puff(w.o.position, w.s * 1.3, 0x1b1917, .8, 2.4); }
-      if (w.o.position.y < (w.floor || 0) || w.t > 14) { w.d = 1; this.scene.remove(w.o); if (!w.quiet && w.t < 14) this.fx.splash(w.o.position.setY(1), w.s * 1.3); }
+      if (w.o.position.y < (w.floor ?? this.wf ?? 0) || w.t > 14) { w.d = 1; this.scene.remove(w.o); if (!w.quiet && !this.dry && w.t < 14) this.fx.splash(w.o.position.setY(1), w.s * 1.3); }
     } this.wrecks = this.wrecks.filter(w => !w.d);
     this.shake = damp(this.shake, 0, 3.2, dt);
   }
@@ -135,7 +136,7 @@ class SkyLevel extends Level {
   boss() {
     S.mus = 1; HUD.say('captain', 'What is that? It’s the size of a cathedral!', 3.5); HUD.obj('Bring down the Colossus: gunners first');
     const o = makeBomber(true); o.scale.setScalar(2.4); o.position.set(this.P.x, 78, -760); this.scene.add(o); const all = []; let fall = 0, gt = 9;
-    const part = (n, x, y, z, hp, r, kind) => { const l = V(x, y, z), e = this.add({ o, child: true, fixed: true, hp, r, kind, pts: 300, ch: 14, locked: kind !== 'gun', up: dt => { o.localToWorld(e.c.copy(l)); if (kind === 'gun' && !fall) this.burst(e, dt, n ? 2 : 1.6, 6, 6, 6, 60, 420); if (kind === 'core') tick(dt); }, die: () => { this.fx.boom(e.c, kind === 'core' ? 7 : 3); this.shake = .5; if (kind !== 'core') smoke.push(l); else end(); stage(); } }); all.push(e); return e; };
+    const part = (n, x, y, z, hp, r, kind) => { const l = V(x, y, z), e = this.add({ o, child: true, fixed: true, hp, r, kind, pts: 300, ch: 14, locked: kind !== 'gun', why: kind === 'eng' ? 'Armoured. Gunners first' : 'Armoured. ' + 'Gunners, then engines', up: dt => { o.localToWorld(e.c.copy(l)); if (kind === 'gun' && !fall) this.burst(e, dt, n ? 2 : 1.6, 6, 6, 6, 60, 420); if (kind === 'core') tick(dt); }, die: () => { this.fx.boom(e.c, kind === 'core' ? 7 : 3); this.shake = .5; if (kind !== 'core') smoke.push(l); else end(); stage(); } }); all.push(e); return e; };
     const smoke = []; part(0, 0, .5, 21, 50, 9, 'gun'); part(1, 0, 3, 2, 50, 9, 'gun'); for (const x of [-16.1, -7.4, 7.4, 16.1]) part(2, x, 0, -4, 56, 10, 'eng'); const core = part(3, 0, 0, 6, 190, 17, 'core');
     const live = k => all.filter(e => e.kind === k && !e.dead);
     const stage = () => { if (!live('gun').length && live('eng').some(e => e.locked)) { live('eng').forEach(e => e.locked = false); HUD.say('captain', 'Gunners are out. Now its engines!', 3); HUD.obj('Destroy all four engines'); } if (!live('gun').length && !live('eng').length && core.locked) { core.locked = false; HUD.say('captain', 'It’s wide open. Finish it, Morgan!', 3); HUD.obj('Tear it apart'); } };
@@ -203,7 +204,7 @@ class SeaLevel extends Level {
     const o = new THREE.Group(); o.add(makeBattleship()); o.position.set(-330, 0, -330); o.rotation.y = -PH; this.scene.add(o); const all = [], smoke = []; let sink = 0, sh = 3, dv = 12;
     const tur = [[-66, 9], [-46, 14], [50, 14], [70, 9]].map(([z, y], i) => { const m = makeTurret(.95); m.position.set(0, y, z); o.add(m); if (y > 9) { const b = bake([[Cy(6, 7, 6, 10), 0x4a524f]]); b.position.set(0, 11, z); o.add(b); } const e = this.add({ o: m, child: true, fixed: true, hp: 44, r: 10, pts: 500, ch: 16, up: () => { m.localToWorld(e.c.set(0, 4, 0)); const l = o.worldToLocal(this.P.clone()).sub(m.position); m.rotation.y = Math.atan2(-l.x, -l.z); }, die: () => { this.fx.boom(e.c, 5); this.shake = .6; smoke.push(e.c.clone().sub(o.position)); m.rotation.x = .3; m.position.y -= 1.5; if (!tur.some(t => !t.dead)) { core.locked = false; HUD.say('captain', 'Turrets are gone. The bridge, Morgan. The bridge!', 3.5); HUD.obj('Destroy the bridge'); } } }); all.push(e); return e; });
     const aa = [-22, 30].map(z => { const l = V(0, 20, z), e = this.add({ o, child: true, fixed: true, noAim: false, hp: 24, r: 8, pts: 250, up: dt => { o.localToWorld(e.c.copy(l)); this.fireAt(e, dt, 3.4, 4, 3, 60, 460); }, die: () => { this.fx.boom(e.c, 3); smoke.push(e.c.clone().sub(o.position)); } }); all.push(e); return e; });
-    const core = this.add({ o, child: true, fixed: true, locked: true, hp: 130, r: 13, pts: 2000, up: dt => {
+    const core = this.add({ o, child: true, fixed: true, locked: true, why: 'Armoured. Turrets first', hp: 130, r: 13, pts: 2000, up: dt => {
       const p = o.position; p.x = damp(p.x, Math.sin(this.t * .1) * 45, .35, dt); p.y = -1 + Math.sin(this.t * .5) * .8; o.localToWorld(core.c.set(0, 29, -9)); HUD.boss('Battleship', all.concat(core).reduce((s, e) => s + Math.max(0, e.hp), 0) / all.concat(core).reduce((s, e) => s + e.max, 0));
       if (Math.random() < dt * 18) for (const l of smoke) { const q = l.clone().add(p); this.fx.flame(q, 4); if (Math.random() < .4) this.fx.puff(q, 5, 0x161412, .85, 2.4); }
       if ((sh -= dt) < 0) { const live = tur.filter(t => !t.dead); sh = live.length ? 1.1 + live.length * .25 : 2.6; const e = live.length ? pick(live) : core; this.big(e.c.clone().add(V(0, 4, 8))); }

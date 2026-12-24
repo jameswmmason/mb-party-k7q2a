@@ -11,11 +11,11 @@ const HUD = {
     if (!this.cur && this.q.length) { const c = this.cur = this.q.shift(); $('radio').innerHTML = `${face(c.who)}<div><b>${NAME[c.who]}</b>${c.text}</div>`; $('radio').style.opacity = 1; S.radio(); }
     this.h = Math.max(0, (this.h || 0) - dt * 2.2); this.f = Math.max(0, (this.f || 0) - dt * 1.4); this.ht = Math.max(0, (this.ht || 0) - dt);
     $('hurt').style.opacity = this.h; $('flash').style.opacity = this.f; $('shd').style.opacity = g.shield > 0 ? (g.shield < 1.5 && g.t % .3 < .15 ? .3 : 1) : 0;
-    $('score').textContent = g.score.toLocaleString('en-GB'); const H = $('hp'); H.querySelector('span').textContent = ['Aircraft', 'Boat', 'Morgan'][g.id] + ' ' + Math.ceil(g.hp); const hi = H.querySelector('i'); hi.style.transform = `scaleX(${g.hp / 100})`; hi.style.background = g.hp < 30 ? 'var(--red)' : 'var(--bone)';
+    $('score').textContent = g.score.toLocaleString('en-GB'); const H = $('hp'); H.querySelector('span').textContent = ['Aircraft', 'Boat', 'Morgan', 'Morgan'][g.id] + ' ' + Math.ceil(g.hp); const hi = H.querySelector('i'); hi.style.transform = `scaleX(${g.hp / 100})`; hi.style.background = g.hp < 30 ? 'var(--red)' : 'var(--bone)';
     for (const [id, v] of [['pz', g.cz], ['pb', g.shield > 0 ? g.shield / 7 * 100 : g.cb]]) { $(id).style.setProperty('--p', v); $(id).classList.toggle('rdy', v >= 100); }
     const W = innerWidth, Hh = innerHeight, r = $('ret'); r.className = (g.target ? 'on' : '') + (this.ht > 0 ? ' hit' : '');
     const proj = c => { const v = c.clone().applyMatrix4(cam.matrixWorldInverse), b = v.z > -.1, p = v.clone().applyMatrix4(cam.projectionMatrix); return { x: (p.x * .5 + .5) * W, y: (-p.y * .5 + .5) * Hh, b, vx: v.x, vy: v.y, z: -v.z }; };
-    const lk = $('lock'); if (g.target) { const p = proj(g.target.c), s = clamp(g.target.r * 1.5 / p.z / Math.tan(cam.fov * Math.PI / 360) * Hh, 22, Hh * .6); lk.style.display = 'block'; lk.style.width = lk.style.height = s + 'px'; lk.style.transform = `translate(${p.x - s / 2}px,${p.y - s / 2}px)`; } else lk.style.display = 'none';
+    const lk = $('lock'); if (g.target) { const p = proj(g.target.c), s = clamp(g.target.r * 1.5 / p.z / Math.tan(cam.fov * Math.PI / 360) * Hh, 22, Hh * .6); lk.style.display = 'block'; lk.style.width = lk.style.height = s + 'px'; lk.style.transform = `translate(${p.x - s / 2}px,${p.y - s / 2}px)`; lk.className = ''; lk.textContent = ''; } else if (g.arm) { const p = proj(g.arm.c); lk.style.display = 'block'; lk.style.width = '190px'; lk.style.height = '54px'; lk.className = 'no'; lk.textContent = g.arm.why; lk.style.transform = `translate(${clamp(p.x - 95, 6, W - 196)}px,${p.y + 34}px)`; } else lk.style.display = 'none';
     const A = $('arrs'); while (A.children.length < 6) { const d = document.createElement('div'); d.className = 'arr'; A.append(d); } let k = 0;
     const edge = p => { let a = Math.atan2(-p.vy, p.vx); if (Math.abs(p.vx) + Math.abs(p.vy) < .01) a = PH; const m = Math.min(W, Hh) * .5 - 46; return { a, x: W / 2 + Math.cos(a) * Math.min(m * 1.5, W / 2 - 30), y: Hh / 2 + Math.sin(a) * m * .8 }; };
     for (const e of g.en) { if (k > 5) break; if (e.dead || e.locked || (g.id === 2 && !(g.t - (e.shot ?? -9) < 1.4))) continue; const p = proj(e.c); if (!p.b && p.x > 0 && p.x < W && p.y > 0 && p.y < Hh) continue; const q = edge(p); A.children[k].style.cssText = `display:block;transform:translate(${q.x}px,${q.y}px) rotate(${q.a + PH}rad)`; k++; } for (; k < 6; k++) A.children[k].style.display = 'none';
@@ -29,10 +29,11 @@ const HUD = {
   $('crack').innerHTML = crack(16, 30, 9) + crack(86, 22, 10) + crack(74, 62, 8) + o;
 }
 
-const save = (() => { let d = { best: [0, 0, 0], mute: false }; try { d = { ...d, ...JSON.parse(localStorage.getItem('escadrille-zero') || '{}') }; } catch (_) {} return { d, put() { try { localStorage.setItem('escadrille-zero', JSON.stringify(d)); } catch (_) {} } }; })();
-const LV = [['The Channel sky', 'Fly the Dewoitine. Bring down the Colossus.', SkyLevel], ['The crossing', 'Man the deck gun. Sink the battleship.', SeaLevel], ['The raid', 'On foot by night. Cut the radar and get out.', RaidLevel]];
+const BED = [[.2, .16, 0], [.13, .1, .28], [0, .05, .05], [0, .35, 0]];
+const save = (() => { let d = { best: [0, 0, 0], mute: false }; try { d = { ...d, ...JSON.parse(localStorage.getItem('escadrille-zero') || '{}') }; } catch (_) {} for (let i = 0; i < 4; i++) d.best[i] = d.best[i] || 0; return { d, put() { try { localStorage.setItem('escadrille-zero', JSON.stringify(d)); } catch (_) {} } }; })();
+const LV = [['The Channel sky', 'Fly the Dewoitine. Bring down the Colossus.', SkyLevel], ['The crossing', 'Man the deck gun. Sink the battleship.', SeaLevel], ['The raid', 'On foot by night. Cut the radar and get out.', RaidLevel], ['The drop', 'Jump out of a plane. Steal back a spaceship.', DropLevel]];
 
-const ren = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' }); let pr = Math.min(devicePixelRatio || 1, 1.75);
+let ren; try { ren = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' }); } catch (e) { $('load').textContent = 'This browser can’t show 3D graphics. Try another browser or device.'; throw e; } let pr = Math.min(devicePixelRatio || 1, 1.75);
 const Main = {
   g: null, state: 'menu', scene: null, clock: 0, played: 0,
   menuScene(end) { // the four of them on the quay
@@ -52,23 +53,23 @@ const Main = {
   clear() { if (this.g) { this.g.dispose(); if (this.g.mz) cam.remove(this.g.mz); this.g = null; } if (cam.parent) cam.parent.remove(cam); HUD.reset(); clearInput(); },
   start(i, cp = 0, score = 0) {
     S.init(); this.clear(); $('menu').hidden = true; $('card').hidden = true; $('card').className = 'screen'; $('hud').hidden = false; I.on = true; I.split = i === 2; if (!cp) this.played = 0; S.mus = .6;
-    this.g = new LV[i][2](cp, score); this.lv = i; this.scene = this.g.scene; this.state = 'play'; size(); S.bed([.2, .13, 0][i], [.16, .1, .05][i], [0, .28, .05][i]); if (!document.body.classList.contains('touch')) lockMouse();
+    this.g = new LV[i][2](cp, score); this.lv = i; this.scene = this.g.scene; this.state = 'play'; size(); S.bed(...(this.g.bed || BED[i])); if (!document.body.classList.contains('touch')) lockMouse();
   },
   card(html, cls = '') { const c = $('card'); c.className = 'screen ' + cls; c.innerHTML = html; c.hidden = false; I.on = false; clearInput(); try { document.exitPointerLock(); } catch (_) {} const b = c.querySelector('button'); if (b) b.focus({ preventScroll: true }); },
   pause() { if (this.state !== 'play' || this.g.over) return; this.state = 'pause'; S.bed(0, 0, 0); S.mus = 0; this.card(`<h2>Paused</h2><div class="row"><button class="big" data-a="resume">Resume</button><button class="alt" data-a="mute">Sound ${save.d.mute ? 'on' : 'off'}</button><button class="alt" data-a="menu">Quit to menu</button></div>`); },
-  resume() { this.state = 'play'; $('card').hidden = true; I.on = true; const i = this.lv; S.mus = .7; S.bed([.2, .13, 0][i], [.16, .1, .05][i], [0, .28, .05][i]); if (!document.body.classList.contains('touch')) lockMouse(); },
-  lose() { S.mus = 0; S.bed(0, .04, 0); setTimeout(() => { if (!this.g || !this.g.over) return; this.state = 'lost'; $('hud').hidden = true; this.card(`<h2>Radio silence</h2><p>${['Your plane is out of the fight.', 'The boat can’t go on.', 'You’re pinned down.'][this.lv]} Pick it up from the last checkpoint.</p><div class="row"><button class="big" data-a="retry">Try again</button><button class="alt" data-a="menu">Menu</button></div>`, 'black'); }, 250); },
+  resume() { this.state = 'play'; $('card').hidden = true; I.on = true; const i = this.lv; S.mus = .7; S.bed(...(this.g.bed || BED[i])); if (!document.body.classList.contains('touch')) lockMouse(); },
+  lose() { S.mus = 0; S.bed(0, .04, 0); setTimeout(() => { if (!this.g || !this.g.over) return; this.state = 'lost'; $('hud').hidden = true; this.card(`<h2>Radio silence</h2><p>${['Your plane is out of the fight.', 'The boat can’t go on.', 'You’re pinned down.', 'You’ve been driven off course.'][this.lv]} Pick it up from the last checkpoint.</p><div class="row"><button class="big" data-a="retry">Try again</button><button class="alt" data-a="menu">Menu</button></div>`, 'black'); }, 250); },
   win() {
     const g = this.g, i = this.lv, acc = g.shots ? Math.min(100, Math.round(g.hits / (g.shots * (i < 2 ? 2 : 1)) * 100)) : 0, tot = g.score + acc * 10, best = tot > save.d.best[i]; if (best) { save.d.best[i] = tot; save.put(); } this.state = 'won'; $('hud').hidden = true; S.mus = .4; S.bed(0, .05, .1);
     const st = `<div class="stats"><div><b>${tot.toLocaleString('en-GB')}</b>${best ? 'New best' : 'Score'}</div><div><b>${acc}%</b>Accuracy</div><div><b>${Math.floor(this.played / 60)}:${String(Math.floor(this.played % 60)).padStart(2, '0')}</b>Time</div></div>`;
-    if (i < 2) this.card(`<h2>${['The sky is yours', 'France, dead ahead'][i]}</h2>${st}<div class="row"><button class="big" data-a="next">Next: ${LV[i + 1][0]}</button><button class="alt" data-a="menu">Menu</button></div>`);
-    else { this.clear(); this.m = this.menuScene(true); this.scene = this.m.s; this.state = 'end'; size(); this.card(`<div><h2>Mission complete</h2><p>The radar is dark. By morning, the whole coast has heard of Morgan and Escadrille Zéro.</p></div><div>${st}<div class="row"><button class="big" data-a="menu">Back to base</button></div></div>`, 'end'); }
+    if (i < 3) this.card(`<h2>${['The sky is yours', 'France, dead ahead', 'The radar is dark'][i]}</h2>${st}<div class="row"><button class="big" data-a="next">Next: ${LV[i + 1][0]}</button><button class="alt" data-a="menu">Menu</button></div>`);
+    else { this.clear(); this.m = this.menuScene(true); this.scene = this.m.s; this.state = 'end'; size(); this.card(`<div><h2>Mission complete</h2><p>The aliens have their ship back, and nobody can agree who gets to drive. By morning, all of France has heard of Morgan and Escadrille Zéro.</p></div><div>${st}<div class="row"><button class="big" data-a="menu">Back to base</button></div></div>`, 'end'); }
   },
   step(dt) { if (this.state === 'menu' || this.state === 'end') this.menuUp(dt); else if (this.g && this.state === 'play') { this.played += dt; this.g.update(dt); if (this.g) HUD.up(dt, this.g); } },
   draw() { if (this.scene) ren.render(this.scene, cam); }
 };
 function size() {
-  const w = innerWidth, h = innerHeight; ren.setPixelRatio(pr); ren.setSize(w, h, false); cam.aspect = w / h; const base = Main.g && Main.g.id === 2 ? 68 : 60, hm = Math.tan((Main.g ? 27 : 21) * Math.PI / 180);
+  const w = innerWidth, h = innerHeight; ren.setPixelRatio(pr); ren.setSize(w, h, false); cam.aspect = w / h; const base = Main.g && Main.g.id >= 2 ? 68 : 60, hm = Math.tan((Main.g ? 27 : 21) * Math.PI / 180);
   cam.fov = w >= h ? base : clamp(2 * Math.atan(hm / cam.aspect) * 180 / Math.PI, base, 88); cam.updateProjectionMatrix(); const th = Math.tan(cam.fov * Math.PI / 360), sc = h * pr / (2 * th);
   if (Main.scene) Main.scene.traverse(o => { if (o.isPoints) o.material.uniforms.sc.value = sc; }); if (Main.g && Main.g.view.fit) Main.g.view.fit(th, cam.aspect);
 }

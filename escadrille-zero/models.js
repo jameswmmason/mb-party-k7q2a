@@ -68,7 +68,7 @@ function makeFigure(o) {
 }
 const FIG = {
   morgan: () => makeFigure({ coat: 0x6b4a2e, trs: 0x3b4650, skin: 0xe3b18f, hair: 0x5f4029, scarf: 0xefe6d2, collar: 0xb79a6b, s: .9, gun: true }),
-  captain: () => makeFigure({ coat: 0x23364a, trs: 0x1d2730, skin: 0xe6b796, hair: 0xd9b566, cap: 0x23364a, collar: 0x1a2836, gun: true }),
+  captain: (gun = true) => makeFigure({ coat: 0x23364a, trs: 0x1d2730, skin: 0xe6b796, hair: 0xd9b566, cap: 0x23364a, collar: 0x1a2836, gun }),
   soldier: () => makeFigure({ coat: pick([0x5c6458, 0x525a52, 0x666a5a]), trs: 0x434a44, skin: 0xc99a78, helmet: 0x3c433e, gun: true, s: 1.04 })
 };
 function makeZout() {
