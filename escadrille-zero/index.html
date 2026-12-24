@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Escadrille Zéro</title>
+<meta name="claude:search" content="A first-person 3D arcade shooter set in France in 1940, with three levels: a fighter plane cockpit, a torpedo boat deck gun and a night raid on foot. The player is Morgan, helped by the Captain and two alien allies, Zout and Boulon. Stormy dusk look with tracer fire and burning wrecks. Plays on a phone or computer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10191c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Escadrille">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Saira+Stencil+One&display=swap">
+<style>
+:root{color-scheme:dark;--bone:#efe6d2;--red:#e2452f;--slate:#142024;--zout:#a9f0b4;--boul:#8fd0ff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#10191c;color:var(--bone);font:600 16px/1.4 'Barlow Semi Condensed',system-ui,sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;min-width:44px;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1,h2,.st{font-family:'Saira Stencil One','Barlow Semi Condensed',sans-serif;font-weight:400;line-height:1;margin:0}
+[hidden]{display:none!important}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;padding:20px;overflow:auto;z-index:20}
+#menu{justify-content:space-between;background:linear-gradient(#0c1417d0,#0c141700 34%,#0c141700 55%,#0c1417e6)}
+#menu h1{font-size:clamp(40px,10vw,84px);text-shadow:0 3px 0 #0008}
+#menu p{margin:6px 0 0;max-width:34em;text-shadow:0 1px 4px #000}
+#lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:900px}
+#lv button{background:var(--bone);color:#1a1714;text-align:left;padding:12px 14px;display:block}
+#lv button:first-child{background:var(--red);color:#fff}
+#lv b{display:block;font:400 clamp(18px,3vw,26px)/1.05 'Saira Stencil One',sans-serif}
+#lv span{display:block;font-size:14px;margin-top:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.how{font-size:14px;margin:12px 0 0;text-shadow:0 1px 4px #000}
+@media(max-width:560px){#lv{grid-template-columns:1fr;gap:8px}#lv button{padding:9px 14px}}
+@media(max-height:480px){.screen{padding:12px 20px}#menu h1{font-size:38px}}
+#card{background:#070b0cec;justify-content:center;align-items:center;text-align:center}
+#card h2{font-size:clamp(34px,8vw,60px)}
+#card p{max-width:32em;margin:12px 0}
+#card .row{justify-content:center;margin-top:14px}
+#card.black{background:#000}
+#card.end{background:linear-gradient(#0c1417e0,#0c141740 45%,#0c1417f0);justify-content:space-between}
+.big{background:var(--red);color:#fff;padding:10px 24px;font-size:19px}.alt{background:var(--bone);color:#1a1714;padding:10px 20px}
+.stats{display:flex;gap:26px;justify-content:center;margin:10px 0}.stats b{display:block;font:400 30px/1.1 'Saira Stencil One',sans-serif}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#hud button{pointer-events:auto}
+#ret{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border:2px solid #ffffffb0;border-radius:50%}
+#ret:before{content:"";position:absolute;left:19px;top:19px;width:4px;height:4px;background:#fff;border-radius:50%}
+#ret.on{border-color:var(--red);box-shadow:0 0 0 2px #e2452f66}#ret.hit{transform:scale(.8)}
+#lock{position:absolute;left:0;top:0;border:2px solid var(--red);border-radius:4px;opacity:.85}
+.arr{position:absolute;left:0;top:0;width:0;height:0;margin:-9px;border:9px solid transparent;border-bottom:16px solid var(--red)}
+#way{position:absolute;left:0;top:0;text-align:center;font-size:14px;text-shadow:0 1px 3px #000}
+#way:before{content:"";display:block;width:14px;height:14px;margin:0 auto 3px;background:#ffd94a;transform:rotate(45deg);box-shadow:0 0 0 2px #0008}
+#top{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+#radio{display:flex;gap:10px;background:#0c1417d9;max-width:min(440px,70vw);padding:6px 12px 6px 6px;font-size:16px;line-height:1.25;transition:opacity .25s}
+#radio svg{width:56px;height:56px;flex:none;background:#2c3c40}
+#radio b{display:block;font-size:14px;color:#ffd9a0}
+#right{text-align:right;text-shadow:0 1px 3px #000}#score{font-size:26px}
+#right button{background:#0c1417b0;width:44px}
+#obj{position:absolute;left:0;right:0;top:106px;text-align:center;text-shadow:0 1px 4px #000;font-size:16px}
+#boss{position:absolute;left:18%;right:18%;top:130px;text-align:center;text-shadow:0 1px 3px #000}
+.bar{height:10px;background:#000a;border:1px solid #fff5}.bar i{display:block;height:100%;width:100%;background:var(--red);transform-origin:0 0}
+#hp{position:absolute;left:14px;bottom:16px;width:min(210px,34vw);text-shadow:0 1px 3px #000}#hp i{background:var(--bone)}
+#pow{position:absolute;right:12px;bottom:14px;display:flex;gap:10px}
+#pow button{width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--k) calc(var(--p)*1%),#0c1417c0 0);position:relative;color:#fff;font-size:14px;line-height:1.05}
+#pow button span{position:absolute;inset:5px;border-radius:50%;background:#14222af2;display:grid;place-content:center}
+#pow button.rdy span{background:var(--k);color:#0b1518}
+#pow small{font-size:13px;display:block}
+#stick{position:absolute;width:110px;height:110px;margin:-55px;border:2px solid #fff7;border-radius:50%}#stick i{position:absolute;left:33px;top:33px;width:44px;height:44px;border-radius:50%;background:#fff8}
+#vig{position:absolute;inset:0;box-shadow:inset 0 0 130px 20px #000a}
+#hurt{position:absolute;inset:0;box-shadow:inset 0 0 90px 30px #ff7a30;opacity:0}
+#shd{position:absolute;inset:0;box-shadow:inset 0 0 90px 24px #6fc3ff;opacity:0;transition:opacity .3s}
+#flash{position:absolute;inset:0;background:#dff;opacity:0}
+#crack{position:absolute;inset:0;width:100%;height:100%}
+.cr{opacity:0}.oil{fill:#0a0806;opacity:0}
+body.touch .desk{display:none}body:not(.touch) .tch{display:none}
+@media(max-width:560px){#pow button{width:68px;height:68px}#radio{font-size:15px}#radio svg{width:46px;height:46px}}
+@media(max-height:480px){#obj{top:12px;left:42%;right:22%;font-size:14px}#boss{top:52px;left:45%;right:22%;font-size:14px}#radio{max-width:40vw}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="menu" class="screen">
+ <div><h1>Escadrille Zéro</h1><p>France, 1940. Morgan, the Captain and two stranded aliens against everything.</p><p id="load">Loading the war…</p></div>
+ <div><div id="lv"></div>
+ <p class="how tch">Drag to aim. Guns fire when you’re on target. On foot: left thumb moves, right thumb aims. Best played sideways.</p>
+ <p class="how desk">Mouse to aim, click to fire (guns also fire when you’re on target). WASD to move on foot. Q beam, E shield, Esc pause.</p></div>
+</div>
+<div id="hud" hidden>
+ <svg id="crack" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+ <div id="vig"></div><div id="hurt"></div><div id="shd"></div><div id="flash"></div>
+ <div id="lock"></div><div id="ret"></div><div id="arrs"></div><div id="way"></div>
+ <div id="top"><div id="radio"></div><div id="right"><div id="score" class="st">0</div><button id="pause" aria-label="Pause">II</button></div></div>
+ <div id="obj"></div><div id="boss" hidden><span></span><div class="bar"><i></i></div></div>
+ <div id="hp"><span></span><div class="bar"><i></i></div></div>
+ <div id="pow"><button id="pz" style="--k:var(--zout);--p:0"><span>Beam<small>Zout<em class="desk"> Q</em></small></span></button><button id="pb" style="--k:var(--boul);--p:0"><span>Shield<small>Boulon<em class="desk"> E</em></small></span></button></div>
+ <div id="stick" hidden><i></i></div>
+</div>
+<div id="card" class="screen" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="core.js"></script><script src="models.js"></script><script src="levels.js"></script><script src="raid.js"></script><script src="main.js"></script>
+</body></html>

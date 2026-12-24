@@ -1,0 +1,1 @@
+{"name": "Escadrille Zéro", "short_name": "Escadrille", "display": "fullscreen", "orientation": "landscape", "start_url": "./", "background_color": "#10191c", "theme_color": "#10191c", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
